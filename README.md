@@ -29,6 +29,27 @@ Disciplines that make that posture hold:
 
 This is not legal advice. Consult a lawyer before commercial use.
 
+### Where the boundary sits today (M3.2)
+
+Everything shipped by this package is GPLv2 — including the Promise
+`createClient` in `src/client/`, because it lives in the same source tree
+as Wireshark-derived code. FE consumers who want a non-GPL bundle therefore
+must:
+
+- Import **types only** from this package (e.g. from `./schema`) — TypeScript
+  erases them at build time, so no JS bytes from here enter the bundle.
+- Point at the worker via a **runtime URL** (`new Worker(url, { type: 'module' })`),
+  not via a bundler `import`. The worker file is served as a static asset
+  and loaded at runtime in an isolated JS execution context.
+- Hand-roll the three-line `postMessage` correlator (or copy it in under
+  their own license terms) instead of importing `createClient` from `.`.
+
+**M4 will tighten this**: `createClient` is pure RPC glue — no Wireshark
+code, no dissector logic — and it's a candidate for relocation into a
+separate `@sacrament/tshark-rpc-client` package under a permissive license.
+Until that split lands, treat the `.` export as GPLv2 and consume it only
+from GPL-compatible code paths.
+
 ## Layout
 
 ```
@@ -147,9 +168,21 @@ once the ccache layer is restored from a prior green build.
 |---|---|---|---|
 | `tshark.wasm` | 62.5 MB | 18.8 MB | 16.4 MB |
 | `text2pcap.wasm` | 1.0 MB | 449 KB | — |
+| `dist/worker/browser.js` (ESM, minified) | 74 KB | — | — |
 
-Further reductions are tracked toward M3/M4 (wasm-opt `-Oz`, dropping
-rarely-used dissectors, swapping `-O3` deps for `-Oz`).
+Post-link `wasm-opt -Oz --all-features` shaves tshark.wasm by ~4% (→ 59.9 MB
+raw, 16.2 MB brotli). Emscripten already runs wasm-opt at `-Os` under
+`CMAKE_BUILD_TYPE=MinSizeRel`, so the additional win is small and we defer
+wiring it into the build until a larger size push lands.
+
+The bigger size levers, tracked for M3.3/M4, are:
+
+- **Dissector pruning**: Wireshark registers 1000+ protocol dissectors by
+  default; the majority are dead weight for common inspection flows.
+- **Build deps with `-Oz`**: `-O3` is currently the implicit default for
+  glib/pcre2/libgcrypt/etc.; switching to `-Oz` trades ~1-2% runtime for
+  a meaningful size cut.
+- **LTO** on the final Wireshark link (`-flto`).
 
 ## Roadmap
 
