@@ -4,9 +4,10 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M3.1 green** — the Node worker_threads runtime now fronts
-`tshark.wasm` behind a JSON-RPC client. Browser Worker packaging lands in
-M3.2. See [Roadmap](#roadmap).
+Status: **M3.2 green** — both the Node `worker_threads` entry and a browser
+`Web Worker` ESM bundle ship from one source tree, sharing a single dispatcher
+core. Real in-browser smoke (Playwright) is the next follow-up. See
+[Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -78,8 +79,28 @@ npm install
 make js
 ```
 
-Produces `dist/worker/index.js` (Node worker_threads entry), `dist/client/index.js`
-(Promise-based client), and `dist/wasm/` (the copied WASM artifacts).
+Produces:
+
+- `dist/worker/index.js` — Node `worker_threads` entry (CommonJS).
+- `dist/worker/browser.js` — Browser Web Worker ESM bundle (esbuild,
+  `--platform=browser`, ~74 KB minified). The `tshark.wasm` sibling is
+  copied next to it so `new URL('./tshark.wasm', import.meta.url)` resolves.
+- `dist/client/index.js` — environment-neutral Promise client.
+- `dist/wasm/` — raw `tshark.{js,wasm}` and `text2pcap.{js,wasm}` for direct
+  consumers (e.g. CLI scripts, server-side use).
+
+Browser usage looks like:
+
+```ts
+import { createClient } from "@sacrament/tshark-wasm";
+
+const worker = new Worker(
+  new URL("@sacrament/tshark-wasm/worker", import.meta.url),
+  { type: "module" },
+);
+const client = createClient(worker);
+const { summary } = await client.analyze(pcapBytes);
+```
 
 ### 5. Smoke test
 
@@ -136,7 +157,8 @@ rarely-used dissectors, swapping `-O3` deps for `-Oz`).
 - **M1** `tshark -v` runs in Node via `callMain` ✅
 - **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS ✅
 - **M3.1** Node worker_threads RPC (`src/worker/` + `src/client/`) ✅
-- **M3.2** Browser Worker bundle + `exports` map consumed from FE
+- **M3.2** Browser Worker ESM bundle + `exports` map ✅
+- **M3.3** Real in-browser smoke (Playwright) and bundle-size budget
 - **M4** FE consumes via peerDependency / runtime URL
 - **M5** CI follows upstream Wireshark tags and auto-publishes
 - **M6** Replace `callMain` with Embind `DissectSession` for finer granularity

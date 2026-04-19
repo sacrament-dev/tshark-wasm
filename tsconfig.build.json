@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "noEmit": false
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "vendor",
+    "deps",
+    "src/worker/browser.ts"
+  ]
+}

@@ -22,8 +22,10 @@
     },
     "./worker": {
       "types": "./dist/worker/index.d.ts",
+      "browser": "./dist/worker/browser.js",
       "default": "./dist/worker/index.js"
     },
+    "./worker/browser": "./dist/worker/browser.js",
     "./schema": {
       "types": "./dist/rpc_schema.d.ts",
       "default": "./dist/rpc_schema.js"
@@ -41,6 +43,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.12.0",
+    "esbuild": "^0.28.0",
     "typescript": "^5.4.0"
   }
 }
