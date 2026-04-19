@@ -4,8 +4,8 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M1 green** — `tshark -v` runs inside the wasm module. See
-[Roadmap](#roadmap).
+Status: **M2 green** — a pcap mounted into MEMFS is dissected to JSON via
+`tshark -r … -T json`. See [Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -76,14 +76,26 @@ make wireshark     # cross-compile tshark + text2pcap to WASM
 make smoke
 ```
 
-Expected output: the `TShark (Wireshark) 4.4.5` version banner followed by
-`[PASS] tshark.wasm responded with a version banner`.
+Runs two checks:
+
+- **M1** — `tshark -v` emits the version banner.
+- **M2** — `samples/dhcp.pcap` is mounted into MEMFS and dissected to JSON
+  with `tshark -r /data/in.pcap -T json`; the result parses to 4 DHCP frames.
+
+You can also drive the analyzer directly:
+
+```
+node scripts/analyze.js [path/to/file.pcap]
+```
+
+The `analyze(pcapBytes)` helper in `scripts/analyze.js` is the forerunner of
+the Worker RPC method `analyze()` that lands in M3.
 
 ## Roadmap
 
 - **M0** scaffold + Docker image ✅
 - **M1** `tshark -v` runs in Node via `callMain` ✅
-- **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS
+- **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS ✅
 - **M3** Worker + JSON-RPC (`src/worker/`) + npm packaging
 - **M4** FE consumes via peerDependency / runtime URL
 - **M5** CI follows upstream Wireshark tags and auto-publishes
