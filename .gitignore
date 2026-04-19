@@ -4,4 +4,6 @@ dist/
 node_modules/
 *.tmp
 *.log
+*.wasm.gz
+*.wasm.br
 .DS_Store

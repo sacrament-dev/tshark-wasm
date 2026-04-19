@@ -1,0 +1,97 @@
+// Thin Promise-based client over the Worker RPC boundary.
+//
+// The consumer is responsible for creating the Worker (browser `Worker`,
+// Node `worker_threads.Worker`, or anything else that implements the
+// MessagePort subset we use). This keeps the client environment-neutral.
+
+import type {
+  AnalyzeResult,
+  InitResult,
+  Request,
+  Response,
+  RpcError,
+} from "../rpc_schema";
+
+// Minimum surface the client needs. Both browser Worker and Node's
+// worker_threads.MessagePort satisfy this.
+export interface MessagePortLike {
+  postMessage(value: unknown): void;
+  addEventListener?(
+    type: "message",
+    listener: (event: { data: unknown }) => void,
+  ): void;
+  removeEventListener?(
+    type: "message",
+    listener: (event: { data: unknown }) => void,
+  ): void;
+  on?(event: "message", listener: (data: unknown) => void): void;
+  off?(event: "message", listener: (data: unknown) => void): void;
+  terminate?(): Promise<number> | void;
+}
+
+export interface Client {
+  init(): Promise<InitResult>;
+  analyze(pcap: Uint8Array): Promise<AnalyzeResult>;
+  terminate(): Promise<void>;
+}
+
+export class RpcCallError extends Error {
+  readonly code: number;
+  readonly data?: unknown;
+  constructor(err: RpcError) {
+    super(err.message);
+    this.name = "RpcCallError";
+    this.code = err.code;
+    this.data = err.data;
+  }
+}
+
+export function createClient(port: MessagePortLike): Client {
+  const pending = new Map<
+    number,
+    { resolve: (v: unknown) => void; reject: (e: unknown) => void }
+  >();
+  let nextId = 1;
+
+  const onMessage = (data: unknown) => {
+    const res = data as Response;
+    if (!res || typeof (res as { id: unknown }).id !== "number") return;
+    const slot = pending.get(res.id);
+    if (!slot) return;
+    pending.delete(res.id);
+    if (res.ok) slot.resolve(res.result);
+    else slot.reject(new RpcCallError(res.error));
+  };
+
+  // Bridge both styles. Browser Worker exposes addEventListener; Node's
+  // MessagePort exposes EventEmitter-style on/off.
+  if (port.addEventListener) {
+    port.addEventListener("message", (e) => onMessage(e.data));
+  } else if (port.on) {
+    port.on("message", onMessage);
+  } else {
+    throw new Error("port has neither addEventListener nor on");
+  }
+
+  function call<TResult>(method: Request["method"], params?: unknown): Promise<TResult> {
+    const id = nextId++;
+    const req = { id, method, params } as Request;
+    return new Promise<TResult>((resolve, reject) => {
+      pending.set(id, { resolve: resolve as (v: unknown) => void, reject });
+      port.postMessage(req);
+    });
+  }
+
+  return {
+    init: () => call<InitResult>("init"),
+    analyze: (pcap) => call<AnalyzeResult>("analyze", { pcap }),
+    terminate: async () => {
+      for (const { reject } of pending.values()) {
+        reject(new Error("client terminated before response"));
+      }
+      pending.clear();
+      const p = port.terminate?.();
+      if (p && typeof (p as Promise<unknown>).then === "function") await p;
+    },
+  };
+}

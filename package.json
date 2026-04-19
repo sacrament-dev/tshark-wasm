@@ -1,0 +1,46 @@
+{
+  "name": "@sacrament/tshark-wasm",
+  "version": "0.0.0-dev",
+  "description": "Wireshark tshark cross-compiled to WebAssembly, exposed over a JSON-RPC Worker boundary.",
+  "license": "GPL-2.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sacrament-dev/packet-visualizer-be.git",
+    "directory": "tshark-wasm"
+  },
+  "main": "./dist/client/index.js",
+  "types": "./dist/client/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker/index.d.ts",
+      "default": "./dist/worker/index.js"
+    },
+    "./schema": {
+      "types": "./dist/rpc_schema.d.ts",
+      "default": "./dist/rpc_schema.js"
+    },
+    "./wasm/tshark.js": "./dist/wasm/tshark.js",
+    "./wasm/tshark.wasm": "./dist/wasm/tshark.wasm",
+    "./wasm/text2pcap.js": "./dist/wasm/text2pcap.js",
+    "./wasm/text2pcap.wasm": "./dist/wasm/text2pcap.wasm"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "./scripts/build-js.sh",
+    "smoke:cli": "env node scripts/smoke-test.js",
+    "smoke:worker": "env node scripts/smoke-worker.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.0"
+  }
+}

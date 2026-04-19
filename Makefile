@@ -23,9 +23,9 @@ DOCKER_IMAGE  := tshark-wasm-build:local
 
 export ROOT BUILD PREFIX DEPS_SRC DEPS_BUILD
 
-.PHONY: all deps wireshark smoke clean distclean docker-image shell print-env
+.PHONY: all deps wireshark js smoke smoke-cli smoke-worker clean distclean docker-image shell print-env
 
-all: deps wireshark
+all: deps wireshark js
 
 docker-image:
 	docker build \
@@ -42,11 +42,23 @@ deps:
 wireshark: deps
 	./scripts/build-wireshark.sh
 
-smoke:
+js:
+	# `build-js.sh` asserts build/wireshark/run/tshark.{js,wasm} exists;
+	# callers that need a fresh wasm artifact should invoke `make wireshark`
+	# before `make js` (or `make all`). Keeping them decoupled lets
+	# `make smoke` work without re-entering the wireshark build.
+	./scripts/build-js.sh
+
+smoke: smoke-cli smoke-worker
+
+smoke-cli:
 	# emsdk's PATH has /opt/emsdk (a dir containing node/) listed before the
 	# real node, and make's internal exec hits the directory first. Route
 	# through /usr/bin/env so PATH search skips non-executable entries.
 	env node scripts/smoke-test.js
+
+smoke-worker: js
+	env node scripts/smoke-worker.js
 
 clean:
 	rm -rf $(BUILD)

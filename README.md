@@ -4,8 +4,9 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M2 green** — a pcap mounted into MEMFS is dissected to JSON via
-`tshark -r … -T json`. See [Roadmap](#roadmap).
+Status: **M3.1 green** — the Node worker_threads runtime now fronts
+`tshark.wasm` behind a JSON-RPC client. Browser Worker packaging lands in
+M3.2. See [Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -70,17 +71,30 @@ make deps          # cross-compile glib, pcre2, c-ares, libgcrypt, ...
 make wireshark     # cross-compile tshark + text2pcap to WASM
 ```
 
-### 4. Smoke test
+### 4. Build the JS/TS worker + client
+
+```
+npm install
+make js
+```
+
+Produces `dist/worker/index.js` (Node worker_threads entry), `dist/client/index.js`
+(Promise-based client), and `dist/wasm/` (the copied WASM artifacts).
+
+### 5. Smoke test
 
 ```
 make smoke
 ```
 
-Runs two checks:
+Runs three gates:
 
 - **M1** — `tshark -v` emits the version banner.
 - **M2** — `samples/dhcp.pcap` is mounted into MEMFS and dissected to JSON
   with `tshark -r /data/in.pcap -T json`; the result parses to 4 DHCP frames.
+- **M3.1** — the compiled worker is spawned via `node:worker_threads`, the
+  client talks to it over JSON-RPC, and both `init` and `analyze` round-trip
+  correctly. Fresh-module-per-call and NotImplemented error paths are asserted.
 
 You can also drive the analyzer directly:
 
@@ -89,7 +103,7 @@ node scripts/analyze.js [path/to/file.pcap]
 ```
 
 The `analyze(pcapBytes)` helper in `scripts/analyze.js` is the forerunner of
-the Worker RPC method `analyze()` that lands in M3.
+the Worker RPC method `analyze()` that landed in M3.1.
 
 ## Build timing
 
@@ -121,7 +135,8 @@ rarely-used dissectors, swapping `-O3` deps for `-Oz`).
 - **M0** scaffold + Docker image ✅
 - **M1** `tshark -v` runs in Node via `callMain` ✅
 - **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS ✅
-- **M3** Worker + JSON-RPC (`src/worker/`) + npm packaging
+- **M3.1** Node worker_threads RPC (`src/worker/` + `src/client/`) ✅
+- **M3.2** Browser Worker bundle + `exports` map consumed from FE
 - **M4** FE consumes via peerDependency / runtime URL
 - **M5** CI follows upstream Wireshark tags and auto-publishes
 - **M6** Replace `callMain` with Embind `DissectSession` for finer granularity
