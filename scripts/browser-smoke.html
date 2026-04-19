@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>tshark-wasm browser smoke pending</title>
+
+<!--
+  In-browser smoke driver. The Playwright harness in scripts/smoke-browser.js
+  starts a local HTTP server that maps:
+
+    /                         -> this file
+    /worker/browser.js        -> dist/worker/browser.js
+    /wasm/tshark.wasm         -> dist/wasm/tshark.wasm
+    /samples/dhcp.pcap        -> samples/dhcp.pcap
+
+  The worker bundle resolves the wasm via
+    new URL("../wasm/tshark.wasm", import.meta.url)
+  so the layout above keeps it happy.
+
+  Result is reported via document.title because that's the simplest thing
+  a waitForFunction() call can poll. Console logs are forwarded to Node for
+  easier debugging when something goes wrong.
+-->
+<script type="module">
+  function log(msg) {
+    console.log(msg);
+  }
+
+  async function main() {
+    log("spawning worker at /worker/browser.js");
+    const worker = new Worker("/worker/browser.js", { type: "module" });
+
+    let nextId = 1;
+    const pending = new Map();
+    worker.addEventListener("message", (e) => {
+      const res = e.data;
+      const slot = pending.get(res.id);
+      if (!slot) return;
+      pending.delete(res.id);
+      if (res.ok) slot.resolve(res.result);
+      else slot.reject(new Error(`${res.error.code}: ${res.error.message}`));
+    });
+    worker.addEventListener("error", (e) => {
+      log("worker error: " + e.message);
+    });
+
+    function call(method, params) {
+      const id = nextId++;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        worker.postMessage({ id, method, params });
+      });
+    }
+
+    log("calling init()");
+    const init = await call("init");
+    if (init.protocolVersion !== 1) {
+      throw new Error(`bad protocolVersion: ${init.protocolVersion}`);
+    }
+    if (!/^4\.4\./.test(init.wiresharkVersion)) {
+      throw new Error(`unexpected wireshark version: ${init.wiresharkVersion}`);
+    }
+    log("init OK, wireshark=" + init.wiresharkVersion);
+
+    log("fetching /samples/dhcp.pcap");
+    const pcap = new Uint8Array(
+      await (await fetch("/samples/dhcp.pcap")).arrayBuffer(),
+    );
+    log("pcap bytes: " + pcap.byteLength);
+
+    log("calling analyze()");
+    const result = await call("analyze", { pcap });
+    if (result.summary.frames !== 4) {
+      throw new Error(`expected 4 frames, got ${result.summary.frames}`);
+    }
+    if (!result.summary.protocols.includes("dhcp")) {
+      throw new Error(
+        `no dhcp in protocols: ${result.summary.protocols.join(",")}`,
+      );
+    }
+    log("analyze OK, frames=" + result.summary.frames);
+
+    document.title =
+      "PASS wireshark=" +
+      init.wiresharkVersion +
+      " frames=" +
+      result.summary.frames +
+      " protocols=" +
+      result.summary.protocols.join(",");
+  }
+
+  main().catch((err) => {
+    console.error(err);
+    document.title = "FAIL " + (err && err.message ? err.message : String(err));
+  });
+</script>

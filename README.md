@@ -4,10 +4,9 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M3.2 green** — both the Node `worker_threads` entry and a browser
-`Web Worker` ESM bundle ship from one source tree, sharing a single dispatcher
-core. Real in-browser smoke (Playwright) is the next follow-up. See
-[Roadmap](#roadmap).
+Status: **M3.3 green** (CI) — the browser ESM bundle is now driven by a real
+Chromium via Playwright, closing the loop from `new Worker(url)` through
+`analyze(pcap) -> json`. See [Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -138,6 +137,18 @@ Runs three gates:
   client talks to it over JSON-RPC, and both `init` and `analyze` round-trip
   correctly. Fresh-module-per-call and NotImplemented error paths are asserted.
 
+### Browser smoke (`make smoke-browser`, CI only by default)
+
+```
+make smoke-browser
+```
+
+Serves `dist/` + `samples/` from a local HTTP server, launches Chromium via
+Playwright, and drives `new Worker(url, { type: 'module' })` through the same
+RPC contract the Node smoke uses. Requires a one-time `npx playwright install
+chromium` (Playwright's download CDN is blocked from some sandboxes — skip
+locally if that applies and rely on the CI gate).
+
 You can also drive the analyzer directly:
 
 ```
@@ -191,8 +202,9 @@ The bigger size levers, tracked for M3.3/M4, are:
 - **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS ✅
 - **M3.1** Node worker_threads RPC (`src/worker/` + `src/client/`) ✅
 - **M3.2** Browser Worker ESM bundle + `exports` map ✅
-- **M3.3** Real in-browser smoke (Playwright) and bundle-size budget
+- **M3.3** Real in-browser smoke (Playwright) ✅ (CI)
 - **M4** FE consumes via peerDependency / runtime URL
+  - serious size push (`-sENVIRONMENT=worker`, dissector pruning, LTO, dep `-Oz`)
 - **M5** CI follows upstream Wireshark tags and auto-publishes
 - **M6** Replace `callMain` with Embind `DissectSession` for finer granularity
 

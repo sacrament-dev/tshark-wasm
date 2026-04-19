@@ -23,7 +23,7 @@ DOCKER_IMAGE  := tshark-wasm-build:local
 
 export ROOT BUILD PREFIX DEPS_SRC DEPS_BUILD
 
-.PHONY: all deps wireshark js smoke smoke-cli smoke-worker clean distclean docker-image shell print-env
+.PHONY: all deps wireshark js smoke smoke-cli smoke-worker smoke-browser clean distclean docker-image shell print-env
 
 all: deps wireshark js
 
@@ -59,6 +59,12 @@ smoke-cli:
 
 smoke-worker: js
 	env node scripts/smoke-worker.js
+
+# M3.3 in-browser smoke. Not wired into the default `make smoke` target
+# because it requires Playwright + a real chromium (~120 MB download).
+# CI runs this after `npx playwright install chromium --with-deps`.
+smoke-browser: js
+	env node scripts/smoke-browser.js
 
 clean:
 	rm -rf $(BUILD)
