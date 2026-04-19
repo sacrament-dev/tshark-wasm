@@ -23,7 +23,7 @@ DOCKER_IMAGE  := tshark-wasm-build:local
 
 export ROOT BUILD PREFIX DEPS_SRC DEPS_BUILD
 
-.PHONY: all deps wireshark clean distclean docker-image shell print-env
+.PHONY: all deps wireshark smoke clean distclean docker-image shell print-env
 
 all: deps wireshark
 
@@ -41,6 +41,9 @@ deps:
 
 wireshark: deps
 	./scripts/build-wireshark.sh
+
+smoke:
+	node scripts/smoke-test.js
 
 clean:
 	rm -rf $(BUILD)

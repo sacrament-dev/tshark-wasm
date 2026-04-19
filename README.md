@@ -4,7 +4,8 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **scaffold only**. See [Roadmap](#roadmap).
+Status: **M1 green** — `tshark -v` runs inside the wasm module. See
+[Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -69,19 +70,19 @@ make deps          # cross-compile glib, pcre2, c-ares, libgcrypt, ...
 make wireshark     # cross-compile tshark + text2pcap to WASM
 ```
 
-### 4. Smoke test (M1 goal)
+### 4. Smoke test
 
 ```
-node -e '
-  const f = require("./build/wireshark/run/tshark.js");
-  f().then(m => m.callMain(["-v"]));
-'
+make smoke
 ```
+
+Expected output: the `TShark (Wireshark) 4.4.5` version banner followed by
+`[PASS] tshark.wasm responded with a version banner`.
 
 ## Roadmap
 
-- **M0** scaffold + Docker image (you are here)
-- **M1** `tshark -v` runs in Node via `callMain`
+- **M0** scaffold + Docker image ✅
+- **M1** `tshark -v` runs in Node via `callMain` ✅
 - **M2** `analyze(pcap) -> {json,text}` via `callMain` and MEMFS
 - **M3** Worker + JSON-RPC (`src/worker/`) + npm packaging
 - **M4** FE consumes via peerDependency / runtime URL
@@ -90,18 +91,27 @@ node -e '
 
 Each milestone is intended to be independently shippable.
 
-## Known gaps blocking M1
+## Build notes (M1 hard-won lessons)
 
-- `deps/patches/glib/` is empty. GLib doesn't build cleanly against emscripten
-  without patches (thread disabling, GIO stubs, `g_get_monotonic_time` shim).
-  Port from [kleisauke/wasm-vips](https://github.com/kleisauke/wasm-vips) or
-  [good-tools/wiregasm](https://github.com/good-tools/wiregasm).
-- `deps/patches/libgpg-error/` is empty. Needs an autoconf cache primer and a
-  `syscfg/lock-obj-pub.wasm32-unknown-emscripten.h`.
-- `deps/patches/wireshark/` is empty. Likely needs: host-lemon path override,
-  removal of `pthread` default-on paths, CPU feature detection tweaks.
-- `src/bindings/CMakeLists.txt` not yet wired into the Wireshark build; M1
-  builds `tshark` executable directly without the Embind layer.
+- Patches live under `deps/patches/` and are adapted from
+  [good-tools/wiregasm](https://github.com/good-tools/wiregasm) (GPLv2). Keep
+  dep versions pinned to match the patches.
+- GnuPG tarball servers (`gnupg.org`) and GNOME mirrors were unreachable from
+  our sandbox; `deps/Makefile` fetches libgpg-error / libgcrypt / glib from
+  the GitHub release mirrors instead.
+- `libgcrypt` probes for `gpg-error-config`; we install a symlink to the
+  newer `gpgrt-config` binary.
+- `glib` needs `subprojects/gvdb` vendored (the release tarball leaves it as
+  an unpopulated submodule pointer). We fetch it from `GNOME/gvdb` on GitHub.
+- Wireshark's `FindGLIB2.cmake` appends a bare `-pthread` to the static link
+  line which is rejected by emscripten unless atomics/bulk-memory is on.
+  `scripts/build-wireshark.sh` strips it idempotently.
+- The wiregasm Wireshark patch replaces the bundled `UseLemon` module with a
+  `FindLEMON` lookup. We compile `tools/lemon/lemon.c` for the host before
+  configuring.
+- Final link needs `-s EMULATE_FUNCTION_POINTER_CASTS=1` to tolerate
+  dissector registration function pointer type mismatches, and
+  `-s ALLOW_TABLE_GROWTH=1`, plus initial memory raised to 128 MiB.
 
 ## Related
 

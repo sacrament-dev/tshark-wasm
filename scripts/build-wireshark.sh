@@ -17,35 +17,54 @@ BUILD="$ROOT/build"
 PREFIX="$BUILD/prefix"
 WIRESHARK_DIR="$ROOT/vendor/wireshark"
 WIRESHARK_BUILD="$BUILD/wireshark"
+STAMPS="$BUILD/stamps"
+mkdir -p "$STAMPS" "$WIRESHARK_BUILD"
 
-if [[ ! -d "$WIRESHARK_DIR/.git" && ! -f "$WIRESHARK_DIR/CMakeLists.txt" ]]; then
+if [[ ! -f "$WIRESHARK_DIR/CMakeLists.txt" ]]; then
   echo "error: vendor/wireshark is not populated." >&2
-  echo "       add it as a submodule pinned to $WIRESHARK_TAG:" >&2
-  echo "         git submodule add https://github.com/wireshark/wireshark vendor/wireshark" >&2
-  echo "         git -C vendor/wireshark checkout $WIRESHARK_TAG" >&2
   exit 1
 fi
 
-# Apply Wireshark-side patches if any.
-if compgen -G "$ROOT/deps/patches/wireshark/*.patch" > /dev/null; then
-  echo "==> applying wireshark patches"
-  for p in "$ROOT/deps/patches/wireshark/"*.patch; do
-    git -C "$WIRESHARK_DIR" apply --check "$p" 2>/dev/null \
-      && git -C "$WIRESHARK_DIR" apply "$p" \
-      || echo "   skip (already applied?): $p"
-  done
+# Apply the Wiregasm-derived Wireshark patch once.
+if [[ ! -f "$STAMPS/.wireshark-patched" ]]; then
+  echo "==> applying wireshark patch"
+  git -C "$WIRESHARK_DIR" apply "$ROOT/deps/patches/wireshark-${WIRESHARK_VERSION}-emscripten.patch"
+  touch "$STAMPS/.wireshark-patched"
 fi
 
-mkdir -p "$WIRESHARK_BUILD"
+# Wireshark ships lemon source but needs a host-compiled binary. Build once.
+if [[ ! -x "$PREFIX/bin/lemon" ]]; then
+  echo "==> building host lemon"
+  cc "$WIRESHARK_DIR/tools/lemon/lemon.c" -o "$PREFIX/bin/lemon"
+fi
 
+export PATH="$PREFIX/bin:$PATH"
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 
-echo "==> configuring wireshark $WIRESHARK_TAG for wasm32"
+# Strip -pthread from FindGLIB2.cmake; it's a transitive relic of linux
+# static linking that breaks single-threaded wasm. We leave the edit in the
+# vendored submodule so a rerun is idempotent.
+sed -i 's/-pthread //g' "$WIRESHARK_DIR/cmake/modules/FindGLIB2.cmake"
+
+# Emscripten link-time flags for the final tshark/text2pcap executables.
+# 128 MB is comfortably above the ~49 MB initial memory requested by the
+# fully-linked image; grow up to 256 MB at runtime. MODULARIZE wraps the
+# generated JS in a factory function so `require(...)()` resolves to the
+# instantiated module (needed by the smoke test).
+# Wireshark registers dissectors through function pointer tables whose
+# signatures don't all match at the wasm level. EMULATE_FUNCTION_POINTER_CASTS
+# routes indirect calls through JS trampolines that ignore the mismatch.
+# ALLOW_TABLE_GROWTH lets register_all_*() grow the indirect call table.
+EXE_LINKER_FLAGS="-s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=268435456 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node"
+
+echo "==> configuring wireshark $WIRESHARK_VERSION for wasm32"
 emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE=MinSizeRel \
   -DCMAKE_INSTALL_PREFIX="$PREFIX" \
   -DCMAKE_FIND_ROOT_PATH="$PREFIX" \
   -DCMAKE_PREFIX_PATH="$PREFIX" \
+  -DCMAKE_EXE_LINKER_FLAGS="$EXE_LINKER_FLAGS" \
+  -DLEMON_EXECUTABLE="$PREFIX/bin/lemon" \
   -DBUILD_wireshark=OFF \
   -DBUILD_tshark=ON \
   -DBUILD_text2pcap=ON \
@@ -53,12 +72,22 @@ emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \
   -DBUILD_editcap=OFF \
   -DBUILD_mergecap=OFF \
   -DBUILD_capinfos=OFF \
+  -DBUILD_captype=OFF \
   -DBUILD_reordercap=OFF \
   -DBUILD_randpkt=OFF \
   -DBUILD_androiddump=OFF \
+  -DBUILD_sshdump=OFF \
+  -DBUILD_ciscodump=OFF \
+  -DBUILD_dpauxmon=OFF \
+  -DBUILD_randpktdump=OFF \
+  -DBUILD_wifidump=OFF \
+  -DBUILD_etwdump=OFF \
+  -DBUILD_sdjournal=OFF \
+  -DBUILD_udpdump=OFF \
   -DBUILD_sharkd=OFF \
   -DBUILD_rawshark=OFF \
   -DBUILD_dftest=OFF \
+  -DBUILD_mmdbresolve=OFF \
   -DBUILD_fuzzshark=OFF \
   -DENABLE_LUA=OFF \
   -DENABLE_KERBEROS=OFF \
@@ -69,16 +98,19 @@ emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \
   -DENABLE_LZ4=OFF \
   -DENABLE_SNAPPY=OFF \
   -DENABLE_ZSTD=OFF \
-  -DENABLE_NGHTTP2=OFF \
+  -DENABLE_NGHTTP2=ON \
   -DENABLE_NGHTTP3=OFF \
   -DENABLE_PLUGINS=OFF \
   -DENABLE_APPLICATION_BUNDLE=OFF \
   -DENABLE_MINIZIP=OFF \
   -DENABLE_ZLIB=ON \
+  -DENABLE_CAP=OFF \
   -DUSE_STATIC=ON
 
 echo "==> building tshark + text2pcap"
-emmake cmake --build "$WIRESHARK_BUILD" --target tshark text2pcap -j "${JOBS:-$(nproc 2>/dev/null || echo 4)}"
+JOBS="${JOBS:-$(nproc 2>/dev/null || echo 4)}"
+cmake --build "$WIRESHARK_BUILD" --target tshark text2pcap -j "$JOBS"
 
 echo "==> artifacts:"
-find "$WIRESHARK_BUILD/run" -maxdepth 1 -type f \( -name '*.js' -o -name '*.wasm' \) -print
+find "$WIRESHARK_BUILD/run" -maxdepth 1 -type f \( -name '*.js' -o -name '*.wasm' \) -print 2>/dev/null || \
+  find "$WIRESHARK_BUILD" -maxdepth 3 -type f \( -name 'tshark*' -o -name 'text2pcap*' \) -print
