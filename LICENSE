@@ -1,0 +1,11 @@
+This project is licensed under the GNU General Public License, version 2 or
+(at your option) any later version, the same terms as Wireshark itself.
+
+The full text of the GPLv2 is available at
+  https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+Once vendor/wireshark is populated via submodule, the authoritative COPYING
+and AUTHORS files from Wireshark are in vendor/wireshark/COPYING and
+vendor/wireshark/AUTHORS. Redistributions of the resulting .wasm artifact
+must include or offer the corresponding source (this repository plus the
+pinned Wireshark tag).
