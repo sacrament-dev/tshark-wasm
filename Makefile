@@ -43,7 +43,10 @@ wireshark: deps
 	./scripts/build-wireshark.sh
 
 smoke:
-	node scripts/smoke-test.js
+	# emsdk's PATH has /opt/emsdk (a dir containing node/) listed before the
+	# real node, and make's internal exec hits the directory first. Route
+	# through /usr/bin/env so PATH search skips non-executable entries.
+	env node scripts/smoke-test.js
 
 clean:
 	rm -rf $(BUILD)
