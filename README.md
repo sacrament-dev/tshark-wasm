@@ -91,6 +91,31 @@ node scripts/analyze.js [path/to/file.pcap]
 The `analyze(pcapBytes)` helper in `scripts/analyze.js` is the forerunner of
 the Worker RPC method `analyze()` that lands in M3.
 
+## Build timing
+
+Reference numbers from a clean/warm rehearsal on a 2-core sandbox and from
+GitHub Actions (`ubuntu-22.04`):
+
+| Scenario | Wall time | Notes |
+|---|---|---|
+| Local clean (cold ccache) | 38m36s | populates ccache (~100 MB, 3395 entries) |
+| Local warm (hot ccache) | 6m59s | 95.62% ccache direct-hit rate |
+| CI first run (cold caches) | 28m38s | deps + ccache populated |
+| CI second run (warm deps, cold ccache) | 23m03s | deps-cache hit only |
+
+Third-and-subsequent CI runs should match the local warm number (~7 min)
+once the ccache layer is restored from a prior green build.
+
+## Artifact sizes (MinSizeRel)
+
+| Artifact | Raw | gzip -9 | brotli q6 |
+|---|---|---|---|
+| `tshark.wasm` | 62.5 MB | 18.8 MB | 16.4 MB |
+| `text2pcap.wasm` | 1.0 MB | 449 KB | — |
+
+Further reductions are tracked toward M3/M4 (wasm-opt `-Oz`, dropping
+rarely-used dissectors, swapping `-O3` deps for `-Oz`).
+
 ## Roadmap
 
 - **M0** scaffold + Docker image ✅
