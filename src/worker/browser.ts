@@ -21,7 +21,10 @@ import { makeHandler } from "./core";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any, import/no-unresolved
 import createTshark from "@tshark-wasm-factory";
 
-const wasmUrl = new URL("./tshark.wasm", import.meta.url).href;
+// The browser worker bundle lives at dist/worker/browser.js; the wasm
+// canonical location is dist/wasm/tshark.wasm. Resolve siblings rather
+// than duplicating the 60 MB binary across the package.
+const wasmUrl = new URL("../wasm/tshark.wasm", import.meta.url).href;
 const handler = makeHandler({ factory: createTshark, wasmUrl });
 
 self.addEventListener("message", async (event: MessageEvent<Request>) => {

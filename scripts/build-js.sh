@@ -58,9 +58,5 @@ cp -f "$WASM_SRC/tshark.wasm" "$DIST/wasm/tshark.wasm"
 cp -f "$WASM_SRC/text2pcap.js" "$DIST/wasm/text2pcap.js"
 cp -f "$WASM_SRC/text2pcap.wasm" "$DIST/wasm/text2pcap.wasm"
 
-# The browser bundle does `new URL('./tshark.wasm', import.meta.url)`, so the
-# wasm needs to live next to the bundle, not just under dist/wasm/.
-cp -f "$WASM_SRC/tshark.wasm" "$DIST/worker/tshark.wasm"
-
 echo "==> done"
 ls -la "$DIST" "$DIST/worker" "$DIST/wasm"
