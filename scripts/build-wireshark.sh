@@ -17,19 +17,25 @@ BUILD="$ROOT/build"
 PREFIX="$BUILD/prefix"
 WIRESHARK_DIR="$ROOT/vendor/wireshark"
 WIRESHARK_BUILD="$BUILD/wireshark"
-STAMPS="$BUILD/stamps"
-mkdir -p "$STAMPS" "$WIRESHARK_BUILD"
+mkdir -p "$WIRESHARK_BUILD" "$PREFIX/bin"
 
 if [[ ! -f "$WIRESHARK_DIR/CMakeLists.txt" ]]; then
   echo "error: vendor/wireshark is not populated." >&2
   exit 1
 fi
 
-# Apply the Wiregasm-derived Wireshark patch once.
-if [[ ! -f "$STAMPS/.wireshark-patched" ]]; then
+# Apply the Wiregasm-derived Wireshark patch. Idempotent: if the patch is
+# already applied (so its reverse would cleanly re-apply), skip it. This lets
+# `make clean && make wireshark` work without resetting the submodule.
+WIRESHARK_PATCH="$ROOT/deps/patches/wireshark-${WIRESHARK_VERSION}-emscripten.patch"
+if git -C "$WIRESHARK_DIR" apply --reverse --check --quiet "$WIRESHARK_PATCH" 2>/dev/null; then
+  echo "==> wireshark patch already applied, skipping"
+elif git -C "$WIRESHARK_DIR" apply --check --quiet "$WIRESHARK_PATCH" 2>/dev/null; then
   echo "==> applying wireshark patch"
-  git -C "$WIRESHARK_DIR" apply "$ROOT/deps/patches/wireshark-${WIRESHARK_VERSION}-emscripten.patch"
-  touch "$STAMPS/.wireshark-patched"
+  git -C "$WIRESHARK_DIR" apply "$WIRESHARK_PATCH"
+else
+  echo "error: wireshark patch does not apply cleanly" >&2
+  exit 1
 fi
 
 # Wireshark ships lemon source but needs a host-compiled binary. Build once.
