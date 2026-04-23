@@ -20,29 +20,42 @@ export const RPC_ERROR = {
 } as const;
 
 export async function handle(req: Request, session: TsharkSession): Promise<Response> {
+  // Validate the RPC envelope before dispatch. The TypeScript types say id is
+  // a number and method is a string, but untrusted senders can break that.
+  // Falling back to `id = 0` for malformed requests means the client still
+  // gets a well-formed error back instead of silently hanging.
+  const id = typeof (req as { id?: unknown })?.id === "number" ? req.id : 0;
+  const method = (req as { method?: unknown })?.method;
+  if (typeof method !== "string") {
+    return err(id, {
+      code: RPC_ERROR.InvalidParams,
+      message: `malformed request: method must be a string, got ${typeof method}`,
+    });
+  }
+
   try {
     switch (req.method) {
       case "init":
-        return ok(req.id, await handleInit(session));
+        return ok(id, await handleInit(session));
       case "analyze":
-        return ok(req.id, await handleAnalyze(req.params.pcap, session));
+        return ok(id, await handleAnalyze(req.params.pcap, session));
       case "hexToPcap":
       case "openSession":
       case "listFrames":
       case "getFrame":
       case "closeSession":
-        return err(req.id, {
+        return err(id, {
           code: RPC_ERROR.NotImplemented,
           message: `method '${req.method}' not implemented in M3.1`,
         });
       default:
-        return err((req as { id: number }).id, {
+        return err(id, {
           code: RPC_ERROR.MethodNotFound,
-          message: `unknown method '${(req as { method: string }).method}'`,
+          message: `unknown method '${method}'`,
         });
     }
   } catch (e) {
-    return err(req.id, toRpcError(e));
+    return err(id, toRpcError(e));
   }
 }
 

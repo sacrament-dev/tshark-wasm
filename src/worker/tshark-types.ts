@@ -3,7 +3,11 @@
 
 export interface TsharkMEMFS {
   writeFile(path: string, data: Uint8Array): void;
-  readFile(path: string, opts?: { encoding?: "utf8" | "binary" }): Uint8Array;
+  // Emscripten's FS.readFile returns a string under the utf8 encoding and a
+  // Uint8Array otherwise. Mirror that with overloads so callers don't have
+  // to cast.
+  readFile(path: string, opts: { encoding: "utf8" }): string;
+  readFile(path: string, opts?: { encoding?: "binary" }): Uint8Array;
   mkdirTree(path: string): void;
   unlink(path: string): void;
 }

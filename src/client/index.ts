@@ -64,11 +64,18 @@ export function createClient(port: MessagePortLike): Client {
   };
 
   // Bridge both styles. Browser Worker exposes addEventListener; Node's
-  // MessagePort exposes EventEmitter-style on/off.
+  // MessagePort exposes EventEmitter-style on/off. Keep a reference to the
+  // registered listener so terminate() can detach it — callers that reuse
+  // a MessagePort without terminating the Worker shouldn't leak listeners
+  // or keep the pending Map alive longer than needed.
+  let detach: () => void;
   if (port.addEventListener) {
-    port.addEventListener("message", (e) => onMessage(e.data));
+    const browserListener = (e: { data: unknown }) => onMessage(e.data);
+    port.addEventListener("message", browserListener);
+    detach = () => port.removeEventListener?.("message", browserListener);
   } else if (port.on) {
     port.on("message", onMessage);
+    detach = () => port.off?.("message", onMessage);
   } else {
     throw new Error("port has neither addEventListener nor on");
   }
@@ -86,6 +93,7 @@ export function createClient(port: MessagePortLike): Client {
     init: () => call<InitResult>("init"),
     analyze: (pcap) => call<AnalyzeResult>("analyze", { pcap }),
     terminate: async () => {
+      detach();
       for (const { reject } of pending.values()) {
         reject(new Error("client terminated before response"));
       }
