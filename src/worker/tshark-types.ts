@@ -21,6 +21,11 @@ export interface TsharkFactoryOptions {
   print?: (line: string) => void;
   printErr?: (line: string) => void;
   locateFile?: (name: string, scriptDirectory: string) => string;
+  /** Emscripten hook that replaces its own fetch + compile step. */
+  instantiateWasm?: (
+    imports: WebAssembly.Imports,
+    onSuccess: (instance: WebAssembly.Instance, module: WebAssembly.Module) => void,
+  ) => object;
 }
 
 export type TsharkFactory = (

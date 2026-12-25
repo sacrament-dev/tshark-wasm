@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// M4 smoke: the worker must return what the Go server returns for the same
+// packets.
+//
+//   node scripts/smoke-parity.js            compare against the recorded output
+//   node scripts/smoke-parity.js --record   record it again, from the native
+//                                           text2pcap and tshark on PATH
+//
+// Record with the Wireshark version pinned in deps/versions.env, otherwise
+// the comparison reports version differences.
+
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { Worker } = require("node:worker_threads");
+
+const ROOT = path.join(__dirname, "..");
+const PACKETS = path.join(ROOT, "samples", "packets.json");
+const EXPECTED = path.join(ROOT, "samples", "packets.expected.json");
+const packets = JSON.parse(fs.readFileSync(PACKETS, "utf8"));
+
+// text2pcap stamps each packet with the current time, and names the output
+// after its input, so those lines differ on every run.
+const VOLATILE_JSON = /^frame\.(time|time_utc|time_epoch|offset_shift|time_delta|time_delta_displayed|time_relative|interface_id|interface_name|interface_description)(_tree)?(_raw)?$/;
+const VOLATILE_TEXT = /^\s+(Arrival Time|UTC Arrival Time|Epoch Arrival Time|Interface name|Interface description):.*\n/gm;
+
+function stable(value) {
+  if (Array.isArray(value)) return value.map(stable);
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => !VOLATILE_JSON.test(key))
+      .map(([key, v]) => [key, stable(v)]),
+  );
+}
+
+function normalize(json, text) {
+  return {
+    json: stable(json).map((frame) => frame._source.layers),
+    text: text.replace(VOLATILE_TEXT, ""),
+  };
+}
+
+// The same commands and arguments as internal/analyze/service.go.
+function native(hexData) {
+  const words = hexData.split(/\s+/).filter(Boolean);
+  let dump = "";
+  for (let i = 0; i < words.length; i += 16) {
+    dump += `${i.toString(16).padStart(4, "0")} ${words.slice(i, i + 16).join(" ")}\n`;
+  }
+  // tshark refuses to read captures from the sockets Node uses for stdin, so
+  // go through files where the Go server uses pipes.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tshark-parity-"));
+  const run = (program, args) =>
+    execFileSync(program, args, {
+      cwd: dir,
+      maxBuffer: 1 << 28,
+      stdio: ["ignore", "pipe", "ignore"],
+      // Ignore any personal Wireshark profile.
+      env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: dir },
+    });
+  fs.writeFileSync(path.join(dir, "in.txt"), dump);
+  run("text2pcap", ["-l", "1", "in.txt", "in.pcap"]);
+  const json = run("tshark", ["-T", "json", "-V", "-x", "-r", "in.pcap"]);
+  const text = run("tshark", ["-o", "tcp.check_checksum:TRUE", "-V", "-r", "in.pcap"]);
+  fs.rmSync(dir, { recursive: true });
+  return normalize(JSON.parse(json), text.toString());
+}
+
+function firstDifference(a, b, at = "") {
+  if (a === b) return null;
+  if (typeof a === "string" && typeof b === "string" && a.includes("\n")) {
+    const [x, y] = [a.split("\n"), b.split("\n")];
+    const i = x.findIndex((line, n) => line !== y[n]);
+    const n = i === -1 ? x.length : i;
+    return `${at} line ${n + 1}: expected ${JSON.stringify(x[n])}, got ${JSON.stringify(y[n])}`;
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const [keysA, keysB] = [Object.keys(a), Object.keys(b)];
+    for (const key of new Set([...keysA, ...keysB])) {
+      const found = firstDifference(a[key], b[key], `${at}/${key}`);
+      if (found) return found;
+    }
+    // The page colors layers by their position, so the order counts too.
+    if (keysA.join() !== keysB.join()) return `${at}: fields are in another order`;
+    return null;
+  }
+  return `${at}: expected ${JSON.stringify(a)}, got ${JSON.stringify(b)}`;
+}
+
+async function compare() {
+  const expected = JSON.parse(fs.readFileSync(EXPECTED, "utf8"));
+  const { createClient } = require(path.join(ROOT, "dist", "client", "index.js"));
+  const worker = new Worker(path.join(ROOT, "dist", "worker", "index.js"));
+  const client = createClient(worker);
+  let failures = 0;
+
+  for (const [name, hex] of Object.entries(packets)) {
+    let problem;
+    try {
+      const { pcap } = await client.hexToPcap(hex);
+      // Like the server, verify TCP checksums only for the text output.
+      const { json } = await client.analyze(pcap, {
+        output: ["json"],
+        rawFields: true,
+        resolveNames: true,
+      });
+      const { text } = await client.analyze(pcap, {
+        output: ["text"],
+        preferences: { "tcp.check_checksum": "TRUE" },
+        resolveNames: true,
+      });
+      problem = firstDifference(expected[name], normalize(json, text));
+    } catch (e) {
+      problem = e.message;
+    }
+    console.log(`- parity: ${name} ... ${problem ? "FAIL" : "PASS"}`);
+    if (problem) {
+      failures++;
+      console.error(`  ${problem}`);
+    }
+  }
+
+  await client.terminate();
+  if (failures > 0) {
+    console.error(`\n${failures} packet(s) differ from the Go server's output`);
+    process.exit(1);
+  }
+  console.log("\nall packets match the Go server's output");
+}
+
+if (process.argv.includes("--record")) {
+  const recorded = Object.fromEntries(
+    Object.entries(packets).map(([name, hex]) => [name, native(hex)]),
+  );
+  fs.writeFileSync(EXPECTED, JSON.stringify(recorded, null, 1) + "\n");
+  console.log(`recorded ${Object.keys(recorded).length} packets to ${EXPECTED}`);
+} else {
+  compare().catch((e) => {
+    console.error("parity smoke crashed:", e);
+    process.exit(1);
+  });
+}

@@ -5,7 +5,10 @@
 // MessagePort subset we use). This keeps the client environment-neutral.
 
 import type {
+  AnalyzeRequest,
   AnalyzeResult,
+  HexToPcapRequest,
+  HexToPcapResult,
   InitResult,
   Request,
   Response,
@@ -29,9 +32,13 @@ export interface MessagePortLike {
   terminate?(): Promise<number> | void;
 }
 
+export type AnalyzeOptions = Omit<AnalyzeRequest["params"], "pcap">;
+export type HexToPcapOptions = Omit<HexToPcapRequest["params"], "hex">;
+
 export interface Client {
   init(): Promise<InitResult>;
-  analyze(pcap: Uint8Array): Promise<AnalyzeResult>;
+  hexToPcap(hex: string, options?: HexToPcapOptions): Promise<HexToPcapResult>;
+  analyze(pcap: Uint8Array, options?: AnalyzeOptions): Promise<AnalyzeResult>;
   terminate(): Promise<void>;
 }
 
@@ -91,7 +98,10 @@ export function createClient(port: MessagePortLike): Client {
 
   return {
     init: () => call<InitResult>("init"),
-    analyze: (pcap) => call<AnalyzeResult>("analyze", { pcap }),
+    hexToPcap: (hex, options) =>
+      call<HexToPcapResult>("hexToPcap", { ...options, hex }),
+    analyze: (pcap, options) =>
+      call<AnalyzeResult>("analyze", { ...options, pcap }),
     terminate: async () => {
       detach();
       for (const { reject } of pending.values()) {

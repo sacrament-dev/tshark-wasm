@@ -23,7 +23,7 @@ DOCKER_IMAGE  := tshark-wasm-build:local
 
 export ROOT BUILD PREFIX DEPS_SRC DEPS_BUILD
 
-.PHONY: all deps wireshark js smoke smoke-cli smoke-worker smoke-browser clean distclean docker-image shell print-env
+.PHONY: all deps wireshark js smoke smoke-cli smoke-worker smoke-parity smoke-browser clean distclean docker-image shell print-env
 
 all: deps wireshark js
 
@@ -49,7 +49,7 @@ js:
 	# `make smoke` work without re-entering the wireshark build.
 	./scripts/build-js.sh
 
-smoke: smoke-cli smoke-worker
+smoke: smoke-cli smoke-worker smoke-parity
 
 smoke-cli:
 	# emsdk's PATH has /opt/emsdk (a dir containing node/) listed before the
@@ -59,6 +59,10 @@ smoke-cli:
 
 smoke-worker: js
 	env node scripts/smoke-worker.js
+
+# The worker must match the Go server on samples/packets.json.
+smoke-parity: js
+	env node scripts/smoke-parity.js
 
 # M3.3 in-browser smoke. Not wired into the default `make smoke` target
 # because it requires Playwright + a real chromium (~120 MB download).

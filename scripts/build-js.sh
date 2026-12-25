@@ -43,6 +43,7 @@ npx esbuild src/worker/browser.ts \
   --sourcemap \
   --outfile="$DIST/worker/browser.js" \
   "--alias:@tshark-wasm-factory=$WASM_SRC/tshark.js" \
+  "--alias:@text2pcap-wasm-factory=$WASM_SRC/text2pcap.js" \
   "--alias:fs=$NODE_STUB" \
   "--alias:path=$NODE_STUB" \
   "--alias:ws=$NODE_STUB" \

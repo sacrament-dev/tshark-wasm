@@ -1,0 +1,8055 @@
+{
+ "readme-tcp": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500003e31c440008006459ec0a80103c0a801040b2704d2b0f74761286cfda75018faf08ea0000048616c6c6f20646173206973742065696e2054657374",
+     0,
+     76,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "76",
+     "frame.cap_len": "76",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:tcp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500003e31c440008006459ec0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "003e",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "62",
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "80",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "128",
+     "ip.proto_raw": [
+      "06",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "6",
+     "ip.checksum_raw": [
+      "459e",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x459e",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "tcp_raw": [
+     "0b2704d2b0f74761286cfda75018faf08ea00000",
+     34,
+     20,
+     0,
+     1
+    ],
+    "tcp": {
+     "tcp.srcport_raw": [
+      "0b27",
+      34,
+      2,
+      0,
+      5
+     ],
+     "tcp.srcport": "2855",
+     "tcp.dstport_raw": [
+      "04d2",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.dstport": "1234",
+     "tcp.port_raw": [
+      "04d2",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.port": "1234",
+     "tcp.stream": "0",
+     "tcp.stream.pnum": "1",
+     "tcp.completeness": "0",
+     "tcp.completeness_tree": {
+      "tcp.completeness.rst": "0",
+      "tcp.completeness.fin": "0",
+      "tcp.completeness.data": "0",
+      "tcp.completeness.ack": "0",
+      "tcp.completeness.syn-ack": "0",
+      "tcp.completeness.syn": "0",
+      "tcp.completeness.str": "[ Null ]"
+     },
+     "tcp.len": "22",
+     "tcp.seq_raw": "2968995681",
+     "tcp.seq": "1",
+     "tcp.seq_raw_raw": [
+      "b0f74761",
+      38,
+      4,
+      0,
+      7
+     ],
+     "tcp.nxtseq": "23",
+     "tcp.ack_raw": "678231463",
+     "tcp.ack": "1",
+     "tcp.ack_raw_raw": [
+      "286cfda7",
+      42,
+      4,
+      0,
+      7
+     ],
+     "tcp.hdr_len_raw": [
+      "50",
+      46,
+      1,
+      0,
+      4
+     ],
+     "tcp.hdr_len": "20",
+     "tcp.flags_raw": [
+      "18",
+      46,
+      2,
+      4095,
+      5
+     ],
+     "tcp.flags": "0x0018",
+     "tcp.flags_tree": {
+      "tcp.flags.res_raw": [
+       "0",
+       46,
+       1,
+       3584,
+       2
+      ],
+      "tcp.flags.res": "0",
+      "tcp.flags.ae_raw": [
+       "0",
+       46,
+       1,
+       256,
+       2
+      ],
+      "tcp.flags.ae": "0",
+      "tcp.flags.cwr_raw": [
+       "0",
+       47,
+       1,
+       128,
+       2
+      ],
+      "tcp.flags.cwr": "0",
+      "tcp.flags.ece_raw": [
+       "0",
+       47,
+       1,
+       64,
+       2
+      ],
+      "tcp.flags.ece": "0",
+      "tcp.flags.urg_raw": [
+       "0",
+       47,
+       1,
+       32,
+       2
+      ],
+      "tcp.flags.urg": "0",
+      "tcp.flags.ack_raw": [
+       "1",
+       47,
+       1,
+       16,
+       2
+      ],
+      "tcp.flags.ack": "1",
+      "tcp.flags.push_raw": [
+       "1",
+       47,
+       1,
+       8,
+       2
+      ],
+      "tcp.flags.push": "1",
+      "tcp.flags.reset_raw": [
+       "0",
+       47,
+       1,
+       4,
+       2
+      ],
+      "tcp.flags.reset": "0",
+      "tcp.flags.syn_raw": [
+       "0",
+       47,
+       1,
+       2,
+       2
+      ],
+      "tcp.flags.syn": "0",
+      "tcp.flags.fin_raw": [
+       "0",
+       47,
+       1,
+       1,
+       2
+      ],
+      "tcp.flags.fin": "0",
+      "tcp.flags.str_raw": [
+       "5018",
+       46,
+       2,
+       0,
+       26
+      ],
+      "tcp.flags.str": "·······AP···"
+     },
+     "tcp.window_size_value_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      5
+     ],
+     "tcp.window_size_value": "64240",
+     "tcp.window_size_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      7
+     ],
+     "tcp.window_size": "64240",
+     "tcp.window_size_scalefactor_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      15
+     ],
+     "tcp.window_size_scalefactor": "-1",
+     "tcp.checksum_raw": [
+      "8ea0",
+      50,
+      2,
+      0,
+      5
+     ],
+     "tcp.checksum": "0x8ea0",
+     "tcp.checksum.status": "2",
+     "tcp.urgent_pointer_raw": [
+      "0000",
+      52,
+      2,
+      0,
+      5
+     ],
+     "tcp.urgent_pointer": "0",
+     "Timestamps": {
+      "tcp.time_relative": "0.000000000",
+      "tcp.time_delta": "0.000000000"
+     },
+     "tcp.analysis": {
+      "tcp.analysis.bytes_in_flight": "22",
+      "tcp.analysis.push_bytes_sent": "22"
+     },
+     "tcp.payload_raw": [
+      "48616c6c6f20646173206973742065696e2054657374",
+      54,
+      22,
+      0,
+      30
+     ],
+     "tcp.payload": "48:61:6c:6c:6f:20:64:61:73:20:69:73:74:20:65:69:6e:20:54:65:73:74"
+    },
+    "data_raw": [
+     "48616c6c6f20646173206973742065696e2054657374",
+     54,
+     22,
+     0,
+     1
+    ],
+    "data": {
+     "data.data_raw": [
+      "48616c6c6f20646173206973742065696e2054657374",
+      54,
+      22,
+      0,
+      30
+     ],
+     "data.data": "48:61:6c:6c:6f:20:64:61:73:20:69:73:74:20:65:69:6e:20:54:65:73:74",
+     "data.len": "22"
+    }
+   }
+  ],
+  "text": "Frame 1: 76 bytes on wire (608 bits), 76 bytes captured (608 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 76 bytes (608 bits)\n    Capture Length: 76 bytes (608 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:tcp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 62\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 128\n    Protocol: TCP (6)\n    Header Checksum: 0x459e [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nTransmission Control Protocol, Src Port: 2855, Dst Port: 1234, Seq: 1, Ack: 1, Len: 22\n    Source Port: 2855\n    Destination Port: 1234\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Conversation completeness: Incomplete (0)]\n        ..0. .... = RST: Absent\n        ...0 .... = FIN: Absent\n        .... 0... = Data: Absent\n        .... .0.. = ACK: Absent\n        .... ..0. = SYN-ACK: Absent\n        .... ...0 = SYN: Absent\n        [Completeness Flags: [ Null ]]\n    [TCP Segment Len: 22]\n    Sequence Number: 1    (relative sequence number)\n    Sequence Number (raw): 2968995681\n    [Next Sequence Number: 23    (relative sequence number)]\n    Acknowledgment Number: 1    (relative ack number)\n    Acknowledgment number (raw): 678231463\n    0101 .... = Header Length: 20 bytes (5)\n    Flags: 0x018 (PSH, ACK)\n        000. .... .... = Reserved: Not set\n        ...0 .... .... = Accurate ECN: Not set\n        .... 0... .... = Congestion Window Reduced: Not set\n        .... .0.. .... = ECN-Echo: Not set\n        .... ..0. .... = Urgent: Not set\n        .... ...1 .... = Acknowledgment: Set\n        .... .... 1... = Push: Set\n        .... .... .0.. = Reset: Not set\n        .... .... ..0. = Syn: Not set\n        .... .... ...0 = Fin: Not set\n        [TCP Flags: ·······AP···]\n    Window: 64240\n    [Calculated window size: 64240]\n    [Window size scaling factor: -1 (unknown)]\n    Checksum: 0x8ea0 [correct]\n        [Calculated Checksum: 0x8ea0]\n    [Checksum Status: Good]\n    Urgent Pointer: 0\n    [Timestamps]\n        [Time since first frame in this TCP stream: 0.000000000 seconds]\n        [Time since previous frame in this TCP stream: 0.000000000 seconds]\n    [SEQ/ACK analysis]\n        [Bytes in flight: 22]\n        [Bytes sent since last PSH flag: 22]\n    TCP payload (22 bytes)\nData (22 bytes)\n\n0000  48 61 6c 6c 6f 20 64 61 73 20 69 73 74 20 65 69   Hallo das ist ei\n0010  6e 20 54 65 73 74                                 n Test\n    Data: 48616c6c6f20646173206973742065696e2054657374\n    [Length: 22]\n\n"
+ },
+ "arp": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408060001080006040001f46d042e6824c0a80103000000000000c0a80104",
+     0,
+     42,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "42",
+     "frame.cap_len": "42",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:arp"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240806",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0806",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0806",
+     "eth.stream": "0"
+    },
+    "arp_raw": [
+     "0001080006040001f46d042e6824c0a80103000000000000c0a80104",
+     14,
+     28,
+     0,
+     1
+    ],
+    "arp": {
+     "arp.hw.type_raw": [
+      "0001",
+      14,
+      2,
+      0,
+      5
+     ],
+     "arp.hw.type": "1",
+     "arp.proto.type_raw": [
+      "0800",
+      16,
+      2,
+      0,
+      5
+     ],
+     "arp.proto.type": "0x0800",
+     "arp.hw.size_raw": [
+      "06",
+      18,
+      1,
+      0,
+      4
+     ],
+     "arp.hw.size": "6",
+     "arp.proto.size_raw": [
+      "04",
+      19,
+      1,
+      0,
+      4
+     ],
+     "arp.proto.size": "4",
+     "arp.opcode_raw": [
+      "0001",
+      20,
+      2,
+      0,
+      5
+     ],
+     "arp.opcode": "1",
+     "arp.src.hw_mac_raw": [
+      "f46d042e6824",
+      22,
+      6,
+      0,
+      29
+     ],
+     "arp.src.hw_mac": "f4:6d:04:2e:68:24",
+     "arp.src.proto_ipv4_raw": [
+      "c0a80103",
+      28,
+      4,
+      0,
+      32
+     ],
+     "arp.src.proto_ipv4": "192.168.1.3",
+     "arp.dst.hw_mac_raw": [
+      "000000000000",
+      32,
+      6,
+      0,
+      29
+     ],
+     "arp.dst.hw_mac": "00:00:00:00:00:00",
+     "arp.dst.proto_ipv4_raw": [
+      "c0a80104",
+      38,
+      4,
+      0,
+      32
+     ],
+     "arp.dst.proto_ipv4": "192.168.1.4"
+    }
+   }
+  ],
+  "text": "Frame 1: 42 bytes on wire (336 bits), 42 bytes captured (336 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 42 bytes (336 bits)\n    Capture Length: 42 bytes (336 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:arp]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: ARP (0x0806)\n    [Stream index: 0]\nAddress Resolution Protocol (request)\n    Hardware type: Ethernet (1)\n    Protocol type: IPv4 (0x0800)\n    Hardware size: 6\n    Protocol size: 4\n    Opcode: request (1)\n    Sender MAC address: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n    Sender IP address: 192.168.1.3\n    Target MAC address: 00:00:00_00:00:00 (00:00:00:00:00:00)\n    Target IP address: 192.168.1.4\n\n"
+ },
+ "dns": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500003931c4400040118598c0a80103c0a80104c350003500250000123401000001000000000000076578616d706c6503636f6d0000010001",
+     0,
+     71,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "71",
+     "frame.cap_len": "71",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:udp:dns"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500003931c4400040118598c0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0039",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "57",
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "11",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "17",
+     "ip.checksum_raw": [
+      "8598",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x8598",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "udp_raw": [
+     "c350003500250000",
+     34,
+     8,
+     0,
+     1
+    ],
+    "udp": {
+     "udp.srcport_raw": [
+      "c350",
+      34,
+      2,
+      0,
+      5
+     ],
+     "udp.srcport": "50000",
+     "udp.dstport_raw": [
+      "0035",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.dstport": "53",
+     "udp.port_raw": [
+      "0035",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.port": "53",
+     "udp.length_raw": [
+      "0025",
+      38,
+      2,
+      0,
+      5
+     ],
+     "udp.length": "37",
+     "udp.checksum_raw": [
+      "0000",
+      40,
+      2,
+      0,
+      5
+     ],
+     "udp.checksum": "0x0000",
+     "udp.checksum_tree": {
+      "udp.checksum.status_raw": [
+       "0000",
+       40,
+       2,
+       0,
+       4
+      ],
+      "udp.checksum.status": "3"
+     },
+     "udp.stream": "0",
+     "udp.stream.pnum": "1",
+     "Timestamps": {
+      "udp.time_relative": "0.000000000",
+      "udp.time_delta": "0.000000000"
+     },
+     "udp.payload_raw": [
+      "123401000001000000000000076578616d706c6503636f6d0000010001",
+      42,
+      29,
+      0,
+      30
+     ],
+     "udp.payload": "12:34:01:00:00:01:00:00:00:00:00:00:07:65:78:61:6d:70:6c:65:03:63:6f:6d:00:00:01:00:01"
+    },
+    "dns_raw": [
+     "123401000001000000000000076578616d706c6503636f6d0000010001",
+     42,
+     29,
+     0,
+     1
+    ],
+    "dns": {
+     "dns.id_raw": [
+      "1234",
+      42,
+      2,
+      0,
+      5
+     ],
+     "dns.id": "0x1234",
+     "dns.flags_raw": [
+      "0100",
+      44,
+      2,
+      0,
+      5
+     ],
+     "dns.flags": "0x0100",
+     "dns.flags_tree": {
+      "dns.flags.response_raw": [
+       "0",
+       44,
+       2,
+       32768,
+       2
+      ],
+      "dns.flags.response": "0",
+      "dns.flags.opcode_raw": [
+       "0",
+       44,
+       2,
+       30720,
+       5
+      ],
+      "dns.flags.opcode": "0",
+      "dns.flags.truncated_raw": [
+       "0",
+       44,
+       2,
+       512,
+       2
+      ],
+      "dns.flags.truncated": "0",
+      "dns.flags.recdesired_raw": [
+       "1",
+       44,
+       2,
+       256,
+       2
+      ],
+      "dns.flags.recdesired": "1",
+      "dns.flags.z_raw": [
+       "0",
+       44,
+       2,
+       64,
+       2
+      ],
+      "dns.flags.z": "0",
+      "dns.flags.checkdisable_raw": [
+       "0",
+       44,
+       2,
+       16,
+       2
+      ],
+      "dns.flags.checkdisable": "0"
+     },
+     "dns.count.queries_raw": [
+      "0001",
+      46,
+      2,
+      0,
+      5
+     ],
+     "dns.count.queries": "1",
+     "dns.count.answers_raw": [
+      "0000",
+      48,
+      2,
+      0,
+      5
+     ],
+     "dns.count.answers": "0",
+     "dns.count.auth_rr_raw": [
+      "0000",
+      50,
+      2,
+      0,
+      5
+     ],
+     "dns.count.auth_rr": "0",
+     "dns.count.add_rr_raw": [
+      "0000",
+      52,
+      2,
+      0,
+      5
+     ],
+     "dns.count.add_rr": "0",
+     "Queries": {
+      "example.com: type A, class IN": {
+       "dns.qry.name_raw": [
+        "076578616d706c6503636f6d00",
+        54,
+        13,
+        0,
+        26
+       ],
+       "dns.qry.name": "example.com",
+       "dns.qry.name.len_raw": [
+        "076578616d706c6503636f6d00",
+        54,
+        13,
+        0,
+        5
+       ],
+       "dns.qry.name.len": "11",
+       "dns.count.labels_raw": [
+        "076578616d706c6503636f6d00",
+        54,
+        13,
+        0,
+        5
+       ],
+       "dns.count.labels": "2",
+       "dns.qry.type_raw": [
+        "0001",
+        67,
+        2,
+        0,
+        5
+       ],
+       "dns.qry.type": "1",
+       "dns.qry.class_raw": [
+        "0001",
+        69,
+        2,
+        0,
+        5
+       ],
+       "dns.qry.class": "0x0001"
+      }
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 71 bytes on wire (568 bits), 71 bytes captured (568 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 71 bytes (568 bits)\n    Capture Length: 71 bytes (568 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:udp:dns]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 57\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: UDP (17)\n    Header Checksum: 0x8598 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nUser Datagram Protocol, Src Port: 50000, Dst Port: 53\n    Source Port: 50000\n    Destination Port: 53\n    Length: 37\n    Checksum: 0x0000 [zero-value ignored]\n        [Checksum Status: Not present]\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Timestamps]\n        [Time since first frame: 0.000000000 seconds]\n        [Time since previous frame: 0.000000000 seconds]\n    UDP payload (29 bytes)\nDomain Name System (query)\n    Transaction ID: 0x1234\n    Flags: 0x0100 Standard query\n        0... .... .... .... = Response: Message is a query\n        .000 0... .... .... = Opcode: Standard query (0)\n        .... ..0. .... .... = Truncated: Message is not truncated\n        .... ...1 .... .... = Recursion desired: Do query recursively\n        .... .... .0.. .... = Z: reserved (0)\n        .... .... ...0 .... = Non-authenticated data: Unacceptable\n    Questions: 1\n    Answer RRs: 0\n    Authority RRs: 0\n    Additional RRs: 0\n    Queries\n        example.com: type A, class IN\n            Name: example.com\n            [Name Length: 11]\n            [Label Count: 2]\n            Type: A (1) (Host Address)\n            Class: IN (0x0001)\n\n"
+ },
+ "http": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500005f31c440004006857dc0a80103c0a80104c350005000000001000000015018faf020180000474554202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a557365722d4167656e743a20746573740d0a0d0a",
+     0,
+     109,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "109",
+     "frame.cap_len": "109",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:tcp:http"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500005f31c440004006857dc0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "005f",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "95",
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "06",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "6",
+     "ip.checksum_raw": [
+      "857d",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x857d",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "tcp_raw": [
+     "c350005000000001000000015018faf020180000",
+     34,
+     20,
+     0,
+     1
+    ],
+    "tcp": {
+     "tcp.srcport_raw": [
+      "c350",
+      34,
+      2,
+      0,
+      5
+     ],
+     "tcp.srcport": "50000",
+     "tcp.dstport_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.dstport": "80",
+     "tcp.port_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.port": "80",
+     "tcp.stream": "0",
+     "tcp.stream.pnum": "1",
+     "tcp.completeness": "0",
+     "tcp.completeness_tree": {
+      "tcp.completeness.rst": "0",
+      "tcp.completeness.fin": "0",
+      "tcp.completeness.data": "0",
+      "tcp.completeness.ack": "0",
+      "tcp.completeness.syn-ack": "0",
+      "tcp.completeness.syn": "0",
+      "tcp.completeness.str": "[ Null ]"
+     },
+     "tcp.len": "55",
+     "tcp.seq_raw": "1",
+     "tcp.seq": "1",
+     "tcp.seq_raw_raw": [
+      "00000001",
+      38,
+      4,
+      0,
+      7
+     ],
+     "tcp.nxtseq": "56",
+     "tcp.ack_raw": "1",
+     "tcp.ack": "1",
+     "tcp.ack_raw_raw": [
+      "00000001",
+      42,
+      4,
+      0,
+      7
+     ],
+     "tcp.hdr_len_raw": [
+      "50",
+      46,
+      1,
+      0,
+      4
+     ],
+     "tcp.hdr_len": "20",
+     "tcp.flags_raw": [
+      "18",
+      46,
+      2,
+      4095,
+      5
+     ],
+     "tcp.flags": "0x0018",
+     "tcp.flags_tree": {
+      "tcp.flags.res_raw": [
+       "0",
+       46,
+       1,
+       3584,
+       2
+      ],
+      "tcp.flags.res": "0",
+      "tcp.flags.ae_raw": [
+       "0",
+       46,
+       1,
+       256,
+       2
+      ],
+      "tcp.flags.ae": "0",
+      "tcp.flags.cwr_raw": [
+       "0",
+       47,
+       1,
+       128,
+       2
+      ],
+      "tcp.flags.cwr": "0",
+      "tcp.flags.ece_raw": [
+       "0",
+       47,
+       1,
+       64,
+       2
+      ],
+      "tcp.flags.ece": "0",
+      "tcp.flags.urg_raw": [
+       "0",
+       47,
+       1,
+       32,
+       2
+      ],
+      "tcp.flags.urg": "0",
+      "tcp.flags.ack_raw": [
+       "1",
+       47,
+       1,
+       16,
+       2
+      ],
+      "tcp.flags.ack": "1",
+      "tcp.flags.push_raw": [
+       "1",
+       47,
+       1,
+       8,
+       2
+      ],
+      "tcp.flags.push": "1",
+      "tcp.flags.reset_raw": [
+       "0",
+       47,
+       1,
+       4,
+       2
+      ],
+      "tcp.flags.reset": "0",
+      "tcp.flags.syn_raw": [
+       "0",
+       47,
+       1,
+       2,
+       2
+      ],
+      "tcp.flags.syn": "0",
+      "tcp.flags.fin_raw": [
+       "0",
+       47,
+       1,
+       1,
+       2
+      ],
+      "tcp.flags.fin": "0",
+      "tcp.flags.str_raw": [
+       "5018",
+       46,
+       2,
+       0,
+       26
+      ],
+      "tcp.flags.str": "·······AP···"
+     },
+     "tcp.window_size_value_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      5
+     ],
+     "tcp.window_size_value": "64240",
+     "tcp.window_size_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      7
+     ],
+     "tcp.window_size": "64240",
+     "tcp.window_size_scalefactor_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      15
+     ],
+     "tcp.window_size_scalefactor": "-1",
+     "tcp.checksum_raw": [
+      "2018",
+      50,
+      2,
+      0,
+      5
+     ],
+     "tcp.checksum": "0x2018",
+     "tcp.checksum.status": "2",
+     "tcp.urgent_pointer_raw": [
+      "0000",
+      52,
+      2,
+      0,
+      5
+     ],
+     "tcp.urgent_pointer": "0",
+     "Timestamps": {
+      "tcp.time_relative": "0.000000000",
+      "tcp.time_delta": "0.000000000"
+     },
+     "tcp.analysis": {
+      "tcp.analysis.bytes_in_flight": "55",
+      "tcp.analysis.push_bytes_sent": "55"
+     },
+     "tcp.payload_raw": [
+      "474554202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a557365722d4167656e743a20746573740d0a0d0a",
+      54,
+      55,
+      0,
+      30
+     ],
+     "tcp.payload": "47:45:54:20:2f:20:48:54:54:50:2f:31:2e:31:0d:0a:48:6f:73:74:3a:20:65:78:61:6d:70:6c:65:2e:63:6f:6d:0d:0a:55:73:65:72:2d:41:67:65:6e:74:3a:20:74:65:73:74:0d:0a:0d:0a"
+    },
+    "http_raw": [
+     "474554202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a557365722d4167656e743a20746573740d0a0d0a",
+     54,
+     55,
+     0,
+     1
+    ],
+    "http": {
+     "GET / HTTP/1.1\\r\\n": {
+      "http.request.method_raw": [
+       "474554",
+       54,
+       3,
+       0,
+       26
+      ],
+      "http.request.method": "GET",
+      "http.request.uri_raw": [
+       "2f",
+       58,
+       1,
+       0,
+       26
+      ],
+      "http.request.uri": "/",
+      "http.request.version_raw": [
+       "485454502f312e31",
+       60,
+       8,
+       0,
+       26
+      ],
+      "http.request.version": "HTTP/1.1"
+     },
+     "http.host_raw": [
+      "486f73743a206578616d706c652e636f6d0d0a",
+      70,
+      19,
+      0,
+      26
+     ],
+     "http.host": "example.com",
+     "http.request.line_raw": [
+      "557365722d4167656e743a20746573740d0a",
+      89,
+      18,
+      0,
+      26
+     ],
+     "http.request.line": "User-Agent: test\r\n",
+     "http.user_agent_raw": [
+      "557365722d4167656e743a20746573740d0a",
+      89,
+      18,
+      0,
+      26
+     ],
+     "http.user_agent": "test",
+     "\\r\\n": "",
+     "http.request": "1",
+     "http.request.full_uri": "http://example.com/"
+    }
+   }
+  ],
+  "text": "Frame 1: 109 bytes on wire (872 bits), 109 bytes captured (872 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 109 bytes (872 bits)\n    Capture Length: 109 bytes (872 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:tcp:http]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 95\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: TCP (6)\n    Header Checksum: 0x857d [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nTransmission Control Protocol, Src Port: 50000, Dst Port: 80, Seq: 1, Ack: 1, Len: 55\n    Source Port: 50000\n    Destination Port: 80\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Conversation completeness: Incomplete (0)]\n        ..0. .... = RST: Absent\n        ...0 .... = FIN: Absent\n        .... 0... = Data: Absent\n        .... .0.. = ACK: Absent\n        .... ..0. = SYN-ACK: Absent\n        .... ...0 = SYN: Absent\n        [Completeness Flags: [ Null ]]\n    [TCP Segment Len: 55]\n    Sequence Number: 1    (relative sequence number)\n    Sequence Number (raw): 1\n    [Next Sequence Number: 56    (relative sequence number)]\n    Acknowledgment Number: 1    (relative ack number)\n    Acknowledgment number (raw): 1\n    0101 .... = Header Length: 20 bytes (5)\n    Flags: 0x018 (PSH, ACK)\n        000. .... .... = Reserved: Not set\n        ...0 .... .... = Accurate ECN: Not set\n        .... 0... .... = Congestion Window Reduced: Not set\n        .... .0.. .... = ECN-Echo: Not set\n        .... ..0. .... = Urgent: Not set\n        .... ...1 .... = Acknowledgment: Set\n        .... .... 1... = Push: Set\n        .... .... .0.. = Reset: Not set\n        .... .... ..0. = Syn: Not set\n        .... .... ...0 = Fin: Not set\n        [TCP Flags: ·······AP···]\n    Window: 64240\n    [Calculated window size: 64240]\n    [Window size scaling factor: -1 (unknown)]\n    Checksum: 0x2018 [correct]\n        [Calculated Checksum: 0x2018]\n    [Checksum Status: Good]\n    Urgent Pointer: 0\n    [Timestamps]\n        [Time since first frame in this TCP stream: 0.000000000 seconds]\n        [Time since previous frame in this TCP stream: 0.000000000 seconds]\n    [SEQ/ACK analysis]\n        [Bytes in flight: 55]\n        [Bytes sent since last PSH flag: 55]\n    TCP payload (55 bytes)\nHypertext Transfer Protocol\n    GET / HTTP/1.1\\r\\n\n        Request Method: GET\n        Request URI: /\n        Request Version: HTTP/1.1\n    Host: example.com\\r\\n\n    User-Agent: test\\r\\n\n    \\r\\n\n    [Full request URI: http://example.com/]\n\n"
+ },
+ "vlan-icmp": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e68248100006408004500003c31c44000400185a5c0a80103c0a801040800b1a7000100016162636465666768616263646566676861626364656667686162636465666768",
+     0,
+     78,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "78",
+     "frame.cap_len": "78",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:vlan:ethertype:ip:icmp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68248100",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "8100",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x8100",
+     "eth.stream": "0"
+    },
+    "vlan_raw": [
+     "00640800",
+     14,
+     4,
+     0,
+     1
+    ],
+    "vlan": {
+     "vlan.priority_raw": [
+      "0",
+      14,
+      2,
+      57344,
+      5
+     ],
+     "vlan.priority": "0",
+     "vlan.dei_raw": [
+      "0",
+      14,
+      2,
+      4096,
+      2
+     ],
+     "vlan.dei": "0",
+     "vlan.id_raw": [
+      "64",
+      14,
+      2,
+      4095,
+      5
+     ],
+     "vlan.id": "100",
+     "vlan.etype_raw": [
+      "0800",
+      16,
+      2,
+      0,
+      5
+     ],
+     "vlan.etype": "0x0800"
+    },
+    "ip_raw": [
+     "4500003c31c44000400185a5c0a80103c0a80104",
+     18,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      18,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      18,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      19,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       19,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       19,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "003c",
+      20,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "60",
+     "ip.id_raw": [
+      "31c4",
+      22,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      24,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       24,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       24,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       24,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      24,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      26,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "01",
+      27,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "1",
+     "ip.checksum_raw": [
+      "85a5",
+      28,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x85a5",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      34,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      34,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      34,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      34,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "icmp_raw": [
+     "0800b1a7000100016162636465666768616263646566676861626364656667686162636465666768",
+     38,
+     40,
+     0,
+     1
+    ],
+    "icmp": {
+     "icmp.type_raw": [
+      "08",
+      38,
+      1,
+      0,
+      4
+     ],
+     "icmp.type": "8",
+     "icmp.code_raw": [
+      "00",
+      39,
+      1,
+      0,
+      4
+     ],
+     "icmp.code": "0",
+     "icmp.checksum_raw": [
+      "b1a7",
+      40,
+      2,
+      0,
+      5
+     ],
+     "icmp.checksum": "0xb1a7",
+     "icmp.checksum.status": "1",
+     "icmp.ident_raw": [
+      "0001",
+      42,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident": "1",
+     "icmp.ident_le_raw": [
+      "0001",
+      42,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident_le": "256",
+     "icmp.seq_raw": [
+      "0001",
+      44,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq": "1",
+     "icmp.seq_le_raw": [
+      "0001",
+      44,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq_le": "256",
+     "data_raw": [
+      "6162636465666768616263646566676861626364656667686162636465666768",
+      46,
+      32,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "6162636465666768616263646566676861626364656667686162636465666768",
+       46,
+       32,
+       0,
+       30
+      ],
+      "data.data": "61:62:63:64:65:66:67:68:61:62:63:64:65:66:67:68:61:62:63:64:65:66:67:68:61:62:63:64:65:66:67:68",
+      "data.len": "32"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 78 bytes on wire (624 bits), 78 bytes captured (624 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 78 bytes (624 bits)\n    Capture Length: 78 bytes (624 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:vlan:ethertype:ip:icmp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: 802.1Q Virtual LAN (0x8100)\n    [Stream index: 0]\n802.1Q Virtual LAN, PRI: 0, DEI: 0, ID: 100\n    000. .... .... .... = Priority: Best Effort (default) (0)\n    ...0 .... .... .... = DEI: Ineligible\n    .... 0000 0110 0100 = ID: 100\n    Type: IPv4 (0x0800)\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 60\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: ICMP (1)\n    Header Checksum: 0x85a5 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nInternet Control Message Protocol\n    Type: 8 (Echo (ping) request)\n    Code: 0\n    Checksum: 0xb1a7 [correct]\n    [Checksum Status: Good]\n    Identifier (BE): 1 (0x0001)\n    Identifier (LE): 256 (0x0100)\n    Sequence Number (BE): 1 (0x0001)\n    Sequence Number (LE): 256 (0x0100)\n    Data (32 bytes)\n\n0000  61 62 63 64 65 66 67 68 61 62 63 64 65 66 67 68   abcdefghabcdefgh\n0010  61 62 63 64 65 66 67 68 61 62 63 64 65 66 67 68   abcdefghabcdefgh\n        Data: 6162636465666768616263646566676861626364656667686162636465666768\n        [Length: 32]\n\n"
+ },
+ "icmpv6": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682486dd6000000000103a4020010db800000000000000000000000120010db8000000000000000000000002800092a8000100016162636465666768",
+     0,
+     70,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "70",
+     "frame.cap_len": "70",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ipv6:icmpv6:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e682486dd",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "86dd",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x86dd",
+     "eth.stream": "0"
+    },
+    "ipv6_raw": [
+     "6000000000103a4020010db800000000000000000000000120010db8000000000000000000000002",
+     14,
+     40,
+     0,
+     1
+    ],
+    "ipv6": {
+     "ipv6.version_raw": [
+      "60",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ipv6.version": "6",
+     "ip.version_raw": [
+      "6",
+      14,
+      1,
+      240,
+      4
+     ],
+     "ip.version": "6",
+     "ipv6.tclass_raw": [
+      "0",
+      14,
+      4,
+      267386880,
+      7
+     ],
+     "ipv6.tclass": "0x00000000",
+     "ipv6.tclass_tree": {
+      "ipv6.tclass.dscp_raw": [
+       "0",
+       14,
+       4,
+       264241152,
+       7
+      ],
+      "ipv6.tclass.dscp": "0",
+      "ipv6.tclass.ecn_raw": [
+       "0",
+       14,
+       4,
+       3145728,
+       7
+      ],
+      "ipv6.tclass.ecn": "0"
+     },
+     "ipv6.flow_raw": [
+      "0",
+      15,
+      3,
+      1048575,
+      6
+     ],
+     "ipv6.flow": "0x000000",
+     "ipv6.plen_raw": [
+      "0010",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ipv6.plen": "16",
+     "ipv6.nxt_raw": [
+      "3a",
+      20,
+      1,
+      0,
+      4
+     ],
+     "ipv6.nxt": "58",
+     "ipv6.hlim_raw": [
+      "40",
+      21,
+      1,
+      0,
+      4
+     ],
+     "ipv6.hlim": "64",
+     "ipv6.src_raw": [
+      "20010db8000000000000000000000001",
+      22,
+      16,
+      0,
+      33
+     ],
+     "ipv6.src": "2001:db8::1",
+     "ipv6.src_tree": {
+      "ipv6.src_addr_space_raw": [
+       "2001",
+       22,
+       2,
+       0,
+       26
+      ],
+      "ipv6.src_addr_space": "Global Unicast",
+      "ipv6.src_special_purpose_raw": [
+       "20010db8000000000000000000000001",
+       22,
+       16,
+       0,
+       26
+      ],
+      "ipv6.src_special_purpose": "Documentation",
+      "ipv6.src_special_purpose_tree": {
+       "ipv6.src_special_purpose_source_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_source": "0",
+       "ipv6.src_special_purpose_destination_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_destination": "0",
+       "ipv6.src_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_forwardable": "0",
+       "ipv6.src_special_purpose_global_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_global": "0",
+       "ipv6.src_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.addr_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      33
+     ],
+     "ipv6.addr": "2001:db8::2",
+     "ipv6.addr_tree": {
+      "ipv6.addr_space_raw": [
+       "2001",
+       38,
+       2,
+       0,
+       26
+      ],
+      "ipv6.addr_space": "Global Unicast",
+      "ipv6.addr_special_purpose_raw": [
+       "20010db8000000000000000000000002",
+       38,
+       16,
+       0,
+       26
+      ],
+      "ipv6.addr_special_purpose": "Documentation",
+      "ipv6.addr_special_purpose_tree": {
+       "ipv6.addr_special_purpose_source_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_source": "0",
+       "ipv6.addr_special_purpose_destination_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_destination": "0",
+       "ipv6.addr_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_forwardable": "0",
+       "ipv6.addr_special_purpose_global_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_global": "0",
+       "ipv6.addr_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.src_host_raw": [
+      "20010db8000000000000000000000001",
+      22,
+      16,
+      0,
+      26
+     ],
+     "ipv6.src_host": "2001:db8::1",
+     "ipv6.host_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      26
+     ],
+     "ipv6.host": "2001:db8::2",
+     "ipv6.dst_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      33
+     ],
+     "ipv6.dst": "2001:db8::2",
+     "ipv6.dst_tree": {
+      "ipv6.dst_addr_space_raw": [
+       "2001",
+       38,
+       2,
+       0,
+       26
+      ],
+      "ipv6.dst_addr_space": "Global Unicast",
+      "ipv6.dst_special_purpose_raw": [
+       "20010db8000000000000000000000002",
+       38,
+       16,
+       0,
+       26
+      ],
+      "ipv6.dst_special_purpose": "Documentation",
+      "ipv6.dst_special_purpose_tree": {
+       "ipv6.dst_special_purpose_source_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_source": "0",
+       "ipv6.dst_special_purpose_destination_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_destination": "0",
+       "ipv6.dst_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_forwardable": "0",
+       "ipv6.dst_special_purpose_global_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_global": "0",
+       "ipv6.dst_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.dst_host_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      26
+     ],
+     "ipv6.dst_host": "2001:db8::2",
+     "ipv6.stream": "0"
+    },
+    "icmpv6_raw": [
+     "800092a8000100016162636465666768",
+     54,
+     16,
+     0,
+     1
+    ],
+    "icmpv6": {
+     "icmpv6.type_raw": [
+      "80",
+      54,
+      1,
+      0,
+      4
+     ],
+     "icmpv6.type": "128",
+     "icmpv6.code_raw": [
+      "00",
+      55,
+      1,
+      0,
+      4
+     ],
+     "icmpv6.code": "0",
+     "icmpv6.checksum_raw": [
+      "92a8",
+      56,
+      2,
+      0,
+      5
+     ],
+     "icmpv6.checksum": "0x92a8",
+     "icmpv6.checksum.status": "1",
+     "icmpv6.echo.identifier_raw": [
+      "0001",
+      58,
+      2,
+      0,
+      5
+     ],
+     "icmpv6.echo.identifier": "0x0001",
+     "icmpv6.echo.sequence_number_raw": [
+      "0001",
+      60,
+      2,
+      0,
+      5
+     ],
+     "icmpv6.echo.sequence_number": "1",
+     "data_raw": [
+      "6162636465666768",
+      62,
+      8,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "6162636465666768",
+       62,
+       8,
+       0,
+       30
+      ],
+      "data.data": "61:62:63:64:65:66:67:68",
+      "data.len": "8"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 70 bytes on wire (560 bits), 70 bytes captured (560 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 70 bytes (560 bits)\n    Capture Length: 70 bytes (560 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ipv6:icmpv6:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv6 (0x86dd)\n    [Stream index: 0]\nInternet Protocol Version 6, Src: 2001:db8::1, Dst: 2001:db8::2\n    0110 .... = Version: 6\n    .... 0000 0000 .... .... .... .... .... = Traffic Class: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        .... 0000 00.. .... .... .... .... .... = Differentiated Services Codepoint: Default (0)\n        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000\n    Payload Length: 16\n    Next Header: ICMPv6 (58)\n    Hop Limit: 64\n    Source Address: 2001:db8::1\n        [Address Space: Global Unicast]\n        [Special-Purpose Allocation: Documentation]\n            [Source: False]\n            [Destination: False]\n            [Forwardable: False]\n            [Globally Reachable: False]\n            [Reserved-by-Protocol: False]\n    Destination Address: 2001:db8::2\n        [Address Space: Global Unicast]\n        [Special-Purpose Allocation: Documentation]\n            [Source: False]\n            [Destination: False]\n            [Forwardable: False]\n            [Globally Reachable: False]\n            [Reserved-by-Protocol: False]\n    [Stream index: 0]\nInternet Control Message Protocol v6\n    Type: Echo (ping) request (128)\n    Code: 0\n    Checksum: 0x92a8 [correct]\n    [Checksum Status: Good]\n    Identifier: 0x0001\n    Sequence: 1\n    Data (8 bytes)\n\n0000  61 62 63 64 65 66 67 68                           abcdefgh\n        Data: 6162636465666768\n        [Length: 8]\n\n"
+ },
+ "srv6": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682486dd6000000000482b4020010db800000000000000000000000120010db8000000000000000000000002040404010100000020010db800000000000000000000000220010db80000000000000000000000014500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+     0,
+     126,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "126",
+     "frame.cap_len": "126",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ipv6:ipv6.routing:ip:icmp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e682486dd",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "86dd",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x86dd",
+     "eth.stream": "0"
+    },
+    "ipv6_raw": [
+     "6000000000482b4020010db800000000000000000000000120010db8000000000000000000000002040404010100000020010db800000000000000000000000220010db8000000000000000000000001",
+     14,
+     80,
+     0,
+     1
+    ],
+    "ipv6": {
+     "ipv6.version_raw": [
+      "60",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ipv6.version": "6",
+     "ip.version_raw": [
+      "6",
+      14,
+      1,
+      240,
+      4
+     ],
+     "ip.version": "6",
+     "ipv6.tclass_raw": [
+      "0",
+      14,
+      4,
+      267386880,
+      7
+     ],
+     "ipv6.tclass": "0x00000000",
+     "ipv6.tclass_tree": {
+      "ipv6.tclass.dscp_raw": [
+       "0",
+       14,
+       4,
+       264241152,
+       7
+      ],
+      "ipv6.tclass.dscp": "0",
+      "ipv6.tclass.ecn_raw": [
+       "0",
+       14,
+       4,
+       3145728,
+       7
+      ],
+      "ipv6.tclass.ecn": "0"
+     },
+     "ipv6.flow_raw": [
+      "0",
+      15,
+      3,
+      1048575,
+      6
+     ],
+     "ipv6.flow": "0x000000",
+     "ipv6.plen_raw": [
+      "0048",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ipv6.plen": "72",
+     "ipv6.nxt_raw": [
+      "2b",
+      20,
+      1,
+      0,
+      4
+     ],
+     "ipv6.nxt": "43",
+     "ipv6.hlim_raw": [
+      "40",
+      21,
+      1,
+      0,
+      4
+     ],
+     "ipv6.hlim": "64",
+     "ipv6.src_raw": [
+      "20010db8000000000000000000000001",
+      22,
+      16,
+      0,
+      33
+     ],
+     "ipv6.src": "2001:db8::1",
+     "ipv6.src_tree": {
+      "ipv6.src_addr_space_raw": [
+       "2001",
+       22,
+       2,
+       0,
+       26
+      ],
+      "ipv6.src_addr_space": "Global Unicast",
+      "ipv6.src_special_purpose_raw": [
+       "20010db8000000000000000000000001",
+       22,
+       16,
+       0,
+       26
+      ],
+      "ipv6.src_special_purpose": "Documentation",
+      "ipv6.src_special_purpose_tree": {
+       "ipv6.src_special_purpose_source_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_source": "0",
+       "ipv6.src_special_purpose_destination_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_destination": "0",
+       "ipv6.src_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_forwardable": "0",
+       "ipv6.src_special_purpose_global_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_global": "0",
+       "ipv6.src_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000001",
+        22,
+        16,
+        0,
+        2
+       ],
+       "ipv6.src_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.addr_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      33
+     ],
+     "ipv6.addr": "2001:db8::2",
+     "ipv6.addr_tree": {
+      "ipv6.addr_space_raw": [
+       "2001",
+       38,
+       2,
+       0,
+       26
+      ],
+      "ipv6.addr_space": "Global Unicast",
+      "ipv6.addr_special_purpose_raw": [
+       "20010db8000000000000000000000002",
+       38,
+       16,
+       0,
+       26
+      ],
+      "ipv6.addr_special_purpose": "Documentation",
+      "ipv6.addr_special_purpose_tree": {
+       "ipv6.addr_special_purpose_source_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_source": "0",
+       "ipv6.addr_special_purpose_destination_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_destination": "0",
+       "ipv6.addr_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_forwardable": "0",
+       "ipv6.addr_special_purpose_global_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_global": "0",
+       "ipv6.addr_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.addr_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.src_host_raw": [
+      "20010db8000000000000000000000001",
+      22,
+      16,
+      0,
+      26
+     ],
+     "ipv6.src_host": "2001:db8::1",
+     "ipv6.host_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      26
+     ],
+     "ipv6.host": "2001:db8::2",
+     "ipv6.dst_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      33
+     ],
+     "ipv6.dst": "2001:db8::2",
+     "ipv6.dst_tree": {
+      "ipv6.dst_addr_space_raw": [
+       "2001",
+       38,
+       2,
+       0,
+       26
+      ],
+      "ipv6.dst_addr_space": "Global Unicast",
+      "ipv6.dst_special_purpose_raw": [
+       "20010db8000000000000000000000002",
+       38,
+       16,
+       0,
+       26
+      ],
+      "ipv6.dst_special_purpose": "Documentation",
+      "ipv6.dst_special_purpose_tree": {
+       "ipv6.dst_special_purpose_source_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_source": "0",
+       "ipv6.dst_special_purpose_destination_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_destination": "0",
+       "ipv6.dst_special_purpose_forwardable_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_forwardable": "0",
+       "ipv6.dst_special_purpose_global_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_global": "0",
+       "ipv6.dst_special_purpose_reserved_raw": [
+        "20010db8000000000000000000000002",
+        38,
+        16,
+        0,
+        2
+       ],
+       "ipv6.dst_special_purpose_reserved": "0"
+      }
+     },
+     "ipv6.dst_host_raw": [
+      "20010db8000000000000000000000002",
+      38,
+      16,
+      0,
+      26
+     ],
+     "ipv6.dst_host": "2001:db8::2",
+     "ipv6.stream": "0",
+     "ipv6.routing_raw": [
+      "040404010100000020010db800000000000000000000000220010db8000000000000000000000001",
+      54,
+      40,
+      0,
+      1
+     ],
+     "ipv6.routing": {
+      "ipv6.routing.nxt_raw": [
+       "04",
+       54,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.nxt": "4",
+      "ipv6.routing.len_raw": [
+       "04",
+       55,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.len": "4",
+      "ipv6.routing.len_oct_raw": [
+       "04",
+       55,
+       1,
+       0,
+       5
+      ],
+      "ipv6.routing.len_oct": "40",
+      "ipv6.routing.type_raw": [
+       "04",
+       56,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.type": "4",
+      "ipv6.routing.segleft_raw": [
+       "01",
+       57,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.segleft": "1",
+      "ipv6.routing.srh.last_entry_raw": [
+       "01",
+       58,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.srh.last_entry": "1",
+      "ipv6.routing.srh.flags_raw": [
+       "00",
+       59,
+       1,
+       0,
+       4
+      ],
+      "ipv6.routing.srh.flags": "0x00",
+      "ipv6.routing.srh.tag_raw": [
+       "0000",
+       60,
+       2,
+       0,
+       30
+      ],
+      "ipv6.routing.srh.tag": "00:00",
+      "ipv6.routing.srh.addr_raw": [
+       "20010db8000000000000000000000001",
+       78,
+       16,
+       0,
+       33
+      ],
+      "ipv6.routing.srh.addr": "2001:db8::1"
+     }
+    },
+    "ip_raw": [
+     "4500002031c440004001f5160a0000010a000002",
+     94,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      94,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      94,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      95,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       95,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       95,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0020",
+      96,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "32",
+     "ip.id_raw": [
+      "31c4",
+      98,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      100,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       100,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       100,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       100,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      100,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      102,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "01",
+      103,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "1",
+     "ip.checksum_raw": [
+      "f516",
+      104,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0xf516",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "0a000001",
+      106,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "10.0.0.1",
+     "ip.addr_raw": [
+      "0a000002",
+      110,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "10.0.0.2",
+     "ip.src_host_raw": [
+      "0a000001",
+      106,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "10.0.0.1",
+     "ip.host_raw": [
+      "0a000002",
+      110,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "10.0.0.2",
+     "ip.dst_raw": [
+      "0a000002",
+      110,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "10.0.0.2",
+     "ip.dst_host_raw": [
+      "0a000002",
+      110,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "10.0.0.2",
+     "ip.stream": "0"
+    },
+    "icmp_raw": [
+     "0800192d0001000170696e67",
+     114,
+     12,
+     0,
+     1
+    ],
+    "icmp": {
+     "icmp.type_raw": [
+      "08",
+      114,
+      1,
+      0,
+      4
+     ],
+     "icmp.type": "8",
+     "icmp.code_raw": [
+      "00",
+      115,
+      1,
+      0,
+      4
+     ],
+     "icmp.code": "0",
+     "icmp.checksum_raw": [
+      "192d",
+      116,
+      2,
+      0,
+      5
+     ],
+     "icmp.checksum": "0x192d",
+     "icmp.checksum.status": "1",
+     "icmp.ident_raw": [
+      "0001",
+      118,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident": "1",
+     "icmp.ident_le_raw": [
+      "0001",
+      118,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident_le": "256",
+     "icmp.seq_raw": [
+      "0001",
+      120,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq": "1",
+     "icmp.seq_le_raw": [
+      "0001",
+      120,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq_le": "256",
+     "data_raw": [
+      "70696e67",
+      122,
+      4,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "70696e67",
+       122,
+       4,
+       0,
+       30
+      ],
+      "data.data": "70:69:6e:67",
+      "data.len": "4"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 126 bytes on wire (1008 bits), 126 bytes captured (1008 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 126 bytes (1008 bits)\n    Capture Length: 126 bytes (1008 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ipv6:ipv6.routing:ip:icmp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv6 (0x86dd)\n    [Stream index: 0]\nInternet Protocol Version 6, Src: 2001:db8::1, Dst: 2001:db8::2\n    0110 .... = Version: 6\n    .... 0000 0000 .... .... .... .... .... = Traffic Class: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        .... 0000 00.. .... .... .... .... .... = Differentiated Services Codepoint: Default (0)\n        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000\n    Payload Length: 72\n    Next Header: Routing Header for IPv6 (43)\n    Hop Limit: 64\n    Source Address: 2001:db8::1\n        [Address Space: Global Unicast]\n        [Special-Purpose Allocation: Documentation]\n            [Source: False]\n            [Destination: False]\n            [Forwardable: False]\n            [Globally Reachable: False]\n            [Reserved-by-Protocol: False]\n    Destination Address: 2001:db8::2\n        [Address Space: Global Unicast]\n        [Special-Purpose Allocation: Documentation]\n            [Source: False]\n            [Destination: False]\n            [Forwardable: False]\n            [Globally Reachable: False]\n            [Reserved-by-Protocol: False]\n    [Stream index: 0]\n    Routing Header for IPv6 (Segment Routing)\n        Next Header: IPIP (4)\n        Length: 4\n        [Length: 40 bytes]\n        Type: Segment Routing (4)\n        Segments Left: 1\n        Last Entry: 1\n        Flags: 0x00\n        Tag: 0000\n        Address[0]: 2001:db8::2\n        Address[1]: 2001:db8::1\nInternet Protocol Version 4, Src: 10.0.0.1, Dst: 10.0.0.2\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 32\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: ICMP (1)\n    Header Checksum: 0xf516 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 10.0.0.1\n    Destination Address: 10.0.0.2\n    [Stream index: 0]\nInternet Control Message Protocol\n    Type: 8 (Echo (ping) request)\n    Code: 0\n    Checksum: 0x192d [correct]\n    [Checksum Status: Good]\n    Identifier (BE): 1 (0x0001)\n    Identifier (LE): 256 (0x0100)\n    Sequence Number (BE): 1 (0x0001)\n    Sequence Number (LE): 256 (0x0100)\n    Data (4 bytes)\n\n0000  70 69 6e 67                                       ping\n        Data: 70696e67\n        [Length: 4]\n\n"
+ },
+ "ip-in-ip": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500003431c44000400485aac0a80103c0a801044500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+     0,
+     66,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "66",
+     "frame.cap_len": "66",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:ip:icmp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500002031c440004001f5160a0000010a000002",
+     34,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      34,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      34,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      35,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       35,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       35,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0020",
+      36,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "32",
+     "ip.id_raw": [
+      "31c4",
+      38,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      40,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       40,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       40,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       40,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      40,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      42,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "01",
+      43,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "1",
+     "ip.checksum_raw": [
+      "f516",
+      44,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0xf516",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "0a000001",
+      46,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "10.0.0.1",
+     "ip.addr_raw": [
+      "0a000002",
+      50,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "10.0.0.2",
+     "ip.src_host_raw": [
+      "0a000001",
+      46,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "10.0.0.1",
+     "ip.host_raw": [
+      "0a000002",
+      50,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "10.0.0.2",
+     "ip.dst_raw": [
+      "0a000002",
+      50,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "10.0.0.2",
+     "ip.dst_host_raw": [
+      "0a000002",
+      50,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "10.0.0.2",
+     "ip.stream": "1"
+    },
+    "icmp_raw": [
+     "0800192d0001000170696e67",
+     54,
+     12,
+     0,
+     1
+    ],
+    "icmp": {
+     "icmp.type_raw": [
+      "08",
+      54,
+      1,
+      0,
+      4
+     ],
+     "icmp.type": "8",
+     "icmp.code_raw": [
+      "00",
+      55,
+      1,
+      0,
+      4
+     ],
+     "icmp.code": "0",
+     "icmp.checksum_raw": [
+      "192d",
+      56,
+      2,
+      0,
+      5
+     ],
+     "icmp.checksum": "0x192d",
+     "icmp.checksum.status": "1",
+     "icmp.ident_raw": [
+      "0001",
+      58,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident": "1",
+     "icmp.ident_le_raw": [
+      "0001",
+      58,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident_le": "256",
+     "icmp.seq_raw": [
+      "0001",
+      60,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq": "1",
+     "icmp.seq_le_raw": [
+      "0001",
+      60,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq_le": "256",
+     "data_raw": [
+      "70696e67",
+      62,
+      4,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "70696e67",
+       62,
+       4,
+       0,
+       30
+      ],
+      "data.data": "70:69:6e:67",
+      "data.len": "4"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 66 bytes on wire (528 bits), 66 bytes captured (528 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 66 bytes (528 bits)\n    Capture Length: 66 bytes (528 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:ip:icmp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 52\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: IPIP (4)\n    Header Checksum: 0x85aa [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 10.0.0.1, Dst: 10.0.0.2\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 32\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: ICMP (1)\n    Header Checksum: 0xf516 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 10.0.0.1\n    Destination Address: 10.0.0.2\n    [Stream index: 1]\nInternet Control Message Protocol\n    Type: 8 (Echo (ping) request)\n    Code: 0\n    Checksum: 0x192d [correct]\n    [Checksum Status: Good]\n    Identifier (BE): 1 (0x0001)\n    Identifier (LE): 256 (0x0100)\n    Sequence Number (BE): 1 (0x0001)\n    Sequence Number (LE): 256 (0x0100)\n    Data (4 bytes)\n\n0000  70 69 6e 67                                       ping\n        Data: 70696e67\n        [Length: 4]\n\n"
+ },
+ "vxlan": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500005231c440004011857fc0a80103c0a80104c35012b5003e00000800000000006400080027b32363f46d042e682408004500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+     0,
+     96,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "96",
+     "frame.cap_len": "96",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:udp:vxlan:eth:ethertype:ip:icmp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     50,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      50,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       50,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       50,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       50,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       50,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       50,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       50,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       50,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       50,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       50,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       50,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       50,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      56,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       56,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       56,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       56,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       56,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       56,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       56,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       56,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       56,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       56,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       56,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       56,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      62,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500002031c440004001f5160a0000010a000002",
+     64,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      64,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      64,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      65,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       65,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       65,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0020",
+      66,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "32",
+     "ip.id_raw": [
+      "31c4",
+      68,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      70,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       70,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       70,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       70,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      70,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      72,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "01",
+      73,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "1",
+     "ip.checksum_raw": [
+      "f516",
+      74,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0xf516",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "0a000001",
+      76,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "10.0.0.1",
+     "ip.addr_raw": [
+      "0a000002",
+      80,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "10.0.0.2",
+     "ip.src_host_raw": [
+      "0a000001",
+      76,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "10.0.0.1",
+     "ip.host_raw": [
+      "0a000002",
+      80,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "10.0.0.2",
+     "ip.dst_raw": [
+      "0a000002",
+      80,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "10.0.0.2",
+     "ip.dst_host_raw": [
+      "0a000002",
+      80,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "10.0.0.2",
+     "ip.stream": "1"
+    },
+    "udp_raw": [
+     "c35012b5003e0000",
+     34,
+     8,
+     0,
+     1
+    ],
+    "udp": {
+     "udp.srcport_raw": [
+      "c350",
+      34,
+      2,
+      0,
+      5
+     ],
+     "udp.srcport": "50000",
+     "udp.dstport_raw": [
+      "12b5",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.dstport": "4789",
+     "udp.port_raw": [
+      "12b5",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.port": "4789",
+     "udp.length_raw": [
+      "003e",
+      38,
+      2,
+      0,
+      5
+     ],
+     "udp.length": "62",
+     "udp.checksum_raw": [
+      "0000",
+      40,
+      2,
+      0,
+      5
+     ],
+     "udp.checksum": "0x0000",
+     "udp.checksum_tree": {
+      "udp.checksum.status_raw": [
+       "0000",
+       40,
+       2,
+       0,
+       4
+      ],
+      "udp.checksum.status": "3"
+     },
+     "udp.stream": "0",
+     "udp.stream.pnum": "1",
+     "Timestamps": {
+      "udp.time_relative": "0.000000000",
+      "udp.time_delta": "0.000000000"
+     },
+     "udp.payload_raw": [
+      "0800000000006400080027b32363f46d042e682408004500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+      42,
+      54,
+      0,
+      30
+     ],
+     "udp.payload": "08:00:00:00:00:00:64:00:08:00:27:b3:23:63:f4:6d:04:2e:68:24:08:00:45:00:00:20:31:c4:40:00:40:01:f5:16:0a:00:00:01:0a:00:00:02:08:00:19:2d:00:01:00:01:70:69:6e:67"
+    },
+    "vxlan_raw": [
+     "0800000000006400",
+     42,
+     8,
+     0,
+     1
+    ],
+    "vxlan": {
+     "vxlan.flags_raw": [
+      "0800",
+      42,
+      2,
+      0,
+      5
+     ],
+     "vxlan.flags": "0x0800",
+     "vxlan.flags_tree": {
+      "vxlan.flag_g_raw": [
+       "0",
+       42,
+       2,
+       32768,
+       2
+      ],
+      "vxlan.flag_g": "0",
+      "vxlan.flag_i_raw": [
+       "1",
+       42,
+       2,
+       2048,
+       2
+      ],
+      "vxlan.flag_i": "1",
+      "vxlan.flag_d_raw": [
+       "0",
+       42,
+       2,
+       64,
+       2
+      ],
+      "vxlan.flag_d": "0",
+      "vxlan.flag_a_raw": [
+       "0",
+       42,
+       2,
+       8,
+       2
+      ],
+      "vxlan.flag_a": "0",
+      "vxlan.flags_reserved_raw": [
+       "0",
+       42,
+       2,
+       30647,
+       5
+      ],
+      "vxlan.flags_reserved": "0x0000"
+     },
+     "vxlan.gbp_raw": [
+      "0000",
+      44,
+      2,
+      0,
+      5
+     ],
+     "vxlan.gbp": "0",
+     "vxlan.vni_raw": [
+      "000064",
+      46,
+      3,
+      0,
+      6
+     ],
+     "vxlan.vni": "100",
+     "vxlan.reserved8_raw": [
+      "00",
+      49,
+      1,
+      0,
+      4
+     ],
+     "vxlan.reserved8": "0"
+    },
+    "icmp_raw": [
+     "0800192d0001000170696e67",
+     84,
+     12,
+     0,
+     1
+    ],
+    "icmp": {
+     "icmp.type_raw": [
+      "08",
+      84,
+      1,
+      0,
+      4
+     ],
+     "icmp.type": "8",
+     "icmp.code_raw": [
+      "00",
+      85,
+      1,
+      0,
+      4
+     ],
+     "icmp.code": "0",
+     "icmp.checksum_raw": [
+      "192d",
+      86,
+      2,
+      0,
+      5
+     ],
+     "icmp.checksum": "0x192d",
+     "icmp.checksum.status": "1",
+     "icmp.ident_raw": [
+      "0001",
+      88,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident": "1",
+     "icmp.ident_le_raw": [
+      "0001",
+      88,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident_le": "256",
+     "icmp.seq_raw": [
+      "0001",
+      90,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq": "1",
+     "icmp.seq_le_raw": [
+      "0001",
+      90,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq_le": "256",
+     "data_raw": [
+      "70696e67",
+      92,
+      4,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "70696e67",
+       92,
+       4,
+       0,
+       30
+      ],
+      "data.data": "70:69:6e:67",
+      "data.len": "4"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 96 bytes on wire (768 bits), 96 bytes captured (768 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 96 bytes (768 bits)\n    Capture Length: 96 bytes (768 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:udp:vxlan:eth:ethertype:ip:icmp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 82\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: UDP (17)\n    Header Checksum: 0x857f [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nUser Datagram Protocol, Src Port: 50000, Dst Port: 4789\n    Source Port: 50000\n    Destination Port: 4789\n    Length: 62\n    Checksum: 0x0000 [zero-value ignored]\n        [Checksum Status: Not present]\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Timestamps]\n        [Time since first frame: 0.000000000 seconds]\n        [Time since previous frame: 0.000000000 seconds]\n    UDP payload (54 bytes)\nVirtual eXtensible Local Area Network\n    Flags: 0x0800, VXLAN Network ID (VNI)\n        0... .... .... .... = GBP Extension: Not defined\n        .... 1... .... .... = VXLAN Network ID (VNI): True\n        .... .... .0.. .... = Don't Learn: False\n        .... .... .... 0... = Policy Applied: False\n        .000 .000 0.00 .000 = Reserved(R): 0x0000\n    Group Policy ID: 0\n    VXLAN Network Identifier (VNI): 100\n    Reserved: 0\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 10.0.0.1, Dst: 10.0.0.2\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 32\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: ICMP (1)\n    Header Checksum: 0xf516 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 10.0.0.1\n    Destination Address: 10.0.0.2\n    [Stream index: 1]\nInternet Control Message Protocol\n    Type: 8 (Echo (ping) request)\n    Code: 0\n    Checksum: 0x192d [correct]\n    [Checksum Status: Good]\n    Identifier (BE): 1 (0x0001)\n    Identifier (LE): 256 (0x0100)\n    Sequence Number (BE): 1 (0x0001)\n    Sequence Number (LE): 256 (0x0100)\n    Data (4 bytes)\n\n0000  70 69 6e 67                                       ping\n        Data: 70696e67\n        [Length: 4]\n\n"
+ },
+ "gtp-u": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500004431c440004011858dc0a80103c0a80104086808680030000030ff0020000000014500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+     0,
+     82,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "82",
+     "frame.cap_len": "82",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:udp:gtp:ip:icmp:data"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500002031c440004001f5160a0000010a000002",
+     50,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      50,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      50,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      51,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       51,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       51,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0020",
+      52,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "32",
+     "ip.id_raw": [
+      "31c4",
+      54,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      56,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       56,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       56,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       56,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      56,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      58,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "01",
+      59,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "1",
+     "ip.checksum_raw": [
+      "f516",
+      60,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0xf516",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "0a000001",
+      62,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "10.0.0.1",
+     "ip.addr_raw": [
+      "0a000002",
+      66,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "10.0.0.2",
+     "ip.src_host_raw": [
+      "0a000001",
+      62,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "10.0.0.1",
+     "ip.host_raw": [
+      "0a000002",
+      66,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "10.0.0.2",
+     "ip.dst_raw": [
+      "0a000002",
+      66,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "10.0.0.2",
+     "ip.dst_host_raw": [
+      "0a000002",
+      66,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "10.0.0.2",
+     "ip.stream": "1"
+    },
+    "udp_raw": [
+     "0868086800300000",
+     34,
+     8,
+     0,
+     1
+    ],
+    "udp": {
+     "udp.srcport_raw": [
+      "0868",
+      34,
+      2,
+      0,
+      5
+     ],
+     "udp.srcport": "2152",
+     "udp.dstport_raw": [
+      "0868",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.dstport": "2152",
+     "udp.port_raw": [
+      "0868",
+      36,
+      2,
+      0,
+      5
+     ],
+     "udp.port": "2152",
+     "udp.length_raw": [
+      "0030",
+      38,
+      2,
+      0,
+      5
+     ],
+     "udp.length": "48",
+     "udp.checksum_raw": [
+      "0000",
+      40,
+      2,
+      0,
+      5
+     ],
+     "udp.checksum": "0x0000",
+     "udp.checksum_tree": {
+      "udp.checksum.status_raw": [
+       "0000",
+       40,
+       2,
+       0,
+       4
+      ],
+      "udp.checksum.status": "3"
+     },
+     "udp.stream": "0",
+     "udp.stream.pnum": "1",
+     "Timestamps": {
+      "udp.time_relative": "0.000000000",
+      "udp.time_delta": "0.000000000"
+     },
+     "udp.payload_raw": [
+      "30ff0020000000014500002031c440004001f5160a0000010a0000020800192d0001000170696e67",
+      42,
+      40,
+      0,
+      30
+     ],
+     "udp.payload": "30:ff:00:20:00:00:00:01:45:00:00:20:31:c4:40:00:40:01:f5:16:0a:00:00:01:0a:00:00:02:08:00:19:2d:00:01:00:01:70:69:6e:67"
+    },
+    "gtp_raw": [
+     "30ff002000000001",
+     42,
+     8,
+     0,
+     1
+    ],
+    "gtp": {
+     "gtp.flags_raw": [
+      "30",
+      42,
+      1,
+      0,
+      4
+     ],
+     "gtp.flags": "0x30",
+     "gtp.flags_tree": {
+      "gtp.flags.version_raw": [
+       "1",
+       42,
+       1,
+       224,
+       4
+      ],
+      "gtp.flags.version": "1",
+      "gtp.flags.payload_raw": [
+       "1",
+       42,
+       1,
+       16,
+       4
+      ],
+      "gtp.flags.payload": "1",
+      "gtp.flags.reserved_raw": [
+       "0",
+       42,
+       1,
+       8,
+       4
+      ],
+      "gtp.flags.reserved": "0",
+      "gtp.flags.e_raw": [
+       "0",
+       42,
+       1,
+       4,
+       2
+      ],
+      "gtp.flags.e": "0",
+      "gtp.flags.s_raw": [
+       "0",
+       42,
+       1,
+       2,
+       2
+      ],
+      "gtp.flags.s": "0",
+      "gtp.flags.pn_raw": [
+       "0",
+       42,
+       1,
+       1,
+       2
+      ],
+      "gtp.flags.pn": "0"
+     },
+     "gtp.message_raw": [
+      "ff",
+      43,
+      1,
+      0,
+      4
+     ],
+     "gtp.message": "0xff",
+     "gtp.length_raw": [
+      "0020",
+      44,
+      2,
+      0,
+      5
+     ],
+     "gtp.length": "32",
+     "gtp.teid_raw": [
+      "00000001",
+      46,
+      4,
+      0,
+      7
+     ],
+     "gtp.teid": "0x00000001"
+    },
+    "icmp_raw": [
+     "0800192d0001000170696e67",
+     70,
+     12,
+     0,
+     1
+    ],
+    "icmp": {
+     "icmp.type_raw": [
+      "08",
+      70,
+      1,
+      0,
+      4
+     ],
+     "icmp.type": "8",
+     "icmp.code_raw": [
+      "00",
+      71,
+      1,
+      0,
+      4
+     ],
+     "icmp.code": "0",
+     "icmp.checksum_raw": [
+      "192d",
+      72,
+      2,
+      0,
+      5
+     ],
+     "icmp.checksum": "0x192d",
+     "icmp.checksum.status": "1",
+     "icmp.ident_raw": [
+      "0001",
+      74,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident": "1",
+     "icmp.ident_le_raw": [
+      "0001",
+      74,
+      2,
+      0,
+      5
+     ],
+     "icmp.ident_le": "256",
+     "icmp.seq_raw": [
+      "0001",
+      76,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq": "1",
+     "icmp.seq_le_raw": [
+      "0001",
+      76,
+      2,
+      0,
+      5
+     ],
+     "icmp.seq_le": "256",
+     "data_raw": [
+      "70696e67",
+      78,
+      4,
+      0,
+      1
+     ],
+     "data": {
+      "data.data_raw": [
+       "70696e67",
+       78,
+       4,
+       0,
+       30
+      ],
+      "data.data": "70:69:6e:67",
+      "data.len": "4"
+     }
+    }
+   }
+  ],
+  "text": "Frame 1: 82 bytes on wire (656 bits), 82 bytes captured (656 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 82 bytes (656 bits)\n    Capture Length: 82 bytes (656 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:udp:gtp:ip:icmp:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 68\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: UDP (17)\n    Header Checksum: 0x858d [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nUser Datagram Protocol, Src Port: 2152, Dst Port: 2152\n    Source Port: 2152\n    Destination Port: 2152\n    Length: 48\n    Checksum: 0x0000 [zero-value ignored]\n        [Checksum Status: Not present]\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Timestamps]\n        [Time since first frame: 0.000000000 seconds]\n        [Time since previous frame: 0.000000000 seconds]\n    UDP payload (40 bytes)\nGPRS Tunneling Protocol\n    Flags: 0x30\n        001. .... = Version: GTP release 99 version (1)\n        ...1 .... = Protocol type: GTP (1)\n        .... 0... = Reserved: 0\n        .... .0.. = Is Next Extension Header present?: No\n        .... ..0. = Is Sequence Number present?: No\n        .... ...0 = Is N-PDU number present?: No\n    Message Type: T-PDU (0xff)\n    Length: 32\n    TEID: 0x00000001 (1)\nInternet Protocol Version 4, Src: 10.0.0.1, Dst: 10.0.0.2\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 32\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: ICMP (1)\n    Header Checksum: 0xf516 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 10.0.0.1\n    Destination Address: 10.0.0.2\n    [Stream index: 1]\nInternet Control Message Protocol\n    Type: 8 (Echo (ping) request)\n    Code: 0\n    Checksum: 0x192d [correct]\n    [Checksum Status: Good]\n    Identifier (BE): 1 (0x0001)\n    Identifier (LE): 256 (0x0100)\n    Sequence Number (BE): 1 (0x0001)\n    Sequence Number (LE): 256 (0x0100)\n    Data (4 bytes)\n\n0000  70 69 6e 67                                       ping\n        Data: 70696e67\n        [Length: 4]\n\n"
+ },
+ "binary-payload": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500004431c4400040068598c0a80103c0a80104c350005000000001000000015018faf08c1c0000474554202f0001071b7f80ffe3818220485454502f312e310d0a0d0a",
+     0,
+     82,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "82",
+     "frame.cap_len": "82",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:tcp:http"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500004431c4400040068598c0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0044",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "68",
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "06",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "6",
+     "ip.checksum_raw": [
+      "8598",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x8598",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "tcp_raw": [
+     "c350005000000001000000015018faf08c1c0000",
+     34,
+     20,
+     0,
+     1
+    ],
+    "tcp": {
+     "tcp.srcport_raw": [
+      "c350",
+      34,
+      2,
+      0,
+      5
+     ],
+     "tcp.srcport": "50000",
+     "tcp.dstport_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.dstport": "80",
+     "tcp.port_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.port": "80",
+     "tcp.stream": "0",
+     "tcp.stream.pnum": "1",
+     "tcp.completeness": "0",
+     "tcp.completeness_tree": {
+      "tcp.completeness.rst": "0",
+      "tcp.completeness.fin": "0",
+      "tcp.completeness.data": "0",
+      "tcp.completeness.ack": "0",
+      "tcp.completeness.syn-ack": "0",
+      "tcp.completeness.syn": "0",
+      "tcp.completeness.str": "[ Null ]"
+     },
+     "tcp.len": "28",
+     "tcp.seq_raw": "1",
+     "tcp.seq": "1",
+     "tcp.seq_raw_raw": [
+      "00000001",
+      38,
+      4,
+      0,
+      7
+     ],
+     "tcp.nxtseq": "29",
+     "tcp.ack_raw": "1",
+     "tcp.ack": "1",
+     "tcp.ack_raw_raw": [
+      "00000001",
+      42,
+      4,
+      0,
+      7
+     ],
+     "tcp.hdr_len_raw": [
+      "50",
+      46,
+      1,
+      0,
+      4
+     ],
+     "tcp.hdr_len": "20",
+     "tcp.flags_raw": [
+      "18",
+      46,
+      2,
+      4095,
+      5
+     ],
+     "tcp.flags": "0x0018",
+     "tcp.flags_tree": {
+      "tcp.flags.res_raw": [
+       "0",
+       46,
+       1,
+       3584,
+       2
+      ],
+      "tcp.flags.res": "0",
+      "tcp.flags.ae_raw": [
+       "0",
+       46,
+       1,
+       256,
+       2
+      ],
+      "tcp.flags.ae": "0",
+      "tcp.flags.cwr_raw": [
+       "0",
+       47,
+       1,
+       128,
+       2
+      ],
+      "tcp.flags.cwr": "0",
+      "tcp.flags.ece_raw": [
+       "0",
+       47,
+       1,
+       64,
+       2
+      ],
+      "tcp.flags.ece": "0",
+      "tcp.flags.urg_raw": [
+       "0",
+       47,
+       1,
+       32,
+       2
+      ],
+      "tcp.flags.urg": "0",
+      "tcp.flags.ack_raw": [
+       "1",
+       47,
+       1,
+       16,
+       2
+      ],
+      "tcp.flags.ack": "1",
+      "tcp.flags.push_raw": [
+       "1",
+       47,
+       1,
+       8,
+       2
+      ],
+      "tcp.flags.push": "1",
+      "tcp.flags.reset_raw": [
+       "0",
+       47,
+       1,
+       4,
+       2
+      ],
+      "tcp.flags.reset": "0",
+      "tcp.flags.syn_raw": [
+       "0",
+       47,
+       1,
+       2,
+       2
+      ],
+      "tcp.flags.syn": "0",
+      "tcp.flags.fin_raw": [
+       "0",
+       47,
+       1,
+       1,
+       2
+      ],
+      "tcp.flags.fin": "0",
+      "tcp.flags.str_raw": [
+       "5018",
+       46,
+       2,
+       0,
+       26
+      ],
+      "tcp.flags.str": "·······AP···"
+     },
+     "tcp.window_size_value_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      5
+     ],
+     "tcp.window_size_value": "64240",
+     "tcp.window_size_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      7
+     ],
+     "tcp.window_size": "64240",
+     "tcp.window_size_scalefactor_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      15
+     ],
+     "tcp.window_size_scalefactor": "-1",
+     "tcp.checksum_raw": [
+      "8c1c",
+      50,
+      2,
+      0,
+      5
+     ],
+     "tcp.checksum": "0x8c1c",
+     "tcp.checksum.status": "2",
+     "tcp.urgent_pointer_raw": [
+      "0000",
+      52,
+      2,
+      0,
+      5
+     ],
+     "tcp.urgent_pointer": "0",
+     "Timestamps": {
+      "tcp.time_relative": "0.000000000",
+      "tcp.time_delta": "0.000000000"
+     },
+     "tcp.analysis": {
+      "tcp.analysis.bytes_in_flight": "28",
+      "tcp.analysis.push_bytes_sent": "28"
+     },
+     "tcp.payload_raw": [
+      "474554202f0001071b7f80ffe3818220485454502f312e310d0a0d0a",
+      54,
+      28,
+      0,
+      30
+     ],
+     "tcp.payload": "47:45:54:20:2f:00:01:07:1b:7f:80:ff:e3:81:82:20:48:54:54:50:2f:31:2e:31:0d:0a:0d:0a"
+    },
+    "http_raw": [
+     "474554202f0001071b7f80ffe3818220485454502f312e310d0a0d0a",
+     54,
+     28,
+     0,
+     1
+    ],
+    "http": {
+     "GET /\\000\\001\\a\\033\\177��あ HTTP/1.1\\r\\n": {
+      "http.request.method_raw": [
+       "474554",
+       54,
+       3,
+       0,
+       26
+      ],
+      "http.request.method": "GET",
+      "http.request.uri_raw": [
+       "2f0001071b7f80ffe38182",
+       58,
+       11,
+       0,
+       26
+      ],
+      "http.request.uri": "/",
+      "http.request.version_raw": [
+       "485454502f312e31",
+       70,
+       8,
+       0,
+       26
+      ],
+      "http.request.version": "HTTP/1.1"
+     },
+     "\\r\\n": "",
+     "http.request": "1"
+    }
+   }
+  ],
+  "text": "Frame 1: 82 bytes on wire (656 bits), 82 bytes captured (656 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 82 bytes (656 bits)\n    Capture Length: 82 bytes (656 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:tcp:http]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 68\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: TCP (6)\n    Header Checksum: 0x8598 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nTransmission Control Protocol, Src Port: 50000, Dst Port: 80, Seq: 1, Ack: 1, Len: 28\n    Source Port: 50000\n    Destination Port: 80\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Conversation completeness: Incomplete (0)]\n        ..0. .... = RST: Absent\n        ...0 .... = FIN: Absent\n        .... 0... = Data: Absent\n        .... .0.. = ACK: Absent\n        .... ..0. = SYN-ACK: Absent\n        .... ...0 = SYN: Absent\n        [Completeness Flags: [ Null ]]\n    [TCP Segment Len: 28]\n    Sequence Number: 1    (relative sequence number)\n    Sequence Number (raw): 1\n    [Next Sequence Number: 29    (relative sequence number)]\n    Acknowledgment Number: 1    (relative ack number)\n    Acknowledgment number (raw): 1\n    0101 .... = Header Length: 20 bytes (5)\n    Flags: 0x018 (PSH, ACK)\n        000. .... .... = Reserved: Not set\n        ...0 .... .... = Accurate ECN: Not set\n        .... 0... .... = Congestion Window Reduced: Not set\n        .... .0.. .... = ECN-Echo: Not set\n        .... ..0. .... = Urgent: Not set\n        .... ...1 .... = Acknowledgment: Set\n        .... .... 1... = Push: Set\n        .... .... .0.. = Reset: Not set\n        .... .... ..0. = Syn: Not set\n        .... .... ...0 = Fin: Not set\n        [TCP Flags: ·······AP···]\n    Window: 64240\n    [Calculated window size: 64240]\n    [Window size scaling factor: -1 (unknown)]\n    Checksum: 0x8c1c [correct]\n        [Calculated Checksum: 0x8c1c]\n    [Checksum Status: Good]\n    Urgent Pointer: 0\n    [Timestamps]\n        [Time since first frame in this TCP stream: 0.000000000 seconds]\n        [Time since previous frame in this TCP stream: 0.000000000 seconds]\n    [SEQ/ACK analysis]\n        [Bytes in flight: 28]\n        [Bytes sent since last PSH flag: 28]\n    TCP payload (28 bytes)\nHypertext Transfer Protocol\n    GET /\\000\\001\\a\\033\\177��あ HTTP/1.1\\r\\n\n        Request Method: GET\n        Request URI: /\n        Request Version: HTTP/1.1\n    \\r\\n\n\n"
+ },
+ "tcp-bad-checksum": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500006f31c440004006856dc0a80103c0a80104c350005000000001000000015018faf0dead0000504f5354202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a436f6e74656e742d4c656e6774683a203530300d0a0d0a7061727469616c20626f6479",
+     0,
+     125,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "125",
+     "frame.cap_len": "125",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:tcp"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500006f31c440004006856dc0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "006f",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "111",
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "06",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "6",
+     "ip.checksum_raw": [
+      "856d",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x856d",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "tcp_raw": [
+     "c350005000000001000000015018faf0dead0000",
+     34,
+     20,
+     0,
+     1
+    ],
+    "tcp": {
+     "tcp.srcport_raw": [
+      "c350",
+      34,
+      2,
+      0,
+      5
+     ],
+     "tcp.srcport": "50000",
+     "tcp.dstport_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.dstport": "80",
+     "tcp.port_raw": [
+      "0050",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.port": "80",
+     "tcp.stream": "0",
+     "tcp.stream.pnum": "1",
+     "tcp.completeness": "0",
+     "tcp.completeness_tree": {
+      "tcp.completeness.rst": "0",
+      "tcp.completeness.fin": "0",
+      "tcp.completeness.data": "0",
+      "tcp.completeness.ack": "0",
+      "tcp.completeness.syn-ack": "0",
+      "tcp.completeness.syn": "0",
+      "tcp.completeness.str": "[ Null ]"
+     },
+     "tcp.len": "71",
+     "tcp.seq_raw": "1",
+     "tcp.seq": "1",
+     "tcp.seq_raw_raw": [
+      "00000001",
+      38,
+      4,
+      0,
+      7
+     ],
+     "tcp.nxtseq": "72",
+     "tcp.ack_raw": "1",
+     "tcp.ack": "1",
+     "tcp.ack_raw_raw": [
+      "00000001",
+      42,
+      4,
+      0,
+      7
+     ],
+     "tcp.hdr_len_raw": [
+      "50",
+      46,
+      1,
+      0,
+      4
+     ],
+     "tcp.hdr_len": "20",
+     "tcp.flags_raw": [
+      "18",
+      46,
+      2,
+      4095,
+      5
+     ],
+     "tcp.flags": "0x0018",
+     "tcp.flags_tree": {
+      "tcp.flags.res_raw": [
+       "0",
+       46,
+       1,
+       3584,
+       2
+      ],
+      "tcp.flags.res": "0",
+      "tcp.flags.ae_raw": [
+       "0",
+       46,
+       1,
+       256,
+       2
+      ],
+      "tcp.flags.ae": "0",
+      "tcp.flags.cwr_raw": [
+       "0",
+       47,
+       1,
+       128,
+       2
+      ],
+      "tcp.flags.cwr": "0",
+      "tcp.flags.ece_raw": [
+       "0",
+       47,
+       1,
+       64,
+       2
+      ],
+      "tcp.flags.ece": "0",
+      "tcp.flags.urg_raw": [
+       "0",
+       47,
+       1,
+       32,
+       2
+      ],
+      "tcp.flags.urg": "0",
+      "tcp.flags.ack_raw": [
+       "1",
+       47,
+       1,
+       16,
+       2
+      ],
+      "tcp.flags.ack": "1",
+      "tcp.flags.push_raw": [
+       "1",
+       47,
+       1,
+       8,
+       2
+      ],
+      "tcp.flags.push": "1",
+      "tcp.flags.reset_raw": [
+       "0",
+       47,
+       1,
+       4,
+       2
+      ],
+      "tcp.flags.reset": "0",
+      "tcp.flags.syn_raw": [
+       "0",
+       47,
+       1,
+       2,
+       2
+      ],
+      "tcp.flags.syn": "0",
+      "tcp.flags.fin_raw": [
+       "0",
+       47,
+       1,
+       1,
+       2
+      ],
+      "tcp.flags.fin": "0",
+      "tcp.flags.str_raw": [
+       "5018",
+       46,
+       2,
+       0,
+       26
+      ],
+      "tcp.flags.str": "·······AP···"
+     },
+     "tcp.window_size_value_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      5
+     ],
+     "tcp.window_size_value": "64240",
+     "tcp.window_size_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      7
+     ],
+     "tcp.window_size": "64240",
+     "tcp.window_size_scalefactor_raw": [
+      "faf0",
+      48,
+      2,
+      0,
+      15
+     ],
+     "tcp.window_size_scalefactor": "-1",
+     "tcp.checksum_raw": [
+      "dead",
+      50,
+      2,
+      0,
+      5
+     ],
+     "tcp.checksum": "0xdead",
+     "tcp.checksum.status": "2",
+     "tcp.urgent_pointer_raw": [
+      "0000",
+      52,
+      2,
+      0,
+      5
+     ],
+     "tcp.urgent_pointer": "0",
+     "Timestamps": {
+      "tcp.time_relative": "0.000000000",
+      "tcp.time_delta": "0.000000000"
+     },
+     "tcp.analysis": {
+      "tcp.analysis.bytes_in_flight": "71",
+      "tcp.analysis.push_bytes_sent": "71"
+     },
+     "tcp.payload_raw": [
+      "504f5354202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a436f6e74656e742d4c656e6774683a203530300d0a0d0a7061727469616c20626f6479",
+      54,
+      71,
+      0,
+      30
+     ],
+     "tcp.payload": "50:4f:53:54:20:2f:20:48:54:54:50:2f:31:2e:31:0d:0a:48:6f:73:74:3a:20:65:78:61:6d:70:6c:65:2e:63:6f:6d:0d:0a:43:6f:6e:74:65:6e:74:2d:4c:65:6e:67:74:68:3a:20:35:30:30:0d:0a:0d:0a:70:61:72:74:69:61:6c:20:62:6f:64:79",
+     "tcp.segment_data_raw": [
+      "504f5354202f20485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a436f6e74656e742d4c656e6774683a203530300d0a0d0a7061727469616c20626f6479",
+      54,
+      71,
+      0,
+      30
+     ],
+     "tcp.segment_data": "50:4f:53:54:20:2f:20:48:54:54:50:2f:31:2e:31:0d:0a:48:6f:73:74:3a:20:65:78:61:6d:70:6c:65:2e:63:6f:6d:0d:0a:43:6f:6e:74:65:6e:74:2d:4c:65:6e:67:74:68:3a:20:35:30:30:0d:0a:0d:0a:70:61:72:74:69:61:6c:20:62:6f:64:79"
+    }
+   }
+  ],
+  "text": "Frame 1: 125 bytes on wire (1000 bits), 125 bytes captured (1000 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 125 bytes (1000 bits)\n    Capture Length: 125 bytes (1000 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:tcp:http:data]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 111\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: TCP (6)\n    Header Checksum: 0x856d [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nTransmission Control Protocol, Src Port: 50000, Dst Port: 80, Seq: 1, Ack: 1, Len: 71\n    Source Port: 50000\n    Destination Port: 80\n    [Stream index: 0]\n    [Stream Packet Number: 1]\n    [Conversation completeness: Incomplete (0)]\n        ..0. .... = RST: Absent\n        ...0 .... = FIN: Absent\n        .... 0... = Data: Absent\n        .... .0.. = ACK: Absent\n        .... ..0. = SYN-ACK: Absent\n        .... ...0 = SYN: Absent\n        [Completeness Flags: [ Null ]]\n    [TCP Segment Len: 71]\n    Sequence Number: 1    (relative sequence number)\n    Sequence Number (raw): 1\n    [Next Sequence Number: 72    (relative sequence number)]\n    Acknowledgment Number: 1    (relative ack number)\n    Acknowledgment number (raw): 1\n    0101 .... = Header Length: 20 bytes (5)\n    Flags: 0x018 (PSH, ACK)\n        000. .... .... = Reserved: Not set\n        ...0 .... .... = Accurate ECN: Not set\n        .... 0... .... = Congestion Window Reduced: Not set\n        .... .0.. .... = ECN-Echo: Not set\n        .... ..0. .... = Urgent: Not set\n        .... ...1 .... = Acknowledgment: Set\n        .... .... 1... = Push: Set\n        .... .... .0.. = Reset: Not set\n        .... .... ..0. = Syn: Not set\n        .... .... ...0 = Fin: Not set\n        [TCP Flags: ·······AP···]\n    Window: 64240\n    [Calculated window size: 64240]\n    [Window size scaling factor: -1 (unknown)]\n    Checksum: 0xdead incorrect, should be 0xc8b4(maybe caused by \"TCP checksum offload\"?)\n        [Expert Info (Error/Checksum): Bad checksum [should be 0xc8b4]]\n            [Bad checksum [should be 0xc8b4]]\n            [Severity level: Error]\n            [Group: Checksum]\n        [Calculated Checksum: 0xc8b4]\n    [Checksum Status: Bad]\n    Urgent Pointer: 0\n    [Timestamps]\n        [Time since first frame in this TCP stream: 0.000000000 seconds]\n        [Time since previous frame in this TCP stream: 0.000000000 seconds]\n    [SEQ/ACK analysis]\n        [Bytes in flight: 71]\n        [Bytes sent since last PSH flag: 71]\n    TCP payload (71 bytes)\nHypertext Transfer Protocol\n    POST / HTTP/1.1\\r\\n\n        Request Method: POST\n        Request URI: /\n        Request Version: HTTP/1.1\n    Host: example.com\\r\\n\n    Content-Length: 500\\r\\n\n        [Content length: 500]\n    \\r\\n\n    [Full request URI: http://example.com/]\n    File Data: 12 bytes\n    Data (12 bytes)\n\n0000  70 61 72 74 69 61 6c 20 62 6f 64 79               partial body\n        Data: 7061727469616c20626f6479\n        [Length: 12]\n\n"
+ },
+ "truncated": {
+  "json": [
+   {
+    "frame_raw": [
+     "080027b32363f46d042e682408004500002831c44000400685b4c0a80103c0a80104000100020000",
+     0,
+     40,
+     0,
+     1
+    ],
+    "frame": {
+     "frame.section_number": "1",
+     "frame.encap_type": "1",
+     "frame.number": "1",
+     "frame.len": "40",
+     "frame.cap_len": "40",
+     "frame.marked": "0",
+     "frame.ignored": "0",
+     "frame.protocols": "eth:ethertype:ip:tcp"
+    },
+    "eth_raw": [
+     "080027b32363f46d042e68240800",
+     0,
+     14,
+     0,
+     1
+    ],
+    "eth": {
+     "eth.dst_raw": [
+      "080027b32363",
+      0,
+      6,
+      0,
+      29
+     ],
+     "eth.dst": "08:00:27:b3:23:63",
+     "eth.dst_tree": {
+      "eth.dst_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst_resolved": "PCSSystemtec_b3:23:63",
+      "eth.dst.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.dst.oui": "524327",
+      "eth.dst.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.dst.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.dst.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.dst.lg": "0",
+      "eth.dst.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.dst.ig": "0",
+      "eth.addr_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "08:00:27:b3:23:63",
+      "eth.addr_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "PCSSystemtec_b3:23:63",
+      "eth.addr.oui_raw": [
+       "080027",
+       0,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "524327",
+      "eth.addr.oui_resolved_raw": [
+       "080027b32363",
+       0,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "PCS Systemtechnik GmbH",
+      "eth.lg_raw": [
+       "0",
+       0,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       0,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.src_raw": [
+      "f46d042e6824",
+      6,
+      6,
+      0,
+      29
+     ],
+     "eth.src": "f4:6d:04:2e:68:24",
+     "eth.src_tree": {
+      "eth.src_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.src.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.src.oui": "16018692",
+      "eth.src.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.src.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.src.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.src.lg": "0",
+      "eth.src.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.src.ig": "0",
+      "eth.addr_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       29
+      ],
+      "eth.addr": "f4:6d:04:2e:68:24",
+      "eth.addr_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr_resolved": "ASUSTekCOMPU_2e:68:24",
+      "eth.addr.oui_raw": [
+       "f46d04",
+       6,
+       3,
+       0,
+       6
+      ],
+      "eth.addr.oui": "16018692",
+      "eth.addr.oui_resolved_raw": [
+       "f46d042e6824",
+       6,
+       6,
+       0,
+       26
+      ],
+      "eth.addr.oui_resolved": "ASUSTek COMPUTER INC.",
+      "eth.lg_raw": [
+       "0",
+       6,
+       3,
+       131072,
+       2
+      ],
+      "eth.lg": "0",
+      "eth.ig_raw": [
+       "0",
+       6,
+       3,
+       65536,
+       2
+      ],
+      "eth.ig": "0"
+     },
+     "eth.type_raw": [
+      "0800",
+      12,
+      2,
+      0,
+      5
+     ],
+     "eth.type": "0x0800",
+     "eth.stream": "0"
+    },
+    "ip_raw": [
+     "4500002831c44000400685b4c0a80103c0a80104",
+     14,
+     20,
+     0,
+     1
+    ],
+    "ip": {
+     "ip.version_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.version": "4",
+     "ip.hdr_len_raw": [
+      "45",
+      14,
+      1,
+      0,
+      4
+     ],
+     "ip.hdr_len": "20",
+     "ip.dsfield_raw": [
+      "00",
+      15,
+      1,
+      0,
+      4
+     ],
+     "ip.dsfield": "0x00",
+     "ip.dsfield_tree": {
+      "ip.dsfield.dscp_raw": [
+       "0",
+       15,
+       1,
+       252,
+       4
+      ],
+      "ip.dsfield.dscp": "0",
+      "ip.dsfield.ecn_raw": [
+       "0",
+       15,
+       1,
+       3,
+       4
+      ],
+      "ip.dsfield.ecn": "0"
+     },
+     "ip.len_raw": [
+      "0028",
+      16,
+      2,
+      0,
+      5
+     ],
+     "ip.len": "40",
+     "ip.len_tree": {
+      "_ws.expert": {
+       "ip.bogus_ip_length": "",
+       "_ws.expert.message": "IPv4 total length exceeds packet length (26 bytes)",
+       "_ws.expert.severity": "8388608",
+       "_ws.expert.group": "150994944"
+      }
+     },
+     "ip.id_raw": [
+      "31c4",
+      18,
+      2,
+      0,
+      5
+     ],
+     "ip.id": "0x31c4",
+     "ip.flags_raw": [
+      "2",
+      20,
+      1,
+      224,
+      4
+     ],
+     "ip.flags": "0x02",
+     "ip.flags_tree": {
+      "ip.flags.rb_raw": [
+       "0",
+       20,
+       1,
+       128,
+       2
+      ],
+      "ip.flags.rb": "0",
+      "ip.flags.df_raw": [
+       "1",
+       20,
+       1,
+       64,
+       2
+      ],
+      "ip.flags.df": "1",
+      "ip.flags.mf_raw": [
+       "0",
+       20,
+       1,
+       32,
+       2
+      ],
+      "ip.flags.mf": "0"
+     },
+     "ip.frag_offset_raw": [
+      "0",
+      20,
+      2,
+      8191,
+      5
+     ],
+     "ip.frag_offset": "0",
+     "ip.ttl_raw": [
+      "40",
+      22,
+      1,
+      0,
+      4
+     ],
+     "ip.ttl": "64",
+     "ip.proto_raw": [
+      "06",
+      23,
+      1,
+      0,
+      4
+     ],
+     "ip.proto": "6",
+     "ip.checksum_raw": [
+      "85b4",
+      24,
+      2,
+      0,
+      5
+     ],
+     "ip.checksum": "0x85b4",
+     "ip.checksum.status": "2",
+     "ip.src_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      32
+     ],
+     "ip.src": "192.168.1.3",
+     "ip.addr_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.addr": "192.168.1.4",
+     "ip.src_host_raw": [
+      "c0a80103",
+      26,
+      4,
+      0,
+      26
+     ],
+     "ip.src_host": "192.168.1.3",
+     "ip.host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.host": "192.168.1.4",
+     "ip.dst_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      32
+     ],
+     "ip.dst": "192.168.1.4",
+     "ip.dst_host_raw": [
+      "c0a80104",
+      30,
+      4,
+      0,
+      26
+     ],
+     "ip.dst_host": "192.168.1.4",
+     "ip.stream": "0"
+    },
+    "tcp_raw": [
+     "000100020000",
+     34,
+     6,
+     0,
+     1
+    ],
+    "tcp": {
+     "tcp.srcport_raw": [
+      "0001",
+      34,
+      2,
+      0,
+      5
+     ],
+     "tcp.srcport": "1",
+     "tcp.dstport_raw": [
+      "0002",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.dstport": "2",
+     "tcp.port_raw": [
+      "0002",
+      36,
+      2,
+      0,
+      5
+     ],
+     "tcp.port": "2"
+    },
+    "_ws.malformed": {
+     "_ws.expert": {
+      "_ws.malformed.expert": "",
+      "_ws.expert.message": "Malformed Packet (Exception occurred)",
+      "_ws.expert.severity": "8388608",
+      "_ws.expert.group": "117440512"
+     },
+     "_ws.malformed": "Malformed Packet"
+    }
+   }
+  ],
+  "text": "Frame 1: 40 bytes on wire (320 bits), 40 bytes captured (320 bits) on interface Fake IF, text2pcap, id 0\n    Section number: 1\n    Interface id: 0 (Fake IF, text2pcap)\n    Encapsulation type: Ethernet (1)\n    [Time shift for this packet: 0.000000000 seconds]\n    [Time delta from previous captured frame: 0.000000000 seconds]\n    [Time delta from previous displayed frame: 0.000000000 seconds]\n    [Time since reference or first frame: 0.000000000 seconds]\n    Frame Number: 1\n    Frame Length: 40 bytes (320 bits)\n    Capture Length: 40 bytes (320 bits)\n    [Frame is marked: False]\n    [Frame is ignored: False]\n    [Protocols in frame: eth:ethertype:ip:tcp]\nEthernet II, Src: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24), Dst: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n    Destination: PCSSystemtec_b3:23:63 (08:00:27:b3:23:63)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Source: ASUSTekCOMPU_2e:68:24 (f4:6d:04:2e:68:24)\n        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)\n        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)\n    Type: IPv4 (0x0800)\n    [Stream index: 0]\nInternet Protocol Version 4, Src: 192.168.1.3, Dst: 192.168.1.4\n    0100 .... = Version: 4\n    .... 0101 = Header Length: 20 bytes (5)\n    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)\n        0000 00.. = Differentiated Services Codepoint: Default (0)\n        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)\n    Total Length: 40\n        [Expert Info (Error/Protocol): IPv4 total length exceeds packet length (26 bytes)]\n            [IPv4 total length exceeds packet length (26 bytes)]\n            [Severity level: Error]\n            [Group: Protocol]\n    Identification: 0x31c4 (12740)\n    010. .... = Flags: 0x2, Don't fragment\n        0... .... = Reserved bit: Not set\n        .1.. .... = Don't fragment: Set\n        ..0. .... = More fragments: Not set\n    ...0 0000 0000 0000 = Fragment Offset: 0\n    Time to Live: 64\n    Protocol: TCP (6)\n    Header Checksum: 0x85b4 [validation disabled]\n    [Header checksum status: Unverified]\n    Source Address: 192.168.1.3\n    Destination Address: 192.168.1.4\n    [Stream index: 0]\nTransmission Control Protocol, Src Port: 1, Dst Port: 2\n    Source Port: 1\n    Destination Port: 2\n[Malformed Packet: TCP]\n    [Expert Info (Error/Malformed): Malformed Packet (Exception occurred)]\n        [Malformed Packet (Exception occurred)]\n        [Severity level: Error]\n        [Group: Malformed]\n\n"
+ }
+}

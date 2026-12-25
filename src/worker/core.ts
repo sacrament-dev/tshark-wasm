@@ -1,26 +1,30 @@
-// Shared worker wiring: takes a tshark factory + wasm URL and returns a
-// Promise-based handler for Request → Response. Both the Node and browser
-// entries are thin shells around this.
+// Shared worker wiring: takes the two Emscripten factories plus a way to
+// compile their .wasm binaries, and returns a Promise-based handler for
+// Request → Response. Both the Node and browser entries are thin shells
+// around this.
 
 import type { Request, Response } from "../rpc_schema";
 import { handle } from "./dispatcher";
+import { type CompileWasm, WasmProgram } from "./program";
 import { TsharkSession } from "./tshark-session";
 import type { TsharkFactory } from "./tshark-types";
 
-export interface WorkerCoreOptions {
+export interface ProgramSource {
   factory: TsharkFactory;
-  /** Absolute or relative URL/path the Emscripten loader should fetch the
-   *  .wasm binary from. Required when the factory is bundled separately
-   *  from its .wasm sibling (true for both Node and browser entries). */
-  wasmUrl: string;
+  compile: CompileWasm;
+}
+
+export interface WorkerCoreOptions {
+  tshark: ProgramSource;
+  text2pcap: ProgramSource;
 }
 
 export function makeHandler(
   opts: WorkerCoreOptions,
 ): (req: Request) => Promise<Response> {
   const session = new TsharkSession({
-    factory: opts.factory,
-    locateFile: (name) => (name.endsWith(".wasm") ? opts.wasmUrl : name),
+    tshark: new WasmProgram(opts.tshark.factory, opts.tshark.compile),
+    text2pcap: new WasmProgram(opts.text2pcap.factory, opts.text2pcap.compile),
   });
   return (req) => handle(req, session);
 }

@@ -4,9 +4,9 @@ Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M3.3 green** (CI) — the browser ESM bundle is now driven by a real
-Chromium via Playwright, closing the loop from `new Worker(url)` through
-`analyze(pcap) -> json`. See [Roadmap](#roadmap).
+Status: **M4** — the worker covers everything the Go server's `POST /analyze`
+does (`hexToPcap`, then `analyze` with JSON and text output), and
+`packet-visualizer-fe` runs on it without a server. See [Roadmap](#roadmap).
 
 License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
 
@@ -43,11 +43,14 @@ must:
 - Hand-roll the three-line `postMessage` correlator (or copy it in under
   their own license terms) instead of importing `createClient` from `.`.
 
-**M4 will tighten this**: `createClient` is pure RPC glue — no Wireshark
-code, no dissector logic — and it's a candidate for relocation into a
-separate `@sacrament/tshark-rpc-client` package under a permissive license.
-Until that split lands, treat the `.` export as GPLv2 and consume it only
-from GPL-compatible code paths.
+`packet-visualizer-fe` has its own small client, imports nothing from this
+package, and loads the worker from a URL. What its bundle says about tshark is
+that URL and the client's own names, so a plain grep for `tshark` matches.
+
+`createClient` is pure RPC glue — no Wireshark code, no dissector logic — and
+it's a candidate for relocation into a separate `@sacrament/tshark-rpc-client`
+package under a permissive license. Until that split lands, treat the `.`
+export as GPLv2 and consume it only from GPL-compatible code paths.
 
 ## Layout
 
@@ -122,13 +125,32 @@ const client = createClient(worker);
 const { summary } = await client.analyze(pcapBytes);
 ```
 
+To get what the Go server returns for a hex string:
+
+```ts
+const { pcap } = await client.hexToPcap("08 00 27 b3 ...");
+const { json } = await client.analyze(pcap, {
+  output: ["json"],
+  rawFields: true, // the *_raw byte offsets, tshark's -x
+  resolveNames: true,
+});
+const { text } = await client.analyze(pcap, {
+  output: ["text"],
+  preferences: { "tcp.check_checksum": "TRUE" },
+  resolveNames: true,
+});
+```
+
+The binaries are downloaded and compiled once per worker. Every call then
+runs in a fresh instance, because `tshark` can't be started twice in one.
+
 ### 5. Smoke test
 
 ```
 make smoke
 ```
 
-Runs three gates:
+Runs these gates:
 
 - **M1** — `tshark -v` emits the version banner.
 - **M2** — `samples/dhcp.pcap` is mounted into MEMFS and dissected to JSON
@@ -136,6 +158,11 @@ Runs three gates:
 - **M3.1** — the compiled worker is spawned via `node:worker_threads`, the
   client talks to it over JSON-RPC, and both `init` and `analyze` round-trip
   correctly. Fresh-module-per-call and NotImplemented error paths are asserted.
+- **M4** — every packet in `samples/packets.json` must give the same JSON and
+  text as the Go server's commands. The expected output was recorded from a
+  native build of the pinned Wireshark version. After changing that version,
+  record it again with `node scripts/smoke-parity.js --record`, which needs
+  the matching `text2pcap` and `tshark` on `PATH`.
 
 ### Browser smoke (`make smoke-browser`, CI only by default)
 
@@ -203,8 +230,8 @@ The bigger size levers, tracked for M3.3/M4, are:
 - **M3.1** Node worker_threads RPC (`src/worker/` + `src/client/`) ✅
 - **M3.2** Browser Worker ESM bundle + `exports` map ✅
 - **M3.3** Real in-browser smoke (Playwright) ✅ (CI)
-- **M4** FE consumes via peerDependency / runtime URL
-  - serious size push (`-sENVIRONMENT=worker`, dissector pruning, LTO, dep `-Oz`)
+- **M4** FE consumes via runtime URL ✅
+- **M4.1** serious size push (`-sENVIRONMENT=worker`, dissector pruning, LTO, dep `-Oz`)
 - **M5** CI follows upstream Wireshark tags and auto-publishes
 - **M6** Replace `callMain` with Embind `DissectSession` for finer granularity
 
@@ -228,6 +255,8 @@ Each milestone is intended to be independently shippable.
 - The wiregasm Wireshark patch replaces the bundled `UseLemon` module with a
   `FindLEMON` lookup. We compile `tools/lemon/lemon.c` for the host before
   configuring.
+- `scripts/emscripten/library_tzset.js` replaces Emscripten's time zone names,
+  which came out cut to six characters ("Japan " for JST) in arrival times.
 - Final link needs `-s EMULATE_FUNCTION_POINTER_CASTS=1` to tolerate
   dissector registration function pointer type mismatches, and
   `-s ALLOW_TABLE_GROWTH=1`, plus initial memory raised to 128 MiB.

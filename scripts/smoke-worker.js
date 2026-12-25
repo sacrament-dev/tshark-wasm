@@ -59,11 +59,48 @@ async function main() {
       },
     ],
     [
+      "M4: hexToPcap output round-trips through analyze",
+      async () => {
+        // Ethernet II, broadcast ARP request.
+        const hex =
+          "ff ff ff ff ff ff f4 6d 04 2e 68 24 08 06 00 01 08 00 06 04 00 01 " +
+          "f4 6d 04 2e 68 24 c0 a8 01 03 00 00 00 00 00 00 c0 a8 01 04";
+        const { pcap } = await client.hexToPcap(hex);
+        const { json, text, summary } = await client.analyze(pcap, {
+          output: ["json", "text"],
+          rawFields: true,
+        });
+        if (summary.frames !== 1) throw new Error(`expected 1 frame, got ${summary.frames}`);
+        const [bytes] = json[0]._source.layers.frame_raw;
+        if (bytes !== hex.replaceAll(" ", "")) throw new Error(`frame bytes differ: ${bytes}`);
+        const [, zone] = text.match(/^ +Arrival Time: .*\.\d+ (.*)$/m) ?? [];
+        if (!/^([A-Z]{3,5}|[+-]\d{4})$/.test(zone)) throw new Error(`bad time zone name: ${zone}`);
+        const textOnly = await client.analyze(pcap, { output: ["text"] });
+        if (textOnly.json !== undefined) throw new Error("unrequested JSON output");
+        if (JSON.stringify(textOnly.summary) !== JSON.stringify(summary))
+          throw new Error(`text-only summary differs: ${JSON.stringify(textOnly.summary)}`);
+        if (!text.includes("Address Resolution Protocol (request)"))
+          throw new Error("no ARP details in the text output");
+        return { protocols: summary.protocols.join(",") };
+      },
+    ],
+    [
+      "M4: a rejected display filter reports the tshark failure",
+      async () => {
+        const pcap = new Uint8Array(fs.readFileSync(samplePath));
+        const error = await client
+          .analyze(pcap, { displayFilter: "no such filter" })
+          .then(() => null, (e) => e);
+        if (error?.code !== -32000) throw new Error(`expected -32000, got ${error?.code}`);
+        return { stderr: String(error.data.stderr).split("\n")[0] };
+      },
+    ],
+    [
       "M3.1: unimplemented method returns NotImplemented error",
       async () => {
         try {
           await new Promise((resolve, reject) => {
-            const req = { id: 9999, method: "hexToPcap", params: { hex: "00" } };
+            const req = { id: 9999, method: "openSession", params: { pcap: new Uint8Array() } };
             const onMsg = (res) => {
               worker.off("message", onMsg);
               if (res.id !== 9999) return reject(new Error("id mismatch"));

@@ -1,5 +1,8 @@
 import {
+  type AnalyzeRequest,
   type AnalyzeResult,
+  type HexToPcapRequest,
+  type HexToPcapResult,
   type InitResult,
   type Request,
   type Response,
@@ -38,15 +41,16 @@ export async function handle(req: Request, session: TsharkSession): Promise<Resp
       case "init":
         return ok(id, await handleInit(session));
       case "analyze":
-        return ok(id, await handleAnalyze(req.params.pcap, session));
+        return ok(id, await handleAnalyze(req.params, session));
       case "hexToPcap":
+        return ok(id, await handleHexToPcap(req.params, session));
       case "openSession":
       case "listFrames":
       case "getFrame":
       case "closeSession":
         return err(id, {
           code: RPC_ERROR.NotImplemented,
-          message: `method '${req.method}' not implemented in M3.1`,
+          message: `method '${req.method}' not implemented yet`,
         });
       default:
         return err(id, {
@@ -64,27 +68,62 @@ async function handleInit(session: TsharkSession): Promise<InitResult> {
   return { protocolVersion: PROTOCOL_VERSION, wiresharkVersion };
 }
 
+async function handleHexToPcap(
+  params: HexToPcapRequest["params"],
+  session: TsharkSession,
+): Promise<HexToPcapResult> {
+  return { pcap: await session.hexToPcap(params.hex, params.linkType) };
+}
+
 async function handleAnalyze(
-  pcap: Uint8Array,
+  { pcap, output = ["json"], ...options }: AnalyzeRequest["params"],
   session: TsharkSession,
 ): Promise<AnalyzeResult> {
-  const { frames } = await session.analyze(pcap);
-  const protocolsSet = new Set<string>();
-  for (const f of frames) {
-    const raw = (f as { _source?: { layers?: { frame?: Record<string, string> } } })
-      ._source?.layers?.frame?.["frame.protocols"];
-    if (typeof raw === "string") {
-      for (const p of raw.split(":")) protocolsSet.add(p);
-    }
+  if (output.includes("tree")) {
+    throw new NotImplementedError("output 'tree' is not implemented yet");
+  }
+
+  const frames = output.includes("json")
+    ? await session.json(pcap, options)
+    : undefined;
+  const text = output.includes("text")
+    ? await session.text(pcap, options)
+    : undefined;
+  if (!frames && text === undefined) {
+    throw new TypeError("output must name at least one format");
   }
   return {
-    json: frames,
-    summary: {
-      frames: frames.length,
-      protocols: [...protocolsSet].sort(),
-    },
+    ...(frames && { json: frames }),
+    ...(text !== undefined && { text }),
+    summary: summarize(
+      frames ? protocolsFromJson(frames) : protocolsFromText(text ?? ""),
+    ),
   };
 }
+
+/** `frame.protocols` of every frame, e.g. "eth:ethertype:ip:udp:dhcp". */
+function protocolsFromJson(frames: unknown[]): string[] {
+  return frames.map((f) => {
+    const raw = (f as { _source?: { layers?: { frame?: Record<string, string> } } })
+      ._source?.layers?.frame?.["frame.protocols"];
+    return typeof raw === "string" ? raw : "";
+  });
+}
+
+function protocolsFromText(text: string): string[] {
+  return Array.from(
+    text.matchAll(/^ {4}\[Protocols in frame: (.*)\]$/gm),
+    (match) => match[1]!,
+  );
+}
+
+function summarize(frames: string[]): AnalyzeResult["summary"] {
+  const protocols = new Set(frames.flatMap((f) => f.split(":")));
+  protocols.delete("");
+  return { frames: frames.length, protocols: [...protocols].sort() };
+}
+
+class NotImplementedError extends Error {}
 
 function ok(id: number, result: unknown): Response {
   return { id, ok: true, result };
@@ -95,6 +134,9 @@ function err(id: number, error: RpcError): Response {
 }
 
 function toRpcError(e: unknown): RpcError {
+  if (e instanceof NotImplementedError) {
+    return { code: RPC_ERROR.NotImplemented, message: e.message };
+  }
   if (e instanceof Error) {
     const code =
       (e as { exitCode?: number }).exitCode !== undefined

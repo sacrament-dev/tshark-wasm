@@ -61,7 +61,8 @@ sed -i 's/-pthread //g' "$WIRESHARK_DIR/cmake/modules/FindGLIB2.cmake"
 # signatures don't all match at the wasm level. EMULATE_FUNCTION_POINTER_CASTS
 # routes indirect calls through JS trampolines that ignore the mismatch.
 # ALLOW_TABLE_GROWTH lets register_all_*() grow the indirect call table.
-EXE_LINKER_FLAGS="-s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=268435456 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node"
+# library_tzset.js makes tshark print a usable time zone name.
+EXE_LINKER_FLAGS="-s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=268435456 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node --js-library $ROOT/scripts/emscripten/library_tzset.js"
 
 echo "==> configuring wireshark $WIRESHARK_VERSION for wasm32"
 emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \

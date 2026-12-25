@@ -35,6 +35,7 @@ export interface HexToPcapRequest {
   id: number;
   method: "hexToPcap";
   params: {
+    /** Whitespace-separated hex bytes of a single packet, e.g. "08 00 27 b3". */
     hex: string;
     linkType?: number; // defaults to 1 (Ethernet)
   };
@@ -46,8 +47,16 @@ export interface AnalyzeRequest {
   params: {
     pcap: Uint8Array;
     displayFilter?: string;
+    /** Wireshark preferences, e.g. { "tcp.check_checksum": "TRUE" }. */
     preferences?: Record<string, string>;
+    /** Defaults to ["json"]. Each entry costs one dissection run. */
     output?: Array<"json" | "text" | "tree">;
+    /** Add the `*_raw` entries ([hex, offset, length, bitmask, type]) to the
+     *  JSON output. Off by default because it roughly doubles its size. */
+    rawFields?: boolean;
+    /** Resolve names the way tshark does by default (MAC vendor prefixes).
+     *  Off by default. */
+    resolveNames?: boolean;
   };
 }
 
@@ -101,6 +110,11 @@ export interface RpcError {
 export interface InitResult {
   protocolVersion: number;
   wiresharkVersion: string;
+}
+
+export interface HexToPcapResult {
+  /** Capture file bytes, ready to pass back as `analyze`'s `pcap`. */
+  pcap: Uint8Array;
 }
 
 export interface AnalyzeResult {
