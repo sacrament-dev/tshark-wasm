@@ -1,0 +1,204 @@
+Make Wireshark 5.0.1 (tshark, text2pcap, sharkd) build and run with
+Emscripten.
+
+From good-tools/wiregasm, patches/wireshark/:
+- epan/asn1.c: wasm has no floating-point exceptions, so check the result
+- packet-snort.c: don't start a Snort process, wasm can't
+- nghttp2_hd_huffman.h: this copy of nghttp2's tables has the same names as
+  the ones in the nghttp2 library, and a static link would mix them up
+- filesystem.c, path_config.h.in: always use /wireshark as the data directory
+
+Our own:
+- UseLemon.cmake: with -DLEMON_EXECUTABLE, use the bundled lempar.c instead of
+  the one from the lemon package
+- CMakeLists.txt: no -fexceptions. The programs contain no C++, so they don't
+  link with it, and it makes the code bigger and slower
+- CMakeLists.txt, sharkd_session.c: build sharkd without SpeexDSP. It is only
+  needed for downloaded RTP audio whose sample rate changes; such packets are
+  left out
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index aff609e..e52890a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -938,6 +938,11 @@ else() # ! MSVC
+ 		#
+ 		#-Wno-error=deprecated-declarations
+ 	)
++	if(EMSCRIPTEN)
++		# There are no threads and no exceptions to propagate, and the
++		# landing pads would slow down every function with a g_autofree.
++		list(REMOVE_ITEM WIRESHARK_COMMON_FLAGS -fexceptions)
++	endif()
+ 
+ 	if (CMAKE_C_COMPILER_ID MATCHES "Clang")
+ 		# Avoid "argument unused during compilation" warnings for
+@@ -1574,7 +1579,8 @@ ws_find_package(Systemd BUILD_sdjournal HAVE_SYSTEMD)
+ 
+ # The SpeexDSP resampler is required iff building sharkd, or building
+ # Wireshark or Stratoshark with Qt Multimedia
+-if(BUILD_sharkd)
++# (not on Emscripten: sharkd_session.c leaves out audio that needs resampling)
++if(BUILD_sharkd AND NOT EMSCRIPTEN)
+ 	reset_find_package(SPEEXDSP)
+ 	find_package(SpeexDSP REQUIRED)
+ elseif(BUILD_wireshark OR BUILD_stratoshark)
+diff --git a/cmake/modules/UseLemon.cmake b/cmake/modules/UseLemon.cmake
+index 5467b6e..963605e 100644
+--- a/cmake/modules/UseLemon.cmake
++++ b/cmake/modules/UseLemon.cmake
+@@ -17,7 +17,7 @@ if(LEMON_EXECUTABLE)
+ 				${_out}.h
+ 				${_out}.out
+ 			COMMAND ${LEMON_EXECUTABLE}
+-				-T/usr/share/lemon/lempar.c
++				-T${CMAKE_SOURCE_DIR}/tools/lemon/lempar.c
+ 				-d.
+ 				${_in}
+ 			DEPENDS
+diff --git a/epan/asn1.c b/epan/asn1.c
+index 461dd3a..7b515c1 100644
+--- a/epan/asn1.c
++++ b/epan/asn1.c
+@@ -359,7 +359,11 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
+       errno = 0;
+       feclearexcept(FE_ALL_EXCEPT);
+       val = ldexp((double) S * N, exp);
++#if defined(FE_OVERFLOW) && defined(FE_UNDERFLOW)
+       if (errno || fetestexcept(FE_OVERFLOW | FE_UNDERFLOW)) {
++#else
++      if (errno || isinf(val) || (val == 0 && N != 0)) {
++#endif
+         *err = ERANGE;
+       }
+ #ifndef _MSC_VER
+diff --git a/epan/dissectors/packet-snort.c b/epan/dissectors/packet-snort.c
+index 0c5a405..5920c05 100644
+--- a/epan/dissectors/packet-snort.c
++++ b/epan/dissectors/packet-snort.c
+@@ -1336,6 +1336,12 @@ static void snort_start(void)
+     return;
+ #endif
+ 
++#ifdef __EMSCRIPTEN__
++    report_failure("Snort dissector: not yet able to launch Snort process under WebAssembly");
++    current_session.working = FALSE;
++    return;
++#endif
++
+     /* Create snort process and set up pipes */
+     ws_debug("Running %s with config file %s", pref_snort_binary_filename, pref_snort_config_filename);
+     if (!g_spawn_async_with_pipes(NULL,          /* working_directory */
+diff --git a/epan/nghttp2_hd_huffman.h b/epan/nghttp2_hd_huffman.h
+index b76d5ff..94612d2 100644
+--- a/epan/nghttp2_hd_huffman.h
++++ b/epan/nghttp2_hd_huffman.h
+@@ -9,6 +9,10 @@
+ #include <stdlib.h>
+ #include <stdint.h>
+ 
++/* Keep this copy's tables out of nghttp2's namespace (they have the same names). */
++#define huff_sym_table ws_huff_sym_table
++#define huff_decode_table ws_huff_decode_table
++
+ /**
+  * @brief Flag bits OR-ed into a Huffman FSA state to signal decode events.
+  */
+diff --git a/sharkd_session.c b/sharkd_session.c
+index 820dfe4..402baba 100644
+--- a/sharkd_session.c
++++ b/sharkd_session.c
+@@ -66,7 +66,9 @@
+ #include <epan/dissectors/packet-rtp_pt.h>
+ #include <ui/rtp_media.h>
+ #include <ui/mcast_stream.h>
++#ifndef __EMSCRIPTEN__
+ #include <speex/speex_resampler.h>
++#endif
+ 
+ #include <epan/maxmind_db.h>
+ 
+@@ -5777,11 +5779,13 @@ sharkd_rtp_download_decode(struct sharkd_download_rtp *req)
+ 
+     uint32_t audio_out_rate_ = 0;
+     struct _GHashTable *decoders_hash_ = rtp_decoder_hash_table_new();
++#ifndef __EMSCRIPTEN__
+     struct SpeexResamplerState_ *audio_resampler_ = NULL;
+ 
+     size_t resample_buff_len = 0x1000;
+     SAMPLE *resample_buff = (SAMPLE *) g_malloc(resample_buff_len);
+     spx_uint32_t cur_in_rate = 0;
++#endif
+     char *write_buff = NULL;
+     size_t write_bytes = 0;
+     unsigned channels = 0;
+@@ -5845,6 +5849,12 @@ sharkd_rtp_download_decode(struct sharkd_download_rtp *req)
+ 
+         if (audio_out_rate_ != sample_rate)
+         {
++#ifdef __EMSCRIPTEN__
++            /* No SpeexDSP to resample with: leave out packets whose rate
++             * isn't the one the stream started with. */
++            g_free(decode_buff);
++            continue;
++#else
+             spx_uint32_t in_len, out_len;
+ 
+             /* Resample the audio to match our previous output rate. */
+@@ -5877,6 +5887,7 @@ sharkd_rtp_download_decode(struct sharkd_download_rtp *req)
+             speex_resampler_process_int(audio_resampler_, 0, decode_buff, &in_len, resample_buff, &out_len);
+             write_buff = (char *) resample_buff;
+             write_bytes = out_len * sample_bytes_;
++#endif
+         }
+ 
+         /* Write the decoded, possibly-resampled audio */
+@@ -5886,7 +5897,9 @@ sharkd_rtp_download_decode(struct sharkd_download_rtp *req)
+         g_free(decode_buff);
+     }
+ 
++#ifndef __EMSCRIPTEN__
+     g_free(resample_buff);
++#endif
+     g_hash_table_destroy(decoders_hash_);
+ }
+ 
+diff --git a/wsutil/filesystem.c b/wsutil/filesystem.c
+index 83372bb..5f64728 100644
+--- a/wsutil/filesystem.c
++++ b/wsutil/filesystem.c
+@@ -1008,8 +1008,10 @@ get_current_working_dir(void)
+ const char *
+ get_datafile_dir(const char* app_env_var_prefix)
+ {
+-    if (datafile_dir != NULL)
+-        return datafile_dir;
++    if (datafile_dir == NULL)
++        datafile_dir = g_strdup(DATA_DIR);
++
++    return datafile_dir;
+ 
+     char *data_dir_envar = g_strdup_printf("%s_DATA_DIR", app_env_var_prefix);
+     char* app_lower = g_ascii_strdown(app_env_var_prefix, -1);
+diff --git a/wsutil/path_config.h.in b/wsutil/path_config.h.in
+index 83e164a..2569258 100644
+--- a/wsutil/path_config.h.in
++++ b/wsutil/path_config.h.in
+@@ -1,11 +1,11 @@
+ #ifndef __PATH_CONFIG_H__
+ #define __PATH_CONFIG_H__
+ 
+-#define INSTALL_PREFIX  "@PATH_INSTALL_PREFIX@"
+-#define DATA_DIR        "@PATH_DATA_DIR@"
+-#define DOC_DIR         "@PATH_DOC_DIR@"
+-#define PLUGIN_DIR      "@PATH_PLUGIN_DIR@"
+-#define EXTCAP_DIR      "@PATH_EXTCAP_DIR@"
+-#define STRATOSHARK_EXTCAP_DIR  "@PATH_STRATOSHARK_EXTCAP_DIR@"
++#define INSTALL_PREFIX  "/"
++#define DATA_DIR        "/wireshark"
++#define DOC_DIR         "/docs"
++#define PLUGIN_DIR      "/plugins"
++#define EXTCAP_DIR      "/extcap"
++#define STRATOSHARK_EXTCAP_DIR  "/stratoshark-extcap"
+ 
+ #endif

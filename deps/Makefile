@@ -1,12 +1,13 @@
 # Cross-compile Wireshark's C deps to WebAssembly static libs.
 #
-# Based on good-tools/wiregasm's lib/Makefile (GPLv2). Versions and patches
+# Based on good-tools/wiregasm's mk/deps/ (GPLv2). Versions and patches
 # are matched to that project's known-good set.
 #
 # Build order honors link dependencies:
 #   libffi, pcre2          -> glib
 #   libgpg-error           -> libgcrypt
-#   c-ares, nghttp2        -> (independent)
+#   c-ares, nghttp2,
+#   libxml2                -> (independent)
 #
 # zlib is supplied by emscripten ports (-sUSE_ZLIB=1) at Wireshark link time.
 
@@ -42,8 +43,8 @@ HOSTCONF := \
 
 MAKEFLAGS += --no-print-directory
 
-.PHONY: all zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 clean
-all: zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2
+.PHONY: all zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2 clean
+all: zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2
 
 $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX):
 	mkdir -p $@
@@ -89,7 +90,6 @@ $(LIBFFI_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  curl -fsSL -o $(DEPS_SRC)/$(LIBFFI_TARBALL) $(LIBFFI_URL)
 	rm -rf $(LIBFFI_SRC) $(LIBFFI_BUILD)
 	tar -xzf $(DEPS_SRC)/$(LIBFFI_TARBALL) -C $(DEPS_SRC)
-	cd $(LIBFFI_SRC) && patch -fp1 < $(PATCHES)/libffi-$(LIBFFI_VERSION)-emscripten.patch
 	cd $(LIBFFI_SRC) && autoreconf -fiv
 	mkdir -p $(LIBFFI_BUILD)
 	cd $(LIBFFI_BUILD) && emconfigure $(LIBFFI_SRC)/configure $(HOSTCONF)
@@ -129,7 +129,7 @@ $(PCRE2_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 # c-ares
 # ---------------------------------------------------------------------------
 CARES_TARBALL := c-ares-$(CARES_VERSION).tar.gz
-CARES_URL     := https://github.com/c-ares/c-ares/releases/download/cares-$(subst .,_,$(CARES_VERSION))/$(CARES_TARBALL)
+CARES_URL     := https://github.com/c-ares/c-ares/releases/download/v$(CARES_VERSION)/$(CARES_TARBALL)
 CARES_SRC     := $(DEPS_SRC)/c-ares-$(CARES_VERSION)
 CARES_BUILD   := $(DEPS_BUILD)/c-ares
 CARES_STAMP   := $(DEPS_BUILD)/.cares.stamp
@@ -144,7 +144,10 @@ $(CARES_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	tar -xzf $(DEPS_SRC)/$(CARES_TARBALL) -C $(DEPS_SRC)
 	cd $(CARES_SRC) && autoreconf -fiv
 	mkdir -p $(CARES_BUILD)
-	cd $(CARES_BUILD) && emconfigure $(CARES_SRC)/configure $(HOSTCONF)
+	# Emscripten declares getrandom() but doesn't implement it. Threads would
+	# force pthreads on the whole module.
+	cd $(CARES_BUILD) && emconfigure $(CARES_SRC)/configure $(HOSTCONF) \
+	  --disable-cares-threads --disable-tests ac_cv_have_decl_getrandom=no
 	emmake make -C $(CARES_BUILD) -j$(JOBS)
 	emmake make -C $(CARES_BUILD) install
 	touch $@
@@ -166,12 +169,12 @@ $(LIBGPG_ERROR_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  curl -fsSL -o $(DEPS_SRC)/$(LIBGPG_ERROR_TARBALL) $(LIBGPG_ERROR_URL)
 	rm -rf $(LIBGPG_ERROR_SRC) $(LIBGPG_ERROR_BUILD)
 	tar -xzf $(DEPS_SRC)/$(LIBGPG_ERROR_TARBALL) -C $(DEPS_SRC)
-	cp -f $(PATCHES)/libgpg-error-lock-obj-pub.emscripten.h \
-	      $(LIBGPG_ERROR_SRC)/src/syscfg/lock-obj-pub.emscripten.h
 	cd $(LIBGPG_ERROR_SRC) && autoreconf -fiv
 	mkdir -p $(LIBGPG_ERROR_BUILD)
+	# Without --disable-threads, configure reads the lock object layout with the
+	# host's objdump, which can't read wasm objects.
 	cd $(LIBGPG_ERROR_BUILD) && emconfigure $(LIBGPG_ERROR_SRC)/configure $(HOSTCONF) \
-	  --disable-nls --disable-languages --disable-tests --disable-doc
+	  --disable-threads --disable-nls --disable-languages --disable-tests --disable-doc
 	emmake make -C $(LIBGPG_ERROR_BUILD) -j$(JOBS) pre_mkheader_cmds=true bin_PROGRAMS=
 	emmake make -C $(LIBGPG_ERROR_BUILD) pre_mkheader_cmds=true bin_PROGRAMS= install
 	# libgcrypt's configure probes for gpg-error-config; it's superseded by
@@ -196,12 +199,14 @@ $(LIBGCRYPT_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  curl -fsSL -o $(DEPS_SRC)/$(LIBGCRYPT_TARBALL) $(LIBGCRYPT_URL)
 	rm -rf $(LIBGCRYPT_SRC) $(LIBGCRYPT_BUILD)
 	tar -xzf $(DEPS_SRC)/$(LIBGCRYPT_TARBALL) -C $(DEPS_SRC)
+	cd $(LIBGCRYPT_SRC) && patch -fp1 < $(PATCHES)/libgcrypt-$(LIBGCRYPT_VERSION)-emscripten.patch
 	cd $(LIBGCRYPT_SRC) && autoreconf -fiv
 	mkdir -p $(LIBGCRYPT_BUILD)
+	# sha3: md.c and kdf.c use the Keccak code even when it's not enabled.
 	cd $(LIBGCRYPT_BUILD) && emconfigure $(LIBGCRYPT_SRC)/configure $(HOSTCONF) \
 	  --with-gpg-error-prefix=$(PREFIX) \
 	  --enable-ciphers=aes,des,rfc2268,arcfour,chacha20 \
-	  --enable-digests=sha1,md5,rmd160,sha256,sha512,blake2 \
+	  --enable-digests=sha1,md5,rmd160,sha256,sha512,blake2,sha3 \
 	  --enable-pubkey-ciphers=dsa,rsa,ecc \
 	  --disable-doc
 	emmake make -C $(LIBGCRYPT_BUILD) -j$(JOBS)
@@ -244,10 +249,13 @@ $(GLIB_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  --force-fallback-for=gvdb \
 	  --wrap-mode=nodownload \
 	  -Dselinux=disabled -Dxattr=false -Dlibmount=disabled \
-	  -Dnls=disabled -Dtests=false \
+	  -Dnls=disabled -Dtests=false -Dintrospection=disabled \
 	  -Dglib_assert=false -Dglib_checks=false
 	meson compile -C $(GLIB_BUILD)
 	meson install -C $(GLIB_BUILD)
+	# Wireshark takes its link flags from here. The wasm programs are
+	# single-threaded, and -pthread would ask for shared memory.
+	sed -i -e 's/ -pthread//g' -e 's/ -sPTHREAD_POOL_SIZE=[0-9]*//g' $(PREFIX)/lib/pkgconfig/g*-2.0.pc
 	touch $@
 
 # ---------------------------------------------------------------------------
@@ -273,6 +281,32 @@ $(NGHTTP2_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  --enable-lib-only
 	emmake make -C $(NGHTTP2_BUILD) -j$(JOBS)
 	emmake make -C $(NGHTTP2_BUILD) install
+	touch $@
+
+# ---------------------------------------------------------------------------
+# libxml2 (required by Wireshark 5)
+# ---------------------------------------------------------------------------
+LIBXML2_TARBALL := libxml2-$(LIBXML2_VERSION).tar.gz
+LIBXML2_URL     := https://github.com/GNOME/libxml2/archive/refs/tags/v$(LIBXML2_VERSION).tar.gz
+LIBXML2_SRC     := $(DEPS_SRC)/libxml2-$(LIBXML2_VERSION)
+LIBXML2_BUILD   := $(DEPS_BUILD)/libxml2
+LIBXML2_STAMP   := $(DEPS_BUILD)/.libxml2.stamp
+
+libxml2: $(LIBXML2_STAMP)
+
+$(LIBXML2_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
+	@echo "==> libxml2 $(LIBXML2_VERSION)"
+	test -f $(DEPS_SRC)/$(LIBXML2_TARBALL) || \
+	  curl -fsSL -o $(DEPS_SRC)/$(LIBXML2_TARBALL) $(LIBXML2_URL)
+	rm -rf $(LIBXML2_SRC) $(LIBXML2_BUILD)
+	tar -xzf $(DEPS_SRC)/$(LIBXML2_TARBALL) -C $(DEPS_SRC)
+	cd $(LIBXML2_SRC) && autoreconf -fiv
+	mkdir -p $(LIBXML2_BUILD)
+	cd $(LIBXML2_BUILD) && emconfigure $(LIBXML2_SRC)/configure $(HOSTCONF) \
+	  --without-python --without-threads --without-http --without-ftp \
+	  --without-modules --without-zlib --without-lzma --without-debug
+	emmake make -C $(LIBXML2_BUILD) -j$(JOBS)
+	emmake make -C $(LIBXML2_BUILD) install
 	touch $@
 
 clean:
