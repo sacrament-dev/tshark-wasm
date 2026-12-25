@@ -8,6 +8,9 @@ const { Worker } = require("node:worker_threads");
 
 const workerPath = path.join(__dirname, "..", "dist", "worker", "index.js");
 const samplePath = path.join(__dirname, "..", "samples", "dhcp.pcap");
+const [, WIRESHARK_VERSION] = fs
+  .readFileSync(path.join(__dirname, "..", "deps", "versions.env"), "utf8")
+  .match(/^WIRESHARK_VERSION=(.*)$/m);
 
 if (!fs.existsSync(workerPath)) {
   console.error(`[FAIL] worker bundle missing at ${workerPath}. Run 'make js' first.`);
@@ -31,8 +34,8 @@ async function main() {
       async () => {
         const result = await client.init();
         if (result.protocolVersion !== 1) throw new Error(`bad protocol ${result.protocolVersion}`);
-        if (!/^4\.4\./.test(result.wiresharkVersion))
-          throw new Error(`unexpected wireshark version ${result.wiresharkVersion}`);
+        if (result.wiresharkVersion !== WIRESHARK_VERSION)
+          throw new Error(`expected wireshark ${WIRESHARK_VERSION}, got ${result.wiresharkVersion}`);
         return { wireshark: result.wiresharkVersion };
       },
     ],
