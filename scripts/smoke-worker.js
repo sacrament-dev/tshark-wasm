@@ -2,6 +2,7 @@
 // M3.1 smoke test: spawn the compiled worker via node's worker_threads, talk
 // to it through the client, assert the dhcp.pcap sample parses.
 
+const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { Worker } = require("node:worker_threads");
@@ -99,16 +100,66 @@ async function main() {
       },
     ],
     [
-      "M3.1: unimplemented method returns NotImplemented error",
+      "sessions: list, filter and dissect the frames of a capture",
+      async () => {
+        const pcap = new Uint8Array(fs.readFileSync(samplePath));
+        const { session, frames } = await client.openSession(pcap);
+        assert.equal(frames, 4);
+
+        const page = await client.listFrames(session, { skip: 1, limit: 2 });
+        assert.equal(page.total, 4);
+        assert.deepEqual(page.frames.map((f) => f.index), [2, 3]);
+        const { source, destination, protocol, length } = page.frames[0];
+        assert.deepEqual(
+          { source, destination, protocol, length },
+          { source: "192.168.0.1", destination: "192.168.0.10", protocol: "DHCP", length: 342 },
+        );
+
+        const requests = await client.listFrames(session, {
+          displayFilter: "dhcp.type == 1",
+        });
+        assert.equal(requests.total, 2);
+        await assert.rejects(
+          client.listFrames(session, { displayFilter: "no such filter" }),
+          { code: -32000 },
+        );
+
+        const { sources, tree } = await client.getFrame(session, 2);
+        assert.equal(sources[0].hex.length, 342 * 2);
+        const ip = tree.find((node) => node.name === "ip");
+        assert.deepEqual(ip.bytes, { source: 0, offset: 14, length: 20 });
+        const src = ip.children.find((node) => node.name === "ip.src");
+        assert.equal(src.value, "192.168.0.1");
+        return { frames };
+      },
+    ],
+    [
+      "sessions: opening a capture replaces the one before",
+      async () => {
+        const pcap = new Uint8Array(fs.readFileSync(samplePath));
+        const old = await client.openSession(pcap);
+        const { session } = await client.openSession(pcap, {
+          preferences: { "ip.check_checksum": "TRUE" },
+        });
+        await assert.rejects(client.listFrames(old.session), { code: -32602 });
+        const { tree } = await client.getFrame(session, 1);
+        const labels = JSON.stringify(tree);
+        assert.ok(labels.includes("Header checksum status: Good"), "preference not applied");
+        await client.closeSession(session);
+        await assert.rejects(client.getFrame(session, 1), { code: -32602 });
+      },
+    ],
+    [
+      "unknown methods return MethodNotFound",
       async () => {
         try {
           await new Promise((resolve, reject) => {
-            const req = { id: 9999, method: "openSession", params: { pcap: new Uint8Array() } };
+            const req = { id: 9999, method: "noSuchMethod" };
             const onMsg = (res) => {
               worker.off("message", onMsg);
               if (res.id !== 9999) return reject(new Error("id mismatch"));
               if (res.ok) return reject(new Error("expected error"));
-              if (res.error.code !== -32001)
+              if (res.error.code !== -32601)
                 return reject(new Error(`bad code ${res.error.code}`));
               resolve();
             };

@@ -8,11 +8,17 @@ import type {
   AnalyzeRequest,
   AnalyzeResult,
   HexToPcapRequest,
+  FrameDetail,
   HexToPcapResult,
   InitResult,
+  ListFramesRequest,
+  ListFramesResult,
+  OpenSessionRequest,
+  OpenSessionResult,
   Request,
   Response,
   RpcError,
+  SessionHandle,
 } from "../rpc_schema";
 
 // Minimum surface the client needs. Both browser Worker and Node's
@@ -35,10 +41,24 @@ export interface MessagePortLike {
 export type AnalyzeOptions = Omit<AnalyzeRequest["params"], "pcap">;
 export type HexToPcapOptions = Omit<HexToPcapRequest["params"], "hex">;
 
+export type OpenSessionOptions = Omit<OpenSessionRequest["params"], "pcap">;
+export type ListFramesOptions = Omit<ListFramesRequest["params"], "session">;
+
 export interface Client {
   init(): Promise<InitResult>;
   hexToPcap(hex: string, options?: HexToPcapOptions): Promise<HexToPcapResult>;
   analyze(pcap: Uint8Array, options?: AnalyzeOptions): Promise<AnalyzeResult>;
+  /** Read a capture once, then list and dissect its frames on demand. */
+  openSession(
+    pcap: Uint8Array,
+    options?: OpenSessionOptions,
+  ): Promise<OpenSessionResult>;
+  listFrames(
+    session: SessionHandle,
+    options?: ListFramesOptions,
+  ): Promise<ListFramesResult>;
+  getFrame(session: SessionHandle, index: number): Promise<FrameDetail>;
+  closeSession(session: SessionHandle): Promise<void>;
   terminate(): Promise<void>;
 }
 
@@ -102,6 +122,13 @@ export function createClient(port: MessagePortLike): Client {
       call<HexToPcapResult>("hexToPcap", { ...options, hex }),
     analyze: (pcap, options) =>
       call<AnalyzeResult>("analyze", { ...options, pcap }),
+    openSession: (pcap, options) =>
+      call<OpenSessionResult>("openSession", { ...options, pcap }),
+    listFrames: (session, options) =>
+      call<ListFramesResult>("listFrames", { ...options, session }),
+    getFrame: (session, index) =>
+      call<FrameDetail>("getFrame", { session, index }),
+    closeSession: (session) => call<void>("closeSession", { session }),
     terminate: async () => {
       detach();
       for (const { reject } of pending.values()) {

@@ -43,6 +43,7 @@ npx esbuild src/worker/browser.ts \
   --sourcemap \
   --outfile="$DIST/worker/browser.js" \
   "--alias:@tshark-wasm-factory=$WASM_SRC/tshark.js" \
+  "--alias:@sharkd-wasm-factory=$WASM_SRC/sharkd.js" \
   "--alias:@text2pcap-wasm-factory=$WASM_SRC/text2pcap.js" \
   "--alias:node:fs=$NODE_STUB" \
   "--alias:node:path=$NODE_STUB" \
@@ -54,10 +55,9 @@ npx esbuild src/worker/browser.ts \
 
 echo "==> copying wasm assets"
 mkdir -p "$DIST/wasm"
-cp -f "$WASM_SRC/tshark.js" "$DIST/wasm/tshark.js"
-cp -f "$WASM_SRC/tshark.wasm" "$DIST/wasm/tshark.wasm"
-cp -f "$WASM_SRC/text2pcap.js" "$DIST/wasm/text2pcap.js"
-cp -f "$WASM_SRC/text2pcap.wasm" "$DIST/wasm/text2pcap.wasm"
+for program in tshark sharkd text2pcap; do
+  cp -f "$WASM_SRC/$program.js" "$WASM_SRC/$program.wasm" "$DIST/wasm/"
+done
 
 echo "==> done"
 ls -la "$DIST" "$DIST/worker" "$DIST/wasm"

@@ -20,6 +20,7 @@ import { makeHandler } from "./core";
 // The runtime module shape is `module.exports = createTshark`, which esbuild
 // re-exports as the default ESM export.
 import createText2pcap from "@text2pcap-wasm-factory";
+import createSharkd from "@sharkd-wasm-factory";
 import createTshark from "@tshark-wasm-factory";
 
 // The browser worker bundle lives at dist/worker/browser.js; the canonical
@@ -41,6 +42,7 @@ async function compile(name: string): Promise<WebAssembly.Module> {
 
 const handler = makeHandler({
   tshark: { factory: createTshark, compile: () => compile("tshark.wasm") },
+  sharkd: { factory: createSharkd, compile: () => compile("sharkd.wasm") },
   text2pcap: {
     factory: createText2pcap,
     compile: () => compile("text2pcap.wasm"),

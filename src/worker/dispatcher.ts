@@ -9,6 +9,8 @@ import {
   type RpcError,
   PROTOCOL_VERSION,
 } from "../rpc_schema";
+import { type CaptureStore, UnknownSessionError } from "./capture-store";
+import { SharkdError } from "./sharkd";
 import type { TsharkSession } from "./tshark-session";
 
 // JSON-RPC-ish error codes. Mirror the spaces reserved by JSON-RPC 2.0 for
@@ -22,7 +24,11 @@ export const RPC_ERROR = {
   NotImplemented: -32001,
 } as const;
 
-export async function handle(req: Request, session: TsharkSession): Promise<Response> {
+export async function handle(
+  req: Request,
+  session: TsharkSession,
+  captures: CaptureStore,
+): Promise<Response> {
   // Validate the RPC envelope before dispatch. The TypeScript types say id is
   // a number and method is a string, but untrusted senders can break that.
   // Falling back to `id = 0` for malformed requests means the client still
@@ -45,13 +51,14 @@ export async function handle(req: Request, session: TsharkSession): Promise<Resp
       case "hexToPcap":
         return ok(id, await handleHexToPcap(req.params, session));
       case "openSession":
+        return ok(id, await captures.open(req.params));
       case "listFrames":
+        return ok(id, captures.listFrames(req.params));
       case "getFrame":
+        return ok(id, captures.getFrame(req.params));
       case "closeSession":
-        return err(id, {
-          code: RPC_ERROR.NotImplemented,
-          message: `method '${req.method}' not implemented yet`,
-        });
+        captures.close(req.params.session);
+        return ok(id, null);
       default:
         return err(id, {
           code: RPC_ERROR.MethodNotFound,
@@ -136,6 +143,12 @@ function err(id: number, error: RpcError): Response {
 function toRpcError(e: unknown): RpcError {
   if (e instanceof NotImplementedError) {
     return { code: RPC_ERROR.NotImplemented, message: e.message };
+  }
+  if (e instanceof UnknownSessionError) {
+    return { code: RPC_ERROR.InvalidParams, message: e.message };
+  }
+  if (e instanceof SharkdError) {
+    return { code: RPC_ERROR.TsharkFailed, message: e.message };
   }
   if (e instanceof Error) {
     const code =

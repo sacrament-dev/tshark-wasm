@@ -31,6 +31,8 @@
     },
     "./wasm/tshark.js": "./dist/wasm/tshark.js",
     "./wasm/tshark.wasm": "./dist/wasm/tshark.wasm",
+    "./wasm/sharkd.js": "./dist/wasm/sharkd.js",
+    "./wasm/sharkd.wasm": "./dist/wasm/sharkd.wasm",
     "./wasm/text2pcap.js": "./dist/wasm/text2pcap.js",
     "./wasm/text2pcap.wasm": "./dist/wasm/text2pcap.wasm"
   },

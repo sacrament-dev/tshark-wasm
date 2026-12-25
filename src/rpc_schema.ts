@@ -63,7 +63,11 @@ export interface AnalyzeRequest {
 export interface OpenSessionRequest {
   id: number;
   method: "openSession";
-  params: { pcap: Uint8Array };
+  params: {
+    pcap: Uint8Array;
+    /** Wireshark preferences, e.g. { "tcp.check_checksum": "TRUE" }. */
+    preferences?: Record<string, string>;
+  };
 }
 
 export interface ListFramesRequest {
@@ -80,7 +84,11 @@ export interface ListFramesRequest {
 export interface GetFrameRequest {
   id: number;
   method: "getFrame";
-  params: { session: SessionHandle; index: number };
+  params: {
+    session: SessionHandle;
+    /** Frame number, starting at 1. */
+    index: number;
+  };
 }
 
 export interface CloseSessionRequest {
@@ -127,26 +135,62 @@ export interface AnalyzeResult {
   };
 }
 
+/** Names the open capture. A worker holds one at a time: opening another one
+ *  closes it, and calls with its old handle then fail. */
 export type SessionHandle = string;
 
+export interface OpenSessionResult {
+  session: SessionHandle;
+  frames: number;
+}
+
+export interface ListFramesResult {
+  frames: FrameSummary[];
+  /** How many frames match the display filter, before `skip` and `limit`. */
+  total: number;
+}
+
+/** One row of Wireshark's packet list. */
 export interface FrameSummary {
+  /** Frame number in the capture, starting at 1. */
   index: number;
-  timestamp: number; // seconds since epoch, float
+  /** Seconds since the first frame. */
+  time: string;
+  source: string;
+  destination: string;
   protocol: string;
-  info: string;
   length: number;
+  info: string;
+  /** Wireshark's coloring rules, as "rrggbb". */
+  background?: string;
+  foreground?: string;
 }
 
 export interface FrameDetail {
   index: number;
-  summary: FrameSummary;
-  tree: ProtocolNode;
+  /** The frame's bytes come first. Reassembled, decrypted or decompressed
+   *  data follows. */
+  sources: ByteSource[];
+  /** Top-level entries: the frame itself, then one per protocol layer. */
+  tree: ProtocolNode[];
+}
+
+export interface ByteSource {
+  name: string;
+  hex: string;
 }
 
 export interface ProtocolNode {
+  /** Field name, e.g. "ip.src". Empty for plain text entries. */
   name: string;
-  label?: string;
+  /** The line Wireshark shows. */
+  label: string;
+  /** Field value as a display filter writes it. */
   value?: string;
-  bytes?: { offset: number; length: number };
+  protocol?: true;
+  /** Calculated by Wireshark, not found in the bytes. */
+  generated?: true;
+  severity?: string;
+  bytes?: { source: number; offset: number; length: number };
   children?: ProtocolNode[];
 }

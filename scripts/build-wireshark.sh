@@ -49,7 +49,7 @@ export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 
 # Emscripten link-time flags for the final tshark/text2pcap executables.
 # 128 MB is comfortably above the ~49 MB initial memory requested by the
-# fully-linked image; grow up to 256 MB at runtime. MODULARIZE wraps the
+# fully-linked image; grow up to 2 GB at runtime, for large captures. MODULARIZE wraps the
 # generated JS in a factory function so `require(...)()` resolves to the
 # instantiated module (needed by the smoke test).
 # Wireshark registers dissectors through function pointer tables whose
@@ -60,7 +60,7 @@ export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 # every run if there is less, and Emscripten's default is 64 KB.
 # library_tzset.js makes tshark print a usable time zone name.
 # embed-data.cmake adds the data files to tshark and sharkd.
-EXE_LINKER_FLAGS="-s STACK_SIZE=8388608 -s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=268435456 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node --js-library $ROOT/scripts/emscripten/library_tzset.js"
+EXE_LINKER_FLAGS="-s STACK_SIZE=8388608 -s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=2147483648 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node --js-library $ROOT/scripts/emscripten/library_tzset.js"
 
 echo "==> configuring wireshark $WIRESHARK_VERSION for wasm32"
 emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \

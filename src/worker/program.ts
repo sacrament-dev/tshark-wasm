@@ -1,7 +1,13 @@
-import type { TsharkFactory, TsharkModule } from "./tshark-types";
+import type {
+  TsharkFactory,
+  TsharkFactoryOptions,
+  TsharkModule,
+} from "./tshark-types";
 
 /** Fetches and compiles a program's .wasm binary. */
 export type CompileWasm = () => Promise<WebAssembly.Module>;
+
+export type OutputHandlers = Pick<TsharkFactoryOptions, "print" | "printErr">;
 
 export interface RunResult {
   exitCode: number;
@@ -37,19 +43,12 @@ export class WasmProgram {
     return this.compiled;
   }
 
-  /** Mount the given files into MEMFS and run the program with `args`. */
-  async run(
-    args: readonly string[],
-    files: Record<string, Uint8Array> = {},
-  ): Promise<RunResult> {
+  /** Create an instance that hasn't run yet. */
+  async instantiate(output: OutputHandlers): Promise<TsharkModule> {
     const wasm = await this.load();
-    const stdout: string[] = [];
-    const stderr: string[] = [];
-
-    const module = await new Promise<TsharkModule>((resolve, reject) => {
+    return new Promise<TsharkModule>((resolve, reject) => {
       this.factory({
-        print: (line) => stdout.push(line, "\n"),
-        printErr: (line) => stderr.push(line, "\n"),
+        ...output,
         instantiateWasm: (imports, onSuccess) => {
           WebAssembly.instantiate(wasm, imports).then(
             (instance) => onSuccess(instance, wasm),
@@ -58,6 +57,19 @@ export class WasmProgram {
           return {};
         },
       }).then(resolve, reject);
+    });
+  }
+
+  /** Mount the given files into MEMFS and run the program with `args`. */
+  async run(
+    args: readonly string[],
+    files: Record<string, Uint8Array> = {},
+  ): Promise<RunResult> {
+    const stdout: string[] = [];
+    const stderr: string[] = [];
+    const module = await this.instantiate({
+      print: (line) => stdout.push(line, "\n"),
+      printErr: (line) => stderr.push(line, "\n"),
     });
 
     for (const [path, bytes] of Object.entries(files)) {
