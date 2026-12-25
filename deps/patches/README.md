@@ -11,7 +11,7 @@ don't bump one without updating the other.
 | --- | --- | --- |
 | `glib-2.88.3-emscripten.patch` | GLib 2.88.3 | wiregasm `patches/glib/` and `overlay/glib/`, ported there from [wasm-vips](https://github.com/kleisauke/wasm-vips) |
 | `libgcrypt-1.12.4-emscripten.patch` | libgcrypt 1.12.4 | wiregasm `patches/gcrypt/` |
-| `wireshark-5.0.1-emscripten.patch` | Wireshark 5.0.1 | five of the patches in wiregasm `patches/wireshark/` (written for 5.0.0), plus our own changes for lemon, `-fexceptions` and sharkd |
+| `wireshark-emscripten.patch` | Wireshark 5.0.1 | five of the patches in wiregasm `patches/wireshark/` (written for 5.0.0), plus our own changes for lemon, `-fexceptions` and sharkd |
 
 libffi, libgpg-error, PCRE2, c-ares, nghttp2, libxml2 and zlib need no patches,
 only the configure options in `../Makefile`.
