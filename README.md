@@ -8,7 +8,7 @@ Status: **M4** — the worker covers everything the Go server's `POST /analyze`
 does (`hexToPcap`, then `analyze` with JSON and text output), and
 `packet-visualizer-fe` runs on it without a server. See [Roadmap](#roadmap).
 
-License: **GPLv2-or-later** (same as Wireshark). See [LICENSE](./LICENSE).
+License: **GPL-2.0-or-later** (same as Wireshark). See [License](#license).
 
 ## Why this exists
 
@@ -67,7 +67,7 @@ src/
   worker/                  # Worker runtime (TS, lands in M3)
   bindings/                # Embind C++ (lands in M6)
 scripts/build-wireshark.sh # invokes emcmake on vendor/wireshark
-.github/workflows/build.yml
+.github/workflows/ci.yml
 Makefile                   # top-level orchestration
 ```
 
@@ -263,8 +263,19 @@ Each milestone is intended to be independently shippable.
 
 ## Related
 
-- Sibling repo `packet-visualizer-be` (Go): reference implementation kept
-  around for producing fixture expectations the WASM build can be checked
-  against.
+- `packet-visualizer-fe`: the web UI that uses this package.
+- `packet-visualizer-be`: the Go server this package replaces. This repository
+  was split out of its `tshark-wasm/` directory, with the history.
 - [good-tools/wiregasm](https://github.com/good-tools/wiregasm) — prior art
   for Wireshark-in-WASM; consulted for dependency set and patches.
+
+## License
+
+This repository is licensed under the GNU General Public License, version 2 or
+(at your option) any later version, like Wireshark itself.
+[LICENSE](./LICENSE) has the full text.
+
+Whoever serves the built `.wasm` files to others distributes Wireshark, and has
+to offer the source that goes with them: this repository at the commit they
+were built from, the Wireshark tag in `vendor/wireshark`, and the libraries
+listed in `deps/versions.env`. The libraries have licenses of their own.

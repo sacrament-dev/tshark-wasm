@@ -5,8 +5,7 @@
   "license": "GPL-2.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sacrament-dev/packet-visualizer-be.git",
-    "directory": "tshark-wasm"
+    "url": "https://github.com/sacrament-dev/tshark-wasm.git"
   },
   "main": "./dist/client/index.js",
   "types": "./dist/client/index.d.ts",
