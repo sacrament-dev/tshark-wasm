@@ -27,7 +27,7 @@ fi
 # Apply the Wiregasm-derived Wireshark patch. Idempotent: if the patch is
 # already applied (so its reverse would cleanly re-apply), skip it. This lets
 # `make clean && make wireshark` work without resetting the submodule.
-WIRESHARK_PATCH="$ROOT/deps/patches/wireshark-${WIRESHARK_VERSION}-emscripten.patch"
+WIRESHARK_PATCH="$ROOT/deps/patches/wireshark-emscripten.patch"
 if git -C "$WIRESHARK_DIR" apply --reverse --check --quiet "$WIRESHARK_PATCH" 2>/dev/null; then
   echo "==> wireshark patch already applied, skipping"
 elif git -C "$WIRESHARK_DIR" apply --check --quiet "$WIRESHARK_PATCH" 2>/dev/null; then

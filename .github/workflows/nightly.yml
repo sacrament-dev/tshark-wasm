@@ -1,0 +1,196 @@
+# Every night, look for a Wireshark version that has no release here yet.
+# Build it, compare it with a native build of the same version, and publish it
+# as a GitHub release. Most nights there is nothing new, and only the first
+# job runs, for a few seconds.
+#
+# If a version fails, the workflow opens an issue and leaves that version
+# alone until the issue is closed.
+#
+# A manual run always builds. If the version has a release already, the new one
+# gets a number: v5.0.1-2.
+name: nightly
+
+on:
+  schedule:
+    - cron: '23 18 * * *' # 03:23 in Japan
+  workflow_dispatch:
+    inputs:
+      wireshark_tag:
+        description: Wireshark tag, such as v5.0.1. Empty for the newest one.
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  find:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      wireshark_tag: ${{ steps.find.outputs.wireshark_tag }}
+      release: ${{ steps.find.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Look for a version without a release
+        id: find
+        env:
+          REQUESTED_TAG: ${{ inputs.wireshark_tag }}
+        run: |
+          tag="${REQUESTED_TAG:-$(./scripts/newest-wireshark.sh)}"
+          releases="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+          failed="$(gh issue list --state open --limit 1000 --json title --jq '.[].title')"
+
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            if grep -qxF "$tag" <<<"$releases"; then
+              echo "$tag is released already." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if grep -qxF "Nightly build of Wireshark $tag failed" <<<"$failed"; then
+              echo "$tag failed before, and its issue is still open." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+
+          release="$tag"
+          for ((n = 2; ; n++)); do
+            grep -qxF "$release" <<<"$releases" || break
+            release="$tag-$n"
+          done
+          echo "Building $release." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "wireshark_tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: find
+    if: needs.find.outputs.release != ''
+    uses: ./.github/workflows/build.yml
+    with:
+      wireshark_tag: ${{ needs.find.outputs.wireshark_tag }}
+
+  # Record what native tshark prints for the sample packets.
+  native:
+    needs: find
+    if: needs.find.outputs.release != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      TAG: ${{ needs.find.outputs.wireshark_tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Switch to ${{ needs.find.outputs.wireshark_tag }}
+        run: ./scripts/set-wireshark-version.sh "$TAG"
+
+      - name: Install libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential ccache cmake flex libc-ares-dev libgcrypt20-dev \
+            libglib2.0-dev libnghttp2-dev libpcre2-dev libspeexdsp-dev \
+            libxml2-dev ninja-build pkg-config python3 zlib1g-dev
+
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: native
+
+      - name: Build native tshark
+        run: ./scripts/build-native.sh
+
+      - name: Record its output
+        run: PATH="$PWD/build/native/run:$PATH" node scripts/smoke-parity.js --record
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: expected-output
+          path: samples/packets.expected.json
+          if-no-files-found: error
+
+  release:
+    needs: [find, build, native]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.find.outputs.wireshark_tag }}
+      RELEASE: ${{ needs.find.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Switch to ${{ needs.find.outputs.wireshark_tag }}
+        run: ./scripts/set-wireshark-version.sh "$TAG"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: tshark-wasm-${{ needs.find.outputs.wireshark_tag }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: expected-output
+          path: samples
+
+      - name: Compare with native tshark
+        run: node scripts/smoke-parity.js
+
+      # The tag has to hold the exact source of the files in the release,
+      # so it gets the version change that main doesn't have yet.
+      - name: Tag the source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add deps/versions.env samples/packets.expected.json vendor/wireshark
+          git diff --cached --quiet || git commit -m "build: update Wireshark to $TAG"
+          git tag "$RELEASE"
+          git push origin "refs/tags/$RELEASE"
+
+      - name: Publish the release
+        run: |
+          tar -czf "tshark-wasm-$RELEASE.tar.gz" dist LICENSE
+          cat > notes.md <<EOF
+          Wireshark ${TAG#v} for WebAssembly. Its output for the packets in \`samples/packets.json\` is the same as that of a native build.
+
+          Licensed GPL-2.0-or-later. The source is this repository at the tag \`$RELEASE\`, with [Wireshark $TAG](https://github.com/wireshark/wireshark/tree/$TAG) as a submodule. \`deps/Makefile\` downloads the libraries.
+
+          To make this the version on \`main\`, merge the tag: \`git merge $RELEASE\`.
+          EOF
+          gh release create "$RELEASE" "tshark-wasm-$RELEASE.tar.gz" \
+            --verify-tag --latest --title "Wireshark ${RELEASE#v}" --notes-file notes.md
+
+  report-failure:
+    needs: [find, build, native, release]
+    if: failure() && needs.find.outputs.release != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    env:
+      TITLE: Nightly build of Wireshark ${{ needs.find.outputs.wireshark_tag }} failed
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open an issue
+        run: |
+          open="$(gh issue list --state open --limit 1000 --json title --jq '.[].title')"
+          if grep -qxF "$TITLE" <<<"$open"; then
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --body "See $RUN_URL.
+
+          If \`set-wireshark-version.sh\` failed, \`deps/patches/wireshark-emscripten.patch\` needs an update. If the comparison failed, the WebAssembly build prints something else than native tshark.
+
+          The nightly build skips this version until this issue is closed."

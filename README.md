@@ -266,6 +266,35 @@ Sessions, in a worker in Node, with files of small packets:
 
 A 143 MB file with 100,000 packets opens in 1.9 s.
 
+## Releases
+
+`.github/workflows/nightly.yml` looks for a new stable Wireshark version every
+night. When there is one, it:
+
+1. switches to that version, and checks that our patch still applies
+2. builds it for WebAssembly and for the build machine, without the patch
+3. compares the output of the two for `samples/packets.json`
+4. publishes `tshark-wasm-<release>.tar.gz`, with `dist/` and `LICENSE`, as a
+   GitHub release
+
+The tag of a release holds the exact source it was built from. `main` stays on
+its own version until you merge the tag. If a step fails, the workflow opens an
+issue, and skips that version until the issue is closed.
+
+GitHub runs the schedule only from the default branch. To publish a release
+after changing this repository, start the workflow by hand:
+
+```
+gh workflow run nightly.yml                          # newest Wireshark
+gh workflow run nightly.yml -f wireshark_tag=v5.0.1  # another version
+```
+
+To download the newest release:
+
+```
+gh release download --repo sacrament-dev/tshark-wasm --pattern '*.tar.gz'
+```
+
 ## Roadmap
 
 - **M0** scaffold + Docker image ✅
@@ -276,7 +305,7 @@ A 143 MB file with 100,000 packets opens in 1.9 s.
 - **M3.3** Real in-browser smoke (Playwright) ✅ (CI)
 - **M4** FE consumes via runtime URL ✅
 - **M4.1** serious size push (`-sENVIRONMENT=worker`, dissector pruning, LTO, dep `-Oz`)
-- **M5** CI follows upstream Wireshark tags and auto-publishes
+- **M5** CI follows upstream Wireshark tags and auto-publishes ✅ (see [Releases](#releases))
 - **M6** Sessions that stay open, on `sharkd` ✅
 
 Each milestone is intended to be independently shippable.
@@ -286,8 +315,10 @@ Each milestone is intended to be independently shippable.
 - Patches live under `deps/patches/` and are adapted from
   [good-tools/wiregasm](https://github.com/good-tools/wiregasm) (GPLv2). Keep
   dep versions pinned to match the patches.
-- After changing the Wireshark version, record the expected output again (see
-  [Smoke test](#5-smoke-test)).
+- To change the Wireshark version by hand, run
+  `scripts/set-wireshark-version.sh <tag>` and then record the expected output
+  again (see [Smoke test](#5-smoke-test)). `scripts/build-native.sh` builds the
+  native programs for that.
 - GnuPG tarball servers (`gnupg.org`) and GNOME mirrors were unreachable from
   our sandbox; `deps/Makefile` fetches libgpg-error / libgcrypt / glib from
   the GitHub mirrors instead, and libxml2 too.

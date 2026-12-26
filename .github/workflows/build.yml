@@ -1,0 +1,169 @@
+# Build and test the WebAssembly files. Called by ci.yml and nightly.yml.
+name: build
+
+on:
+  workflow_call:
+    inputs:
+      wireshark_tag:
+        description: Wireshark tag to build instead of the pinned one
+        type: string
+        default: ''
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # Initial clean build is ~35 min; the bulk is 2k+ emcc invocations on
+    # libwireshark. ccache on repeat runs pulls this under 10 min.
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Switch to ${{ inputs.wireshark_tag }}
+        if: inputs.wireshark_tag != ''
+        env:
+          TAG: ${{ inputs.wireshark_tag }}
+        run: ./scripts/set-wireshark-version.sh "$TAG"
+
+      - name: Read versions.env
+        id: versions
+        run: |
+          set -a
+          . deps/versions.env
+          echo "wireshark_tag=${WIRESHARK_TAG}" >> "$GITHUB_OUTPUT"
+          echo "emsdk_version=${EMSDK_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "meson_version=${MESON_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Install host toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake autopoint bison build-essential ccache cmake \
+            flex gettext libltdl-dev libtool-bin ninja-build pkg-config pipx \
+            python3 python3-packaging texinfo xz-utils
+
+      # GLib needs a newer meson than Ubuntu has.
+      - name: Install meson
+        run: pipx install "meson==${{ steps.versions.outputs.meson_version }}"
+
+      - name: Setup Node (for worker tsc + smoke)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Setup emsdk ${{ steps.versions.outputs.emsdk_version }}
+        uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: ${{ steps.versions.outputs.emsdk_version }}
+          actions-cache-folder: emsdk-cache-${{ steps.versions.outputs.emsdk_version }}
+
+      - name: Setup ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: tshark-wasm-${{ steps.versions.outputs.emsdk_version }}
+          max-size: 1500M
+
+      - name: Configure ccache for emcc
+        run: |
+          # Emscripten honors EM_COMPILER_WRAPPER, but its exec_process uses
+          # os.execv which doesn't search PATH — pass the absolute path.
+          CCACHE_BIN="$(command -v ccache)"
+          echo "EM_COMPILER_WRAPPER=${CCACHE_BIN}" >> "$GITHUB_ENV"
+          # ccache treats the wrapper script (emcc is a Python script) as the
+          # compiler; compare by content rather than mtime so the cache is
+          # insensitive to emsdk reinstalls.
+          ccache --set-config=compiler_check=content
+          ccache --show-config | head -10
+
+      - name: Cache dep source tarballs
+        uses: actions/cache@v6
+        with:
+          path: deps/src
+          key: tshark-wasm-deps-src-${{ hashFiles('deps/versions.env') }}
+
+      # `make deps` uses stamp files under build/deps/ to decide what to skip,
+      # so the cache has to include that tree together with the install prefix.
+      - name: Cache built deps
+        id: deps-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            build/prefix
+            build/deps
+          key: tshark-wasm-deps-built-${{ steps.versions.outputs.emsdk_version }}-${{ hashFiles('deps/versions.env', 'deps/patches/**', 'deps/Makefile', 'deps/cross/**') }}
+
+      - name: Build deps
+        run: make deps
+
+      - name: Build Wireshark (tshark + text2pcap)
+        run: make wireshark
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build worker/client bundles
+        run: make js
+
+      - name: Smoke test (M1 + M2 + M3.1)
+        run: make smoke-cli smoke-worker
+
+      # The recorded output is only right for the pinned version. For another
+      # one, the caller has to record it and compare.
+      - name: Parity with native tshark
+        if: inputs.wireshark_tag == ''
+        run: make smoke-parity
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          # Pinned to ~/.cache/ms-playwright which is the default download dir.
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright chromium system deps (cache hit)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Smoke test (M3.3 browser)
+        run: make smoke-browser
+
+      - name: Report artifact sizes
+        run: |
+          ls -la build/wireshark/run/*.js build/wireshark/run/*.wasm
+          ls -la dist/worker/index.js dist/client/index.js
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: tshark-wasm-${{ steps.versions.outputs.wireshark_tag }}
+          path: |
+            build/wireshark/run/tshark.js
+            build/wireshark/run/tshark.wasm
+            build/wireshark/run/text2pcap.js
+            build/wireshark/run/text2pcap.wasm
+            build/wireshark/run/sharkd.js
+            build/wireshark/run/sharkd.wasm
+            dist/**
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Dump ccache stats
+        if: always()
+        run: ccache -s
