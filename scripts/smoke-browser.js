@@ -62,7 +62,7 @@ async function main() {
   // Hard preconditions (surface the real problem early).
   for (const f of [
     path.join(DIST, "worker", "browser.js"),
-    path.join(DIST, "wasm", "tshark.wasm"),
+    path.join(DIST, "wasm", "tshark.wasm.gz"),
     path.join(SAMPLES, "dhcp.pcap"),
   ]) {
     if (!fs.existsSync(f)) {
