@@ -1,4 +1,8 @@
-import type { AnalyzeRequest } from "../rpc_schema";
+import type {
+  AnalyzeRequest,
+  RunTsharkRequest,
+  RunTsharkResult,
+} from "../rpc_schema";
 import { toHexdump } from "./hexdump";
 import { WasmProgram, type RunResult } from "./program";
 
@@ -10,6 +14,7 @@ export interface TsharkSessionOptions {
 export type AnalyzeOptions = Omit<AnalyzeRequest["params"], "pcap" | "output">;
 
 const INPUT = "/data/in.pcap";
+const WORKING_DIRECTORY = "/work";
 
 export class TsharkSession {
   constructor(private readonly opts: TsharkSessionOptions) {}
@@ -45,6 +50,32 @@ export class TsharkSession {
   /** The `-V` packet details, as plain text. */
   text(pcap: Uint8Array, options: AnalyzeOptions = {}): Promise<string> {
     return this.dissect(pcap, ["-V"], options);
+  }
+
+  /** Like tshark in a terminal, in a folder that holds only `files`. */
+  async run({
+    args,
+    files = {},
+  }: RunTsharkRequest["params"]): Promise<RunTsharkResult> {
+    const { exitCode, stdout, stderr, module } = await this.opts.tshark.run(
+      args,
+      files,
+      WORKING_DIRECTORY,
+    );
+    const created = module.FS.readdir(WORKING_DIRECTORY).filter(
+      (name) => name !== "." && name !== ".." && !(name in files),
+    );
+    return {
+      exitCode,
+      stdout,
+      stderr,
+      files: Object.fromEntries(
+        created.map((name) => [
+          name,
+          module.FS.readFile(`${WORKING_DIRECTORY}/${name}`),
+        ]),
+      ),
+    };
   }
 
   private async dissect(

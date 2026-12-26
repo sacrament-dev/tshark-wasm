@@ -150,6 +150,65 @@ async function main() {
       },
     ],
     [
+      "sessions: statistics, streams, objects and field names",
+      async () => {
+        const dhcp = await client.openSession(
+          new Uint8Array(fs.readFileSync(samplePath)),
+        );
+        const { conversations, protocols, objects } =
+          await client.getStatistics(dhcp.session);
+        assert.equal(protocols[0].frames, 4);
+        assert.equal(conversations.udp.length, 2);
+        assert.deepEqual(conversations.udp[1].a, { address: "192.168.0.1", port: 67 });
+        assert.deepEqual(objects, []);
+        const filtered = await client.getStatistics(dhcp.session, "dhcp.type == 1");
+        assert.equal(filtered.protocols[0].frames, 2);
+        await assert.rejects(client.getStatistics(dhcp.session, "no such filter"), {
+          code: -32000,
+        });
+        await assert.rejects(client.readObject(dhcp.session, "eo:http_0"), {
+          code: -32000,
+        });
+        const { fields } = await client.completeField(dhcp.session, "dhcp.ty");
+        assert.ok(fields.some(({ name }) => name === "dhcp.type"));
+
+        const packets = JSON.parse(
+          fs.readFileSync(path.join(__dirname, "..", "samples", "packets.json"), "utf8"),
+        );
+        const { pcap } = await client.hexToPcap(packets.http);
+        const http = await client.openSession(pcap);
+        const { streams } = await client.getFrame(http.session, 1);
+        assert.deepEqual(streams.map(({ protocol }) => protocol), ["HTTP", "TCP"]);
+        const { server, chunks } = await client.followStream(http.session, streams[1]);
+        assert.equal(server.port, 80);
+        assert.equal(chunks[0].sender, "client");
+        assert.match(Buffer.from(chunks[0].data).toString(), /^GET /);
+      },
+    ],
+    [
+      "runTshark: output, exit code and written files",
+      async () => {
+        const files = { "dhcp.pcap": new Uint8Array(fs.readFileSync(samplePath)) };
+        const args = ["-r", "dhcp.pcap", "-T", "fields", "-e", "dhcp.type"];
+        const printed = await client.runTshark(args, files);
+        assert.equal(printed.exitCode, 0);
+        assert.equal(printed.stdout.trim().split("\n").length, 4);
+        assert.deepEqual(printed.files, {});
+
+        const failed = await client.runTshark(["-r", "missing.pcap"]);
+        assert.notEqual(failed.exitCode, 0);
+        assert.match(failed.stderr, /doesn't exist/);
+
+        const written = await client.runTshark(
+          ["-r", "dhcp.pcap", "-c", "1", "-w", "first.pcap"],
+          files,
+        );
+        const { session, frames } = await client.openSession(written.files["first.pcap"]);
+        assert.equal(frames, 1);
+        await client.closeSession(session);
+      },
+    ],
+    [
       "unknown methods return MethodNotFound",
       async () => {
         try {

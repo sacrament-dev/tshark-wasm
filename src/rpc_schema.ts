@@ -21,7 +21,12 @@ export type Request =
   | OpenSessionRequest
   | ListFramesRequest
   | GetFrameRequest
-  | CloseSessionRequest;
+  | GetStatisticsRequest
+  | FollowStreamRequest
+  | ReadObjectRequest
+  | CompleteFieldRequest
+  | CloseSessionRequest
+  | RunTsharkRequest;
 
 export interface InitRequest {
   id: number;
@@ -91,10 +96,48 @@ export interface GetFrameRequest {
   };
 }
 
+export interface GetStatisticsRequest {
+  id: number;
+  method: "getStatistics";
+  params: { session: SessionHandle; displayFilter?: string };
+}
+
+export interface FollowStreamRequest {
+  id: number;
+  method: "followStream";
+  /** One of the `streams` of a frame. */
+  params: { session: SessionHandle; stream: StreamReference };
+}
+
+export interface ReadObjectRequest {
+  id: number;
+  method: "readObject";
+  /** `object` is an `id` from the `objects` of the newest statistics. */
+  params: { session: SessionHandle; object: string };
+}
+
+export interface CompleteFieldRequest {
+  id: number;
+  method: "completeField";
+  /** The start of a protocol or field name, e.g. "tcp.fl". */
+  params: { session: SessionHandle; prefix: string };
+}
+
 export interface CloseSessionRequest {
   id: number;
   method: "closeSession";
   params: { session: SessionHandle };
+}
+
+/** Runs tshark itself, for a user who types its command line. */
+export interface RunTsharkRequest {
+  id: number;
+  method: "runTshark";
+  params: {
+    args: string[];
+    /** Put into the working directory, by file name. */
+    files?: Record<string, Uint8Array>;
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -173,6 +216,16 @@ export interface FrameDetail {
   sources: ByteSource[];
   /** Top-level entries: the frame itself, then one per protocol layer. */
   tree: ProtocolNode[];
+  /** The conversations this frame belongs to that can be followed. */
+  streams: StreamReference[];
+}
+
+export interface StreamReference {
+  /** What to read, e.g. "TCP" for the raw bytes, or "HTTP". */
+  protocol: string;
+  displayFilter: string;
+  /** For protocols that put many streams on one connection. */
+  subStream?: number;
 }
 
 export interface ByteSource {
@@ -193,4 +246,93 @@ export interface ProtocolNode {
   severity?: string;
   bytes?: { source: number; offset: number; length: number };
   children?: ProtocolNode[];
+}
+
+export interface Statistics {
+  conversations: Record<ConversationProtocol, Conversation[]>;
+  /** How often each protocol occurs, nested like the headers of a packet. */
+  protocols: ProtocolStatistics[];
+  /** What Wireshark finds worth a look, e.g. retransmissions. */
+  expert: ExpertEntry[];
+  /** Files that were transferred, e.g. over HTTP. */
+  objects: CapturedObject[];
+}
+
+export type ConversationProtocol =
+  | "ethernet"
+  | "ipv4"
+  | "ipv6"
+  | "tcp"
+  | "udp";
+
+export interface Conversation {
+  a: StreamEndpoint;
+  b: StreamEndpoint;
+  aToB: { frames: number; bytes: number };
+  bToA: { frames: number; bytes: number };
+  /** Seconds since the first frame of the capture. */
+  start: number;
+  /** In seconds. */
+  duration: number;
+  displayFilter: string;
+}
+
+export interface StreamEndpoint {
+  address: string;
+  port?: number;
+}
+
+export interface ProtocolStatistics {
+  name: string;
+  frames: number;
+  bytes: number;
+  children?: ProtocolStatistics[];
+}
+
+export interface ExpertEntry {
+  frame: number;
+  /** "Chat", "Note", "Warning" or "Error", and "Comment" for a comment. */
+  severity: string;
+  group: string;
+  protocol: string;
+  message: string;
+}
+
+export interface CapturedObject {
+  id: string;
+  frame: number;
+  host: string;
+  /** Content type, as the server sent it. */
+  type: string;
+  name: string;
+  /** In bytes. */
+  size: number;
+}
+
+export interface FollowStreamResult {
+  client: StreamEndpoint;
+  server: StreamEndpoint;
+  chunks: StreamChunk[];
+}
+
+export interface StreamChunk {
+  frame: number;
+  sender: "client" | "server";
+  data: Uint8Array;
+}
+
+export interface ReadObjectResult {
+  data: Uint8Array;
+}
+
+export interface CompleteFieldResult {
+  fields: { name: string; description: string }[];
+}
+
+export interface RunTsharkResult {
+  exitCode: number;
+  stdout: string;
+  stderr: string;
+  /** Files that tshark wrote into the working directory. */
+  files: Record<string, Uint8Array>;
 }

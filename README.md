@@ -169,8 +169,31 @@ const { sources, tree } = await client.getFrame(session, 1);
 IP header is a separate entry. `bytes` says where a field is: `source` is an
 index into `sources`, where `0` is the frame itself.
 
+A session also answers questions about the whole capture:
+
+```ts
+const { streams } = await client.getFrame(session, 1);
+const { client: a, server: b, chunks } = await client.followStream(session, streams[0]);
+const { conversations, protocols, expert, objects } =
+  await client.getStatistics(session, "tcp"); // the display filter is optional
+const { data } = await client.readObject(session, objects[0].id);
+const { fields } = await client.completeField(session, "tcp.fl");
+```
+
 Sessions run on `sharkd`, Wireshark's own server for user interfaces. A worker
 holds one capture at a time. Opening another one closes it.
+
+#### Command line
+
+`runTshark` runs `tshark` with the arguments that a user typed, in a folder
+that holds only the given files. Files that it writes come back in `files`:
+
+```ts
+const { stdout, stderr, exitCode, files } = await client.runTshark(
+  ["-r", "a.pcap", "-Y", "dns", "-w", "dns.pcap"],
+  { "a.pcap": pcapBytes },
+);
+```
 
 ### 5. Smoke test
 

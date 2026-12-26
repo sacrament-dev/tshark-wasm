@@ -9,6 +9,8 @@ export interface TsharkMEMFS {
   readFile(path: string, opts: { encoding: "utf8" }): string;
   readFile(path: string, opts?: { encoding?: "binary" }): Uint8Array;
   mkdirTree(path: string): void;
+  readdir(path: string): string[];
+  chdir(path: string): void;
   unlink(path: string): void;
 }
 
