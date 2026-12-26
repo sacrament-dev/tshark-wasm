@@ -56,7 +56,7 @@ export class CaptureStore {
 
   listFrames(params: ListFramesRequest["params"]): ListFramesResult {
     const sharkd = this.sharkdFor(params.session);
-    const filter = params.displayFilter || undefined;
+    const filter = checkFilter(sharkd, params.displayFilter);
     const rows = sharkd.request<SharkdFrameRow[]>("frames", {
       filter,
       // sharkd reads 0 as "no value given", and rejects it.
@@ -80,9 +80,7 @@ export class CaptureStore {
 
   getStatistics(params: GetStatisticsRequest["params"]): Statistics {
     const sharkd = this.sharkdFor(params.session);
-    const filter = params.displayFilter || undefined;
-    // Says what is wrong with a filter more clearly than "tap" does.
-    if (filter) sharkd.request("check", { filter });
+    const filter = checkFilter(sharkd, params.displayFilter);
     return toStatistics(
       sharkd.request<SharkdTaps>("tap", { ...STATISTICS_TAPS, filter }),
     );
@@ -140,4 +138,11 @@ export class CaptureStore {
     }
     return this.sharkd.instance;
   }
+}
+
+/** Fails with what is wrong with a filter. The other requests don't say it. */
+function checkFilter(sharkd: Sharkd, filter?: string): string | undefined {
+  if (!filter) return undefined;
+  sharkd.request("check", { filter });
+  return filter;
 }

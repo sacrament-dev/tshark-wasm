@@ -120,8 +120,8 @@ async function main() {
         });
         assert.equal(requests.total, 2);
         await assert.rejects(
-          client.listFrames(session, { displayFilter: "no such filter" }),
-          { code: -32000 },
+          client.listFrames(session, { displayFilter: "dhcp.nope" }),
+          { code: -32000, message: /"dhcp.nope" is not a valid protocol/ },
         );
 
         const { sources, tree } = await client.getFrame(session, 2);
