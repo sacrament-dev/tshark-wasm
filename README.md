@@ -2,7 +2,7 @@
 
 [Wireshark](https://www.wireshark.org/)'s `tshark` and `sharkd`, compiled to
 WebAssembly. They dissect packets in the browser or in Node.js, without a
-server. https://packet.sacrament.dev runs on it.
+server. https://pcaparium.sacrament.dev runs on it.
 
 - **Always the newest Wireshark.** A workflow looks for a new stable version
   every night, builds it, compares it with a native build, and publishes it as
@@ -202,7 +202,7 @@ make smoke-browser  # Chromium, after `npx playwright install chromium`
 
 ## Related
 
-- `packet-visualizer-fe`: the web page at https://packet.sacrament.dev.
+- Pcaparium: the web page at https://pcaparium.sacrament.dev.
 - [good-tools/wiregasm](https://github.com/good-tools/wiregasm): earlier work
   on Wireshark in WebAssembly. Many of our patches come from it.
 
