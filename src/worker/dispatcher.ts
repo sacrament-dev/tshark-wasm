@@ -56,6 +56,16 @@ export async function handle(
         return ok(id, captures.listFrames(req.params));
       case "getFrame":
         return ok(id, captures.getFrame(req.params));
+      case "getStatistics":
+        return ok(id, captures.getStatistics(req.params));
+      case "followStream":
+        return ok(id, captures.followStream(req.params));
+      case "readObject":
+        return ok(id, captures.readObject(req.params));
+      case "completeField":
+        return ok(id, captures.completeField(req.params));
+      case "runTshark":
+        return ok(id, await session.run(req.params));
       case "closeSession":
         captures.close(req.params.session);
         return ok(id, null);

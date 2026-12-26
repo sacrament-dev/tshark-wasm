@@ -6,6 +6,7 @@ import type {
   FrameSummary,
   ProtocolNode,
 } from "../rpc_schema";
+import { base64ToBytes } from "./base64";
 
 /** What's needed from sharkd's `status` result. */
 export interface SharkdStatus {
@@ -27,6 +28,7 @@ export interface SharkdFrame {
   bytes?: string;
   ds?: { name: string; bytes: string }[];
   tree?: SharkdNode[];
+  followers?: { protocol: string; filter: string; sub_stream?: number }[];
 }
 
 interface SharkdNode {
@@ -89,7 +91,16 @@ export function toFrameDetail(index: number, frame: SharkdFrame): FrameDetail {
       hex: base64ToHex(bytes),
     })),
   ];
-  return { index, sources, tree: (frame.tree ?? []).map(toProtocolNode) };
+  return {
+    index,
+    sources,
+    tree: (frame.tree ?? []).map(toProtocolNode),
+    streams: (frame.followers ?? []).map(({ protocol, filter, sub_stream }) => ({
+      protocol,
+      displayFilter: filter,
+      ...(sub_stream !== undefined && { subStream: sub_stream }),
+    })),
+  };
 }
 
 function toProtocolNode(node: SharkdNode): ProtocolNode {
@@ -122,7 +133,7 @@ function unquote(value: string): string {
 }
 
 function base64ToHex(base64: string): string {
-  return Array.from(atob(base64), (c) =>
-    c.charCodeAt(0).toString(16).padStart(2, "0"),
+  return Array.from(base64ToBytes(base64), (byte) =>
+    byte.toString(16).padStart(2, "0"),
   ).join("");
 }

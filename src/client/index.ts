@@ -7,6 +7,8 @@
 import type {
   AnalyzeRequest,
   AnalyzeResult,
+  CompleteFieldResult,
+  FollowStreamResult,
   HexToPcapRequest,
   FrameDetail,
   HexToPcapResult,
@@ -15,10 +17,15 @@ import type {
   ListFramesResult,
   OpenSessionRequest,
   OpenSessionResult,
+  ReadObjectResult,
   Request,
   Response,
   RpcError,
+  RunTsharkRequest,
+  RunTsharkResult,
   SessionHandle,
+  Statistics,
+  StreamReference,
 } from "../rpc_schema";
 
 // Minimum surface the client needs. Both browser Worker and Node's
@@ -58,7 +65,28 @@ export interface Client {
     options?: ListFramesOptions,
   ): Promise<ListFramesResult>;
   getFrame(session: SessionHandle, index: number): Promise<FrameDetail>;
+  /** Conversations, protocols, expert information and transferred files. */
+  getStatistics(
+    session: SessionHandle,
+    displayFilter?: string,
+  ): Promise<Statistics>;
+  /** What the two sides of a connection sent. */
+  followStream(
+    session: SessionHandle,
+    stream: StreamReference,
+  ): Promise<FollowStreamResult>;
+  readObject(session: SessionHandle, object: string): Promise<ReadObjectResult>;
+  /** Names that a display filter can use, for a prefix of them. */
+  completeField(
+    session: SessionHandle,
+    prefix: string,
+  ): Promise<CompleteFieldResult>;
   closeSession(session: SessionHandle): Promise<void>;
+  /** Run a tshark command line. */
+  runTshark(
+    args: string[],
+    files?: RunTsharkRequest["params"]["files"],
+  ): Promise<RunTsharkResult>;
   terminate(): Promise<void>;
 }
 
@@ -128,6 +156,16 @@ export function createClient(port: MessagePortLike): Client {
       call<ListFramesResult>("listFrames", { ...options, session }),
     getFrame: (session, index) =>
       call<FrameDetail>("getFrame", { session, index }),
+    getStatistics: (session, displayFilter) =>
+      call<Statistics>("getStatistics", { session, displayFilter }),
+    followStream: (session, stream) =>
+      call<FollowStreamResult>("followStream", { session, stream }),
+    readObject: (session, object) =>
+      call<ReadObjectResult>("readObject", { session, object }),
+    completeField: (session, prefix) =>
+      call<CompleteFieldResult>("completeField", { session, prefix }),
+    runTshark: (args, files) =>
+      call<RunTsharkResult>("runTshark", { args, files }),
     closeSession: (session) => call<void>("closeSession", { session }),
     terminate: async () => {
       detach();

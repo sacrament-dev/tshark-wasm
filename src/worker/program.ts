@@ -60,10 +60,12 @@ export class WasmProgram {
     });
   }
 
-  /** Mount the given files into MEMFS and run the program with `args`. */
+  /** Mount the given files into MEMFS and run the program with `args`.
+   *  Relative paths start at `workingDirectory`. */
   async run(
     args: readonly string[],
     files: Record<string, Uint8Array> = {},
+    workingDirectory = "/",
   ): Promise<RunResult> {
     const stdout: string[] = [];
     const stderr: string[] = [];
@@ -72,6 +74,8 @@ export class WasmProgram {
       printErr: (line) => stderr.push(line, "\n"),
     });
 
+    module.FS.mkdirTree(workingDirectory);
+    module.FS.chdir(workingDirectory);
     for (const [path, bytes] of Object.entries(files)) {
       const slash = path.lastIndexOf("/");
       if (slash > 0) module.FS.mkdirTree(path.slice(0, slash));

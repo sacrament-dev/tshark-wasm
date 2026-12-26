@@ -1,14 +1,23 @@
 import type {
+  CompleteFieldRequest,
+  CompleteFieldResult,
+  FollowStreamRequest,
+  FollowStreamResult,
   FrameDetail,
   GetFrameRequest,
+  GetStatisticsRequest,
   ListFramesRequest,
   ListFramesResult,
   OpenSessionRequest,
   OpenSessionResult,
+  ReadObjectRequest,
+  ReadObjectResult,
   SessionHandle,
+  Statistics,
 } from "../rpc_schema";
+import { base64ToBytes } from "./base64";
 import type { WasmProgram } from "./program";
-import { Sharkd } from "./sharkd";
+import { Sharkd, SharkdError } from "./sharkd";
 import {
   type SharkdFrame,
   type SharkdFrameRow,
@@ -16,6 +25,13 @@ import {
   frameSummarizer,
   toFrameDetail,
 } from "./sharkd-frames";
+import {
+  type SharkdStream,
+  type SharkdTaps,
+  STATISTICS_TAPS,
+  toStatistics,
+  toStream,
+} from "./sharkd-statistics";
 
 export class UnknownSessionError extends Error {}
 
@@ -40,7 +56,7 @@ export class CaptureStore {
 
   listFrames(params: ListFramesRequest["params"]): ListFramesResult {
     const sharkd = this.sharkdFor(params.session);
-    const filter = params.displayFilter || undefined;
+    const filter = checkFilter(sharkd, params.displayFilter);
     const rows = sharkd.request<SharkdFrameRow[]>("frames", {
       filter,
       // sharkd reads 0 as "no value given", and rejects it.
@@ -60,6 +76,41 @@ export class CaptureStore {
       bytes: true,
     });
     return toFrameDetail(index, frame);
+  }
+
+  getStatistics(params: GetStatisticsRequest["params"]): Statistics {
+    const sharkd = this.sharkdFor(params.session);
+    const filter = checkFilter(sharkd, params.displayFilter);
+    return toStatistics(
+      sharkd.request<SharkdTaps>("tap", { ...STATISTICS_TAPS, filter }),
+    );
+  }
+
+  followStream(params: FollowStreamRequest["params"]): FollowStreamResult {
+    const { protocol, displayFilter, subStream } = params.stream;
+    const stream = this.sharkdFor(params.session).request<SharkdStream>(
+      "follow",
+      { follow: protocol, filter: displayFilter, sub_stream: subStream },
+    );
+    return toStream(stream);
+  }
+
+  readObject(params: ReadObjectRequest["params"]): ReadObjectResult {
+    const { data } = this.sharkdFor(params.session).request<{ data?: string }>(
+      "download",
+      { token: params.object },
+    );
+    if (data === undefined) {
+      throw new SharkdError(`no object '${params.object}'`);
+    }
+    return { data: base64ToBytes(data) };
+  }
+
+  completeField(params: CompleteFieldRequest["params"]): CompleteFieldResult {
+    const { field = [] } = this.sharkdFor(params.session).request<{
+      field?: { f: string; n: string }[];
+    }>("complete", { field: params.prefix });
+    return { fields: field.map(({ f, n }) => ({ name: f, description: n })) };
   }
 
   close(session: SessionHandle): void {
@@ -87,4 +138,11 @@ export class CaptureStore {
     }
     return this.sharkd.instance;
   }
+}
+
+/** Fails with what is wrong with a filter. The other requests don't say it. */
+function checkFilter(sharkd: Sharkd, filter?: string): string | undefined {
+  if (!filter) return undefined;
+  sharkd.request("check", { filter });
+  return filter;
 }
