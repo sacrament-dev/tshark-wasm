@@ -3,7 +3,8 @@
 # but without our patch. The parity test compares the WebAssembly build
 # with them.
 #
-# The programs end up in build/native/run/.
+# The programs end up in build/native/run/, with the data files that they read,
+# such as the RADIUS dictionaries.
 
 set -euo pipefail
 
@@ -29,4 +30,4 @@ cmake -S "$SOURCE" -B "$BUILD" -G Ninja \
   -DENABLE_LUA=OFF \
   -DENABLE_PCAP=OFF \
   -DENABLE_PLUGINS=OFF
-cmake --build "$BUILD" --parallel "${JOBS:-$(nproc)}" --target tshark text2pcap
+cmake --build "$BUILD" --parallel "${JOBS:-$(nproc)}" --target tshark text2pcap copy_data_files
