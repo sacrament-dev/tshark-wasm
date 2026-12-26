@@ -190,6 +190,7 @@ the way it is.
 ```bash
 make smoke          # Node.js
 make smoke-browser  # Chromium, after `npx playwright install chromium`
+npm run complexity  # needs cccc, from `scripts/install_cccc.sh`
 ```
 
 - `smoke-cli` runs `tshark` on `samples/dhcp.pcap`.
@@ -199,6 +200,10 @@ make smoke-browser  # Chromium, after `npx playwright install chromium`
   version printed. After a change of the version, record that again with
   `node scripts/smoke-parity.js --record`. This needs the matching `text2pcap`
   and `tshark` on `PATH`.
+
+[cccc](https://github.com/moznion/cccc) limits the cognitive complexity of each
+function, with the settings in `cccc.toml`. When a function goes over the
+limit, split it into helpers instead of raising the limit.
 
 ## Related
 

@@ -13,3 +13,12 @@ concurrency:
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+
+  complexity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/install_cccc.sh
+      # The limit is in cccc.toml.
+      - run: npm run complexity

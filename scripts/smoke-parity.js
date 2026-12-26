@@ -77,22 +77,29 @@ function native(hexData) {
 function firstDifference(a, b, at = "") {
   if (a === b) return null;
   if (typeof a === "string" && typeof b === "string" && a.includes("\n")) {
-    const [x, y] = [a.split("\n"), b.split("\n")];
-    const i = x.findIndex((line, n) => line !== y[n]);
-    const n = i === -1 ? x.length : i;
-    return `${at} line ${n + 1}: expected ${JSON.stringify(x[n])}, got ${JSON.stringify(y[n])}`;
+    return firstLineDifference(a.split("\n"), b.split("\n"), at);
   }
-  if (a && b && typeof a === "object" && typeof b === "object") {
-    const [keysA, keysB] = [Object.keys(a), Object.keys(b)];
-    for (const key of new Set([...keysA, ...keysB])) {
-      const found = firstDifference(a[key], b[key], `${at}/${key}`);
-      if (found) return found;
-    }
-    // The page colors layers by their position, so the order counts too.
-    if (keysA.join() !== keysB.join()) return `${at}: fields are in another order`;
-    return null;
-  }
+  if (isObject(a) && isObject(b)) return firstFieldDifference(a, b, at);
   return `${at}: expected ${JSON.stringify(a)}, got ${JSON.stringify(b)}`;
+}
+
+const isObject = (value) => value !== null && typeof value === "object";
+
+function firstLineDifference(a, b, at) {
+  const i = a.findIndex((line, n) => line !== b[n]);
+  const n = i === -1 ? a.length : i;
+  return `${at} line ${n + 1}: expected ${JSON.stringify(a[n])}, got ${JSON.stringify(b[n])}`;
+}
+
+function firstFieldDifference(a, b, at) {
+  const [keysA, keysB] = [Object.keys(a), Object.keys(b)];
+  for (const key of new Set([...keysA, ...keysB])) {
+    const found = firstDifference(a[key], b[key], `${at}/${key}`);
+    if (found) return found;
+  }
+  // The page colors layers by their position, so the order counts too.
+  if (keysA.join() !== keysB.join()) return `${at}: fields are in another order`;
+  return null;
 }
 
 // tshark -V also prints the bytes of fields it can't interpret.
