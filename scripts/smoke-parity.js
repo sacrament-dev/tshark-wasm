@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// M4 smoke: the worker must return what the Go server returns for the same
-// packets.
+// The worker must return what native tshark returns for the same packets.
 //
 //   node scripts/smoke-parity.js            compare against the recorded output
 //   node scripts/smoke-parity.js --record   record it again, from the native
@@ -42,7 +41,8 @@ function normalize(json, text) {
   };
 }
 
-// The same commands and arguments as internal/analyze/service.go.
+// The first three commands are the ones the Go server in packet-visualizer-be
+// runs.
 function native(hexData) {
   const words = hexData.split(/\s+/).filter(Boolean);
   let dump = "";
@@ -64,8 +64,14 @@ function native(hexData) {
   run("text2pcap", ["-l", "1", "in.txt", "in.pcap"]);
   const json = run("tshark", ["-T", "json", "-V", "-x", "-r", "in.pcap"]);
   const text = run("tshark", ["-o", "tcp.check_checksum:TRUE", "-V", "-r", "in.pcap"]);
+  // Sessions know the whole capture before they dissect a frame, like
+  // Wireshark's window does, and like tshark does with two passes.
+  const details = run("tshark", ["-2", "-o", "tcp.check_checksum:TRUE", "-V", "-r", "in.pcap"]);
   fs.rmSync(dir, { recursive: true });
-  return normalize(JSON.parse(json), text.toString());
+  return {
+    ...normalize(JSON.parse(json), text.toString()),
+    details: withoutHexdumps(details.toString().replace(VOLATILE_TEXT, "")),
+  };
 }
 
 function firstDifference(a, b, at = "") {
@@ -87,6 +93,25 @@ function firstDifference(a, b, at = "") {
     return null;
   }
   return `${at}: expected ${JSON.stringify(a)}, got ${JSON.stringify(b)}`;
+}
+
+// tshark -V also prints the bytes of fields it can't interpret.
+function withoutHexdumps(text) {
+  return text.replace(/^[0-9a-f]{4}  .*\n/gm, "").replace(/\n+/g, "\n");
+}
+
+/** A session's tree for the first frame, laid out like tshark -V. */
+async function sessionText(client, pcap) {
+  const { session } = await client.openSession(pcap, {
+    preferences: { "tcp.check_checksum": "TRUE" },
+  });
+  const { tree } = await client.getFrame(session, 1);
+  const lines = (nodes, indent) =>
+    nodes.flatMap(({ label, children = [] }) => [
+      `${indent}${label}\n`,
+      ...lines(children, `${indent}    `),
+    ]);
+  return lines(tree, "").join("").replace(VOLATILE_TEXT, "");
 }
 
 async function compare() {
@@ -111,7 +136,11 @@ async function compare() {
         preferences: { "tcp.check_checksum": "TRUE" },
         resolveNames: true,
       });
-      problem = firstDifference(expected[name], normalize(json, text));
+      problem =
+        firstDifference(expected[name], {
+          ...normalize(json, text),
+          details: await sessionText(client, pcap),
+        });
     } catch (e) {
       problem = e.message;
     }
@@ -124,10 +153,10 @@ async function compare() {
 
   await client.terminate();
   if (failures > 0) {
-    console.error(`\n${failures} packet(s) differ from the Go server's output`);
+    console.error(`\n${failures} packet(s) differ from native tshark`);
     process.exit(1);
   }
-  console.log("\nall packets match the Go server's output");
+  console.log("\nall packets match native tshark");
 }
 
 if (process.argv.includes("--record")) {

@@ -1,0 +1,90 @@
+import type {
+  FrameDetail,
+  GetFrameRequest,
+  ListFramesRequest,
+  ListFramesResult,
+  OpenSessionRequest,
+  OpenSessionResult,
+  SessionHandle,
+} from "../rpc_schema";
+import type { WasmProgram } from "./program";
+import { Sharkd } from "./sharkd";
+import {
+  type SharkdFrame,
+  type SharkdFrameRow,
+  type SharkdStatus,
+  frameSummarizer,
+  toFrameDetail,
+} from "./sharkd-frames";
+
+export class UnknownSessionError extends Error {}
+
+/** Holds the capture that is open, and the sharkd that has read it. */
+export class CaptureStore {
+  private sharkd?: { instance: Sharkd; preferences: string };
+  private session?: SessionHandle;
+  private toSummary = frameSummarizer([]);
+  private opened = 0;
+
+  constructor(private readonly program: WasmProgram) {}
+
+  async open(params: OpenSessionRequest["params"]): Promise<OpenSessionResult> {
+    this.session = undefined;
+    const sharkd = await this.sharkdWith(params.preferences ?? {});
+    sharkd.load(params.pcap);
+    const { frames, column_info } = sharkd.request<SharkdStatus>("status");
+    this.toSummary = frameSummarizer(column_info);
+    this.session = `capture-${++this.opened}`;
+    return { session: this.session, frames };
+  }
+
+  listFrames(params: ListFramesRequest["params"]): ListFramesResult {
+    const sharkd = this.sharkdFor(params.session);
+    const filter = params.displayFilter || undefined;
+    const rows = sharkd.request<SharkdFrameRow[]>("frames", {
+      filter,
+      // sharkd reads 0 as "no value given", and rejects it.
+      skip: params.skip || undefined,
+      limit: params.limit || undefined,
+    });
+    const { frames: total } = sharkd.request<{ frames: number }>("intervals", {
+      filter,
+    });
+    return { frames: rows.map(this.toSummary), total };
+  }
+
+  getFrame({ session, index }: GetFrameRequest["params"]): FrameDetail {
+    const frame = this.sharkdFor(session).request<SharkdFrame>("frame", {
+      frame: index,
+      proto: true,
+      bytes: true,
+    });
+    return toFrameDetail(index, frame);
+  }
+
+  close(session: SessionHandle): void {
+    this.sharkdFor(session);
+    this.session = undefined;
+    // The next capture gets a new instance, so this one's memory is freed.
+    this.sharkd = undefined;
+  }
+
+  private sharkdFor(session: SessionHandle): Sharkd {
+    if (!this.sharkd || session !== this.session) {
+      throw new UnknownSessionError(`no open capture '${session}'`);
+    }
+    return this.sharkd.instance;
+  }
+
+  /** Preferences stay set in sharkd, so other ones need a new instance. */
+  private async sharkdWith(
+    preferences: Record<string, string>,
+  ): Promise<Sharkd> {
+    const key = JSON.stringify(preferences);
+    if (this.sharkd?.preferences !== key) {
+      const instance = await Sharkd.start(this.program, preferences);
+      this.sharkd = { instance, preferences: key };
+    }
+    return this.sharkd.instance;
+  }
+}

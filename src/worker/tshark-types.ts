@@ -15,6 +15,12 @@ export interface TsharkMEMFS {
 export interface TsharkModule {
   FS: TsharkMEMFS;
   callMain(args: string[]): number;
+  ccall(
+    name: string,
+    returnType: null,
+    argTypes: readonly "string"[],
+    args: readonly string[],
+  ): void;
 }
 
 export interface TsharkFactoryOptions {

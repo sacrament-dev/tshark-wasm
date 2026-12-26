@@ -4,7 +4,7 @@ Wireshark 5.0.1's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrappe
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
-Status: **M4** — the worker covers everything the Go server's `POST /analyze`
+Status: the worker covers everything the Go server's `POST /analyze`
 does (`hexToPcap`, then `analyze` with JSON and text output), and
 `packet-visualizer-fe` runs on it without a server. See [Roadmap](#roadmap).
 
@@ -65,7 +65,6 @@ vendor/wireshark/          # git submodule, pinned to versions.env:WIRESHARK_TAG
 src/
   rpc_schema.ts            # JSON-RPC contract (FE <-> Worker boundary)
   worker/                  # Worker runtime (TS, lands in M3)
-  bindings/                # Embind C++ (lands in M6)
 scripts/build-wireshark.sh # invokes emcmake on vendor/wireshark
 .github/workflows/ci.yml
 Makefile                   # top-level orchestration
@@ -98,10 +97,6 @@ Without Docker, install the packages listed in `docker/build.Dockerfile`, the
 emsdk and meson versions from `deps/versions.env`, and run the same commands.
 `JOBS=3` limits the parallel jobs. To reuse compiled files between builds, set
 `EM_COMPILER_WRAPPER=$(command -v ccache)`.
-
-`sharkd` is Wireshark's JSON-RPC server for reading one capture many times. It
-reads requests from standard input (`callMain(["-"])`). Nothing uses it yet, so
-`make js` doesn't copy it to `dist/`.
 
 ### 4. Build the JS/TS worker + client
 
@@ -149,8 +144,31 @@ const { text } = await client.analyze(pcap, {
 });
 ```
 
-The binaries are downloaded and compiled once per worker. Every call then
-runs in a fresh instance, because `tshark` can't be started twice in one.
+The binaries are downloaded and compiled once per worker, each when it is first
+needed. `analyze` and `hexToPcap` then run in a fresh instance every time,
+because `tshark` can't be started twice in one.
+
+#### Sessions
+
+`analyze` dissects every frame on every call. To browse a capture, open a
+session instead. It reads the capture once and dissects frames when asked:
+
+```ts
+const { session, frames } = await client.openSession(pcapBytes);
+const page = await client.listFrames(session, {
+  displayFilter: "dns",
+  skip: 0,
+  limit: 200,
+}); // page.frames, page.total
+const { sources, tree } = await client.getFrame(session, 1);
+```
+
+`tree` has every protocol layer in packet order, so an IP header inside another
+IP header is a separate entry. `bytes` says where a field is: `source` is an
+index into `sources`, where `0` is the frame itself.
+
+Sessions run on `sharkd`, Wireshark's own server for user interfaces. A worker
+holds one capture at a time. Opening another one closes it.
 
 ### 5. Smoke test
 
@@ -166,9 +184,9 @@ Runs these gates:
 - **M3.1** — the compiled worker is spawned via `node:worker_threads`, the
   client talks to it over JSON-RPC, and both `init` and `analyze` round-trip
   correctly. Fresh-module-per-call and NotImplemented error paths are asserted.
-- **M4** — every packet in `samples/packets.json` must give the same JSON and
-  text as the Go server's commands. The expected output was recorded from a
-  native build of the pinned Wireshark version. After changing that version,
+- **Parity** — every packet in `samples/packets.json` must give the same JSON and
+  text as native `tshark`, and the same tree in a session. The expected output
+  was recorded from a native build of the pinned Wireshark version. After changing that version,
   record it again with `node scripts/smoke-parity.js --record`, which needs
   the matching `text2pcap` and `tshark` on `PATH`.
 
@@ -210,7 +228,7 @@ Linking `tshark.wasm` takes 40 seconds, and is never cached.
 |---|---|---|---|
 | `tshark.wasm` | 70.1 MB | 21.1 MB | 18.2 MB |
 | `text2pcap.wasm` | 1.8 MB | 743 KB | 665 KB |
-| `sharkd.wasm` (not in `dist/`) | 69.9 MB | 21.1 MB | 18.2 MB |
+| `sharkd.wasm` | 69.9 MB | 21.1 MB | 18.2 MB |
 | `dist/worker/browser.js` (ESM, minified) | 121 KB | — | — |
 
 With Wireshark 4.4.5, `tshark.wasm` was 62.5 MB, or 16.4 MB with brotli. Of the
@@ -237,6 +255,17 @@ The times leave out compiling the binary and creating the instance (0.13 s).
 | `-T json -x` | 11.8 s | 8.3 s |
 | `-V`, only 4 packets | 0.18 s | 0.16 s |
 
+Sessions, in a worker in Node, with files of small packets:
+
+| Step | 10,000 packets | 50,000 packets |
+|---|---|---|
+| open (after `sharkd` has started, 0.4 s) | 0.12 s | 1.5 s |
+| list 200 frames | 0.01 s | 0.01 s |
+| first use of a display filter | 0.11 s | 0.42 s |
+| dissect one frame | 1 ms | 1 ms |
+
+A 143 MB file with 100,000 packets opens in 1.9 s.
+
 ## Roadmap
 
 - **M0** scaffold + Docker image ✅
@@ -248,7 +277,7 @@ The times leave out compiling the binary and creating the instance (0.13 s).
 - **M4** FE consumes via runtime URL ✅
 - **M4.1** serious size push (`-sENVIRONMENT=worker`, dissector pruning, LTO, dep `-Oz`)
 - **M5** CI follows upstream Wireshark tags and auto-publishes
-- **M6** Replace `callMain` with Embind `DissectSession` for finer granularity
+- **M6** Sessions that stay open, on `sharkd` ✅
 
 Each milestone is intended to be independently shippable.
 
@@ -278,6 +307,9 @@ Each milestone is intended to be independently shippable.
   DTDs, well-known MAC addresses and so on. `scripts/emscripten/embed-data.cmake`
   puts them into `tshark.wasm` and `sharkd.wasm` as `/wireshark`. Without them,
   5.0 also prints a message about a missing JSON dictionary on every run.
+- `sharkd` normally reads requests from standard input in a loop, which would
+  block the worker. Our patch splits off `sharkd_wasm_request()`, and `main()`
+  returns to JavaScript once everything is set up.
 - `STACK_SIZE` is 8 MB, which is what Wireshark is tested with. With less,
   5.0 prints a warning on every run.
 - `scripts/emscripten/library_tzset.js` replaces Emscripten's time zone names,

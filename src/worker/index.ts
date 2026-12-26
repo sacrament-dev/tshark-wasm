@@ -17,7 +17,7 @@ if (!parentPort) {
 // variable so tsc doesn't try to resolve the path at typecheck time.
 const wasmDir = path.join(__dirname, "..", "wasm");
 
-function source(name: "tshark" | "text2pcap"): ProgramSource {
+function source(name: "tshark" | "sharkd" | "text2pcap"): ProgramSource {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const factory: TsharkFactory = require(path.join(wasmDir, `${name}.js`));
   return {
@@ -29,6 +29,7 @@ function source(name: "tshark" | "text2pcap"): ProgramSource {
 
 const handler = makeHandler({
   tshark: source("tshark"),
+  sharkd: source("sharkd"),
   text2pcap: source("text2pcap"),
 });
 
