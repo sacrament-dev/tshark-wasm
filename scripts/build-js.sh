@@ -57,7 +57,10 @@ echo "==> copying wasm assets"
 mkdir -p "$DIST/wasm"
 for program in tshark sharkd text2pcap; do
   cp -f "$WASM_SRC/$program.js" "$WASM_SRC/$program.wasm" "$DIST/wasm/"
+  # For the browser worker.
+  gzip -9 -n -k "$DIST/wasm/$program.wasm" &
 done
+wait
 
 echo "==> done"
 ls -la "$DIST" "$DIST/worker" "$DIST/wasm"

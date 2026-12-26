@@ -23,21 +23,19 @@ import createText2pcap from "@text2pcap-wasm-factory";
 import createSharkd from "@sharkd-wasm-factory";
 import createTshark from "@tshark-wasm-factory";
 
-// The browser worker bundle lives at dist/worker/browser.js; the canonical
-// wasm location is dist/wasm/. Resolve siblings rather than duplicating the
-// 70 MB binary across the package.
+// The browser worker bundle lives at dist/worker/browser.js, the binaries in
+// dist/wasm/. The worker unpacks them itself, because some static hosts have a
+// limit of 25 MB per file, and not every host compresses .wasm files.
 async function compile(name: string): Promise<WebAssembly.Module> {
-  const url = new URL(`../wasm/${name}`, import.meta.url);
+  const url = new URL(`../wasm/${name}.gz`, import.meta.url);
   const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`failed to load ${name}: HTTP ${response.status}`);
+  if (!response.ok || !response.body) {
+    throw new Error(`failed to load ${name}.gz: HTTP ${response.status}`);
   }
-  // compileStreaming insists on the application/wasm MIME type, which not
-  // every static host sends.
-  if (response.headers.get("Content-Type")?.startsWith("application/wasm")) {
-    return WebAssembly.compileStreaming(response);
-  }
-  return WebAssembly.compile(await response.arrayBuffer());
+  const wasm = response.body.pipeThrough(new DecompressionStream("gzip"));
+  return WebAssembly.compileStreaming(
+    new Response(wasm, { headers: { "Content-Type": "application/wasm" } }),
+  );
 }
 
 const handler = makeHandler({

@@ -110,10 +110,12 @@ Produces:
 - `dist/worker/index.js` — Node `worker_threads` entry (CommonJS).
 - `dist/worker/browser.js` — Browser Web Worker ESM bundle (esbuild,
   `--platform=browser`, 121 KB minified). It loads the binaries from
-  `../wasm/`.
+  `../wasm/*.wasm.gz` and unpacks them. Serve them as they are, without a
+  `Content-Encoding` header.
 - `dist/client/index.js` — environment-neutral Promise client.
-- `dist/wasm/` — raw `tshark.{js,wasm}` and `text2pcap.{js,wasm}` for direct
-  consumers (e.g. CLI scripts, server-side use).
+- `dist/wasm/` — `tshark`, `sharkd` and `text2pcap`, each as `.js` and `.wasm`
+  for direct consumers (e.g. CLI scripts, server-side use), and as `.wasm.gz`
+  for the browser worker.
 
 Browser usage looks like:
 
