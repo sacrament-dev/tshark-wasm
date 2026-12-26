@@ -55,8 +55,10 @@
     if (init.protocolVersion !== 1) {
       throw new Error(`bad protocolVersion: ${init.protocolVersion}`);
     }
-    if (!/^4\.4\./.test(init.wiresharkVersion)) {
-      throw new Error(`unexpected wireshark version: ${init.wiresharkVersion}`);
+    // smoke-browser.js passes the version from deps/versions.env.
+    const expected = new URLSearchParams(location.search).get("wireshark");
+    if (init.wiresharkVersion !== expected) {
+      throw new Error(`expected wireshark ${expected}, got ${init.wiresharkVersion}`);
     }
     log("init OK, wireshark=" + init.wiresharkVersion);
 

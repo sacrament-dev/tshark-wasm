@@ -4,7 +4,7 @@
 #   make docker-image   Build the emsdk-based build image.
 #   make shell          Drop into a container shell with the repo mounted.
 #   make deps           Cross-compile all C deps to WASM static libs.
-#   make wireshark      Cross-compile Wireshark (tshark + text2pcap) to WASM.
+#   make wireshark      Cross-compile Wireshark (tshark, text2pcap, sharkd) to WASM.
 #   make all            deps + wireshark.
 #   make clean          Remove build/ but keep downloaded sources.
 #   make distclean      Remove build/ and deps/src/.
@@ -30,6 +30,7 @@ all: deps wireshark js
 docker-image:
 	docker build \
 	  --build-arg EMSDK_VERSION=$(EMSDK_VERSION) \
+	  --build-arg MESON_VERSION=$(MESON_VERSION) \
 	  -t $(DOCKER_IMAGE) \
 	  -f docker/build.Dockerfile .
 

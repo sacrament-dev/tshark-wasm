@@ -16,6 +16,9 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SAMPLES = path.join(ROOT, "samples");
 const HTML = path.join(__dirname, "browser-smoke.html");
+const [, WIRESHARK_VERSION] = fs
+  .readFileSync(path.join(ROOT, "deps", "versions.env"), "utf8")
+  .match(/^WIRESHARK_VERSION=(.*)$/m);
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -31,7 +34,7 @@ function serve(port) {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       let filePath;
-      if (req.url === "/" || req.url === "/index.html") {
+      if (req.url === "/" || req.url.startsWith("/?")) {
         filePath = HTML;
       } else if (req.url.startsWith("/samples/")) {
         filePath = path.join(SAMPLES, req.url.slice("/samples/".length));
@@ -79,7 +82,7 @@ async function main() {
 
   const server = await serve(0);
   const port = server.address().port;
-  const url = `http://127.0.0.1:${port}/`;
+  const url = `http://127.0.0.1:${port}/?wireshark=${WIRESHARK_VERSION}`;
   console.log(`serving at ${url}`);
 
   let browser;

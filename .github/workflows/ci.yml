@@ -16,14 +16,14 @@ defaults:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     # Initial clean build is ~35 min; the bulk is 2k+ emcc invocations on
     # libwireshark. ccache on repeat runs pulls this under 10 min.
     timeout-minutes: 90
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -34,24 +34,29 @@ jobs:
           . deps/versions.env
           echo "wireshark_tag=${WIRESHARK_TAG}" >> "$GITHUB_OUTPUT"
           echo "emsdk_version=${EMSDK_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "meson_version=${MESON_VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Install host toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             autoconf automake autopoint bison build-essential ccache cmake \
-            flex gettext libltdl-dev libtool-bin meson ninja-build pkg-config \
-            python3 texinfo xz-utils
+            flex gettext libltdl-dev libtool-bin ninja-build pkg-config pipx \
+            python3 python3-packaging texinfo xz-utils
+
+      # GLib needs a newer meson than Ubuntu has.
+      - name: Install meson
+        run: pipx install "meson==${{ steps.versions.outputs.meson_version }}"
 
       - name: Setup Node (for worker tsc + smoke)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: package-lock.json
 
       - name: Setup emsdk ${{ steps.versions.outputs.emsdk_version }}
-        uses: mymindstorm/setup-emsdk@v14
+        uses: mymindstorm/setup-emsdk@v16
         with:
           version: ${{ steps.versions.outputs.emsdk_version }}
           actions-cache-folder: emsdk-cache-${{ steps.versions.outputs.emsdk_version }}
@@ -75,7 +80,7 @@ jobs:
           ccache --show-config | head -10
 
       - name: Cache dep source tarballs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: deps/src
           key: tshark-wasm-deps-src-${{ hashFiles('deps/versions.env') }}
@@ -84,7 +89,7 @@ jobs:
       # so the cache has to include that tree together with the install prefix.
       - name: Cache built deps
         id: deps-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             build/prefix
@@ -110,7 +115,7 @@ jobs:
         run: make smoke
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: playwright-cache
         with:
           # Pinned to ~/.cache/ms-playwright which is the default download dir.
@@ -130,12 +135,11 @@ jobs:
 
       - name: Report artifact sizes
         run: |
-          ls -la build/wireshark/run/tshark.js build/wireshark/run/tshark.wasm \
-                 build/wireshark/run/text2pcap.js build/wireshark/run/text2pcap.wasm
+          ls -la build/wireshark/run/*.js build/wireshark/run/*.wasm
           ls -la dist/worker/index.js dist/client/index.js
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tshark-wasm-${{ steps.versions.outputs.wireshark_tag }}
           path: |
@@ -143,6 +147,8 @@ jobs:
             build/wireshark/run/tshark.wasm
             build/wireshark/run/text2pcap.js
             build/wireshark/run/text2pcap.wasm
+            build/wireshark/run/sharkd.js
+            build/wireshark/run/sharkd.wasm
             dist/**
           if-no-files-found: error
           retention-days: 14

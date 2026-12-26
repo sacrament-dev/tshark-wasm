@@ -24,7 +24,7 @@ import createTshark from "@tshark-wasm-factory";
 
 // The browser worker bundle lives at dist/worker/browser.js; the canonical
 // wasm location is dist/wasm/. Resolve siblings rather than duplicating the
-// 60 MB binary across the package.
+// 70 MB binary across the package.
 async function compile(name: string): Promise<WebAssembly.Module> {
   const url = new URL(`../wasm/${name}`, import.meta.url);
   const response = await fetch(url);

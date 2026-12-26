@@ -16,7 +16,7 @@ export interface RunResult {
  * callMain() leaves the module in a post-exit state that's not safe to call
  * again: registered dissectors, memory and static state are all soiled. So
  * every run gets a fresh instance. Compiling the binary is the expensive
- * step (tshark.wasm is ~60 MB), so the compiled WebAssembly.Module is kept
+ * step (tshark.wasm is ~70 MB), so the compiled WebAssembly.Module is kept
  * and only instantiated again.
  */
 export class WasmProgram {

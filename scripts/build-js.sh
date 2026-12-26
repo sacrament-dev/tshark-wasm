@@ -30,7 +30,7 @@ mkdir -p "$DIST/worker"
 # alias to the Emscripten output; locateFile in browser.ts points the loader
 # at the .wasm sibling.
 #
-# Emscripten's tshark.js carries Node fallback paths (fs/path/ws/etc.)
+# Emscripten's tshark.js carries Node fallback paths (node:fs, node:crypto, etc.)
 # guarded by ENVIRONMENT_IS_NODE. Alias them to an empty stub so esbuild
 # can resolve them; they're never called at runtime in a browser worker.
 NODE_STUB="$ROOT/scripts/empty-stub.js"
@@ -44,13 +44,13 @@ npx esbuild src/worker/browser.ts \
   --outfile="$DIST/worker/browser.js" \
   "--alias:@tshark-wasm-factory=$WASM_SRC/tshark.js" \
   "--alias:@text2pcap-wasm-factory=$WASM_SRC/text2pcap.js" \
-  "--alias:fs=$NODE_STUB" \
-  "--alias:path=$NODE_STUB" \
+  "--alias:node:fs=$NODE_STUB" \
+  "--alias:node:path=$NODE_STUB" \
   "--alias:ws=$NODE_STUB" \
-  "--alias:crypto=$NODE_STUB" \
-  "--alias:url=$NODE_STUB" \
-  "--alias:vm=$NODE_STUB" \
-  "--alias:worker_threads=$NODE_STUB"
+  "--alias:node:crypto=$NODE_STUB" \
+  "--alias:node:url=$NODE_STUB" \
+  "--alias:node:vm=$NODE_STUB" \
+  "--alias:node:worker_threads=$NODE_STUB"
 
 echo "==> copying wasm assets"
 mkdir -p "$DIST/wasm"

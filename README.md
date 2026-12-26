@@ -1,6 +1,6 @@
 # tshark-wasm
 
-Wireshark's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
+Wireshark 5.0.1's `tshark` and `text2pcap` cross-compiled to WebAssembly, wrapped in
 a Web Worker with a JSON-RPC API so that frontends can use it without linking
 GPL code into their bundles.
 
@@ -76,8 +76,7 @@ Makefile                   # top-level orchestration
 ### 1. Populate the Wireshark submodule
 
 ```
-git submodule add https://github.com/wireshark/wireshark vendor/wireshark
-git -C vendor/wireshark checkout "$(grep ^WIRESHARK_TAG deps/versions.env | cut -d= -f2)"
+git submodule update --init --depth 1
 ```
 
 ### 2. Build the container image
@@ -92,8 +91,17 @@ make docker-image
 make shell
 # inside the container:
 make deps          # cross-compile glib, pcre2, c-ares, libgcrypt, ...
-make wireshark     # cross-compile tshark + text2pcap to WASM
+make wireshark     # cross-compile tshark, text2pcap and sharkd to WASM
 ```
+
+Without Docker, install the packages listed in `docker/build.Dockerfile`, the
+emsdk and meson versions from `deps/versions.env`, and run the same commands.
+`JOBS=3` limits the parallel jobs. To reuse compiled files between builds, set
+`EM_COMPILER_WRAPPER=$(command -v ccache)`.
+
+`sharkd` is Wireshark's JSON-RPC server for reading one capture many times. It
+reads requests from standard input (`callMain(["-"])`). Nothing uses it yet, so
+`make js` doesn't copy it to `dist/`.
 
 ### 4. Build the JS/TS worker + client
 
@@ -106,8 +114,8 @@ Produces:
 
 - `dist/worker/index.js` — Node `worker_threads` entry (CommonJS).
 - `dist/worker/browser.js` — Browser Web Worker ESM bundle (esbuild,
-  `--platform=browser`, ~74 KB minified). The `tshark.wasm` sibling is
-  copied next to it so `new URL('./tshark.wasm', import.meta.url)` resolves.
+  `--platform=browser`, 121 KB minified). It loads the binaries from
+  `../wasm/`.
 - `dist/client/index.js` — environment-neutral Promise client.
 - `dist/wasm/` — raw `tshark.{js,wasm}` and `text2pcap.{js,wasm}` for direct
   consumers (e.g. CLI scripts, server-side use).
@@ -187,31 +195,26 @@ the Worker RPC method `analyze()` that landed in M3.1.
 
 ## Build timing
 
-Reference numbers from a clean/warm rehearsal on a 2-core sandbox and from
-GitHub Actions (`ubuntu-22.04`):
+Measured for Wireshark 5.0.1 on a 4-core sandbox with `JOBS=3`:
 
-| Scenario | Wall time | Notes |
+| Step | Empty ccache | Full ccache |
 |---|---|---|
-| Local clean (cold ccache) | 38m36s | populates ccache (~100 MB, 3395 entries) |
-| Local warm (hot ccache) | 6m59s | 95.62% ccache direct-hit rate |
-| CI first run (cold caches) | 28m38s | deps + ccache populated |
-| CI second run (warm deps, cold ccache) | 23m03s | deps-cache hit only |
+| `make deps` | 4m51s | 4m02s |
+| `make wireshark` | 5m36s | 3m52s |
 
-Third-and-subsequent CI runs should match the local warm number (~7 min)
-once the ccache layer is restored from a prior green build.
+Linking `tshark.wasm` takes 40 seconds, and is never cached.
 
 ## Artifact sizes (MinSizeRel)
 
 | Artifact | Raw | gzip -9 | brotli q6 |
 |---|---|---|---|
-| `tshark.wasm` | 62.5 MB | 18.8 MB | 16.4 MB |
-| `text2pcap.wasm` | 1.0 MB | 449 KB | — |
-| `dist/worker/browser.js` (ESM, minified) | 74 KB | — | — |
+| `tshark.wasm` | 70.1 MB | 21.1 MB | 18.2 MB |
+| `text2pcap.wasm` | 1.8 MB | 743 KB | 665 KB |
+| `sharkd.wasm` (not in `dist/`) | 69.9 MB | 21.1 MB | 18.2 MB |
+| `dist/worker/browser.js` (ESM, minified) | 121 KB | — | — |
 
-Post-link `wasm-opt -Oz --all-features` shaves tshark.wasm by ~4% (→ 59.9 MB
-raw, 16.2 MB brotli). Emscripten already runs wasm-opt at `-Os` under
-`CMAKE_BUILD_TYPE=MinSizeRel`, so the additional win is small and we defer
-wiring it into the build until a larger size push lands.
+With Wireshark 4.4.5, `tshark.wasm` was 62.5 MB, or 16.4 MB with brotli. Of the
+growth, 3.1 MB (0.4 MB with brotli) is the embedded data files.
 
 The bigger size levers, tracked for M3.3/M4, are:
 
@@ -221,6 +224,18 @@ The bigger size levers, tracked for M3.3/M4, are:
   glib/pcre2/libgcrypt/etc.; switching to `-Oz` trades ~1-2% runtime for
   a meaningful size cut.
 - **LTO** on the final Wireshark link (`-flto`).
+
+## Speed
+
+Node 22 on the same sandbox, `tshark -n` with a file of 10,000 small packets.
+The times leave out compiling the binary and creating the instance (0.13 s).
+
+| Output | 4.4.5 | 5.0.1 |
+|---|---|---|
+| one line per packet | 0.41 s | 0.41 s |
+| `-V` | 2.7 s | 2.8 s |
+| `-T json -x` | 11.8 s | 8.3 s |
+| `-V`, only 4 packets | 0.18 s | 0.16 s |
 
 ## Roadmap
 
@@ -242,23 +257,35 @@ Each milestone is intended to be independently shippable.
 - Patches live under `deps/patches/` and are adapted from
   [good-tools/wiregasm](https://github.com/good-tools/wiregasm) (GPLv2). Keep
   dep versions pinned to match the patches.
+- After changing the Wireshark version, record the expected output again (see
+  [Smoke test](#5-smoke-test)).
 - GnuPG tarball servers (`gnupg.org`) and GNOME mirrors were unreachable from
   our sandbox; `deps/Makefile` fetches libgpg-error / libgcrypt / glib from
-  the GitHub release mirrors instead.
+  the GitHub mirrors instead, and libxml2 too.
 - `libgcrypt` probes for `gpg-error-config`; we install a symlink to the
   newer `gpgrt-config` binary.
 - `glib` needs `subprojects/gvdb` vendored (the release tarball leaves it as
   an unpopulated submodule pointer). We fetch it from `GNOME/gvdb` on GitHub.
-- Wireshark's `FindGLIB2.cmake` appends a bare `-pthread` to the static link
-  line which is rejected by emscripten unless atomics/bulk-memory is on.
-  `scripts/build-wireshark.sh` strips it idempotently.
-- The wiregasm Wireshark patch replaces the bundled `UseLemon` module with a
-  `FindLEMON` lookup. We compile `tools/lemon/lemon.c` for the host before
-  configuring.
+- GLib's `.pc` files ask for `-pthread`, and Wireshark's `FindGLIB2.cmake`
+  passes that on to the static link. `deps/Makefile` removes it, because the
+  programs are single-threaded.
+- Wireshark's build needs the `lemon` parser generator on the host. We compile
+  `tools/lemon/lemon.c` before configuring and pass it as `LEMON_EXECUTABLE`.
+- Wireshark 5 compiles its C code with `-fexceptions`. Our patch turns that
+  off: the link fails with it (`undefined symbol: __resumeException`), and
+  nothing here throws.
+- Wireshark reads data files at run time: RADIUS and Diameter dictionaries,
+  DTDs, well-known MAC addresses and so on. `scripts/emscripten/embed-data.cmake`
+  puts them into `tshark.wasm` and `sharkd.wasm` as `/wireshark`. Without them,
+  5.0 also prints a message about a missing JSON dictionary on every run.
+- `STACK_SIZE` is 8 MB, which is what Wireshark is tested with. With less,
+  5.0 prints a warning on every run.
 - `scripts/emscripten/library_tzset.js` replaces Emscripten's time zone names,
-  which came out cut to six characters ("Japan " for JST) in arrival times.
+  so that arrival times show "JST" or "+0900" like a native tshark. Emscripten
+  6 would print "UTC+0900".
 - Final link needs `-s EMULATE_FUNCTION_POINTER_CASTS=1` to tolerate
-  dissector registration function pointer type mismatches, and
+  dissector registration function pointer type mismatches (without it, 5.0.1
+  still stops with "function signature mismatch"), and
   `-s ALLOW_TABLE_GROWTH=1`, plus initial memory raised to 128 MiB.
 
 ## Related
