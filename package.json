@@ -38,6 +38,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "complexity": "cccc .",
     "build": "./scripts/build-js.sh",
     "smoke:cli": "env node scripts/smoke-test.js",
     "smoke:worker": "env node scripts/smoke-worker.js"

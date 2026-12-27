@@ -58,8 +58,8 @@ function serve(port) {
   });
 }
 
-async function main() {
-  // Hard preconditions (surface the real problem early).
+// Hard preconditions (surface the real problem early).
+function requireBuild() {
   for (const f of [
     path.join(DIST, "worker", "browser.js"),
     path.join(DIST, "wasm", "tshark.wasm.gz"),
@@ -71,23 +71,20 @@ async function main() {
       process.exit(2);
     }
   }
+}
 
-  let playwright;
+function requirePlaywright() {
   try {
-    playwright = require("playwright");
-  } catch (err) {
+    return require("playwright");
+  } catch {
     console.error("[FAIL] playwright not installed. Run 'npm install'.");
     process.exit(2);
   }
+}
 
-  const server = await serve(0);
-  const port = server.address().port;
-  const url = `http://127.0.0.1:${port}/?wireshark=${WIRESHARK_VERSION}`;
-  console.log(`serving at ${url}`);
-
-  let browser;
+async function launchChromium(playwright) {
   try {
-    browser = await playwright.chromium.launch({
+    return await playwright.chromium.launch({
       // In CI the runner is root inside a container-like env; --no-sandbox
       // avoids the bubblewrap/namespace requirement.
       args: ["--no-sandbox"],
@@ -95,21 +92,23 @@ async function main() {
   } catch (err) {
     console.error("[FAIL] could not launch chromium:", err.message);
     console.error("  run 'npx playwright install chromium' first");
-    server.close();
     process.exit(2);
   }
+}
 
-  const context = await browser.newContext();
-  const page = await context.newPage();
-
+/** Collects what the page logs, to print it at the end. */
+function collectLogs(page) {
   const logs = [];
   page.on("console", (msg) => logs.push(`[${msg.type()}] ${msg.text()}`));
   page.on("pageerror", (err) => logs.push(`[pageerror] ${err.stack || err}`));
   page.on("requestfailed", (req) =>
     logs.push(`[reqfail] ${req.url()} :: ${req.failure()?.errorText}`),
   );
+  return logs;
+}
 
-  let failed = false;
+/** The page puts its verdict in its title. */
+async function passes(page, url) {
   try {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(
@@ -120,20 +119,35 @@ async function main() {
     );
     const title = await page.title();
     console.log("title:", title);
-    if (!title.startsWith("PASS")) failed = true;
+    return title.startsWith("PASS");
   } catch (err) {
     console.error("[FAIL] harness error:", err.message);
-    failed = true;
-  } finally {
-    if (logs.length) {
-      console.log("--- browser logs ---");
-      for (const line of logs) console.log("  " + line);
-    }
-    await browser.close();
-    server.close();
+    return false;
   }
+}
 
-  process.exit(failed ? 1 : 0);
+async function main() {
+  requireBuild();
+  const playwright = requirePlaywright();
+
+  const server = await serve(0);
+  const port = server.address().port;
+  const url = `http://127.0.0.1:${port}/?wireshark=${WIRESHARK_VERSION}`;
+  console.log(`serving at ${url}`);
+
+  const browser = await launchChromium(playwright);
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const logs = collectLogs(page);
+
+  const passed = await passes(page, url);
+  if (logs.length) {
+    console.log("--- browser logs ---");
+    for (const line of logs) console.log("  " + line);
+  }
+  await browser.close();
+  server.close();
+  process.exit(passed ? 0 : 1);
 }
 
 main().catch((err) => {
