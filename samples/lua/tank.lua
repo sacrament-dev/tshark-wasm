@@ -16,7 +16,7 @@ local fields = {
   version = ProtoField.uint8("tank.version", "Version"),
   type = ProtoField.uint8("tank.type", "Type", base.DEC, TYPES),
   id = ProtoField.uint16("tank.id", "Tank ID", base.DEC_HEX),
-  temperature = ProtoField.float("tank.temperature", "Temperature"),
+  temperature = ProtoField.double("tank.temperature", "Temperature"),
   name_length = ProtoField.uint8("tank.name_length", "Name length"),
   name = ProtoField.string("tank.name", "Name", base.UNICODE),
 }

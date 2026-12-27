@@ -10304,10 +10304,10 @@
       48,
       2,
       0,
-      22,
+      23,
       0
      ],
-     "tank.temperature": "25.3999996",
+     "tank.temperature": "25.4",
      "tank.name_length_raw": [
       "0f",
       50,
@@ -10931,7 +10931,7 @@
       48,
       2,
       0,
-      22,
+      23,
       0
      ],
      "tank.temperature": "31.25",
