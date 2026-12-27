@@ -39,13 +39,15 @@ Linking `tshark.wasm` takes 40 seconds, and is never cached.
 
 | Artifact                                 | Raw     | gzip -9 | brotli q6 |
 | ---------------------------------------- | ------- | ------- | --------- |
-| `tshark.wasm`                            | 70.1 MB | 21.1 MB | 18.2 MB   |
+| `tshark.wasm`                            | 70.7 MB | 21.4 MB | 18.5 MB   |
 | `text2pcap.wasm`                         | 1.8 MB  | 743 KB  | 665 KB    |
-| `sharkd.wasm`                            | 69.9 MB | 21.1 MB | 18.2 MB   |
-| `dist/worker/browser.js` (ESM, minified) | 121 KB  | —       | —         |
+| `sharkd.wasm`                            | 70.6 MB | 21.3 MB | 18.4 MB   |
+| `dist/worker/browser.js` (ESM, minified) | 196 KB  | —       | —         |
 
 With Wireshark 4.4.5, `tshark.wasm` was 62.5 MB, or 16.4 MB with brotli. Of the
 growth, 3.1 MB (0.4 MB with brotli) is the embedded data files.
+
+Lua is 0.6 MB of each program, or 0.25 MB with gzip.
 
 Ways to make the files smaller that nobody has tried yet: leave out dissectors,
 build the libraries with `-Oz`, and use `-flto` for the final link.
@@ -70,6 +72,9 @@ Sessions, in a worker in Node, with files of small packets:
 | list 200 frames                          | 0.01 s         | 0.01 s         |
 | first use of a display filter            | 0.11 s         | 0.42 s         |
 | dissect one frame                        | 1 ms           | 1 ms           |
+
+With a dissector in Lua for every packet (`samples/lua/tank.lua`), 10,000
+packets open in 0.4 s instead of 0.2 s.
 
 A 143 MB file with 100,000 packets opens in 1.9 s.
 
@@ -109,6 +114,18 @@ A 143 MB file with 100,000 packets opens in 1.9 s.
 - `scripts/emscripten/library_tzset.js` replaces Emscripten's time zone names,
   so that arrival times show "JST" or "+0900" like a native tshark. Emscripten
   6 would print "UTC+0900".
+- Lua comes from its GitHub repository, which has the same source files as the
+  releases on lua.org. The version is the one in Wireshark's own packages for
+  Windows and macOS. Its errors use `longjmp`, like Wireshark's exceptions.
+- What a Lua script can reach is limited in three places. Lua is built without
+  `io.popen` and shared libraries, and with an `os.execute` that always fails
+  (`deps/Makefile`). `scripts/emscripten/library_no_network.js` makes
+  `socket()` fail, because Emscripten would open a WebSocket. And the file
+  system is Emscripten's, in memory.
+- `sharkd_wasm_request()` returns the response instead of printing it, because
+  a Lua script can print something in the middle of it.
+- Everything runs as user 0 in WebAssembly, and Wireshark doesn't load the
+  scripts of root. Our patch makes `started_with_special_privs()` say no.
 - Final link needs `-s EMULATE_FUNCTION_POINTER_CASTS=1` to tolerate
   dissector registration function pointer type mismatches (without it, 5.0.1
   still stops with "function signature mismatch"), and

@@ -6,7 +6,8 @@
 //                                           text2pcap and tshark on PATH
 //
 // Record with the Wireshark version pinned in deps/versions.env, otherwise
-// the comparison reports version differences.
+// the comparison reports version differences. Don't record as root: Wireshark
+// doesn't load the Lua scripts of root.
 
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -17,33 +18,52 @@ const { Worker } = require("node:worker_threads");
 const ROOT = path.join(__dirname, "..");
 const PACKETS = path.join(ROOT, "samples", "packets.json");
 const EXPECTED = path.join(ROOT, "samples", "packets.expected.json");
+const LUA = path.join(ROOT, "samples", "lua");
 const packets = JSON.parse(fs.readFileSync(PACKETS, "utf8"));
+
+/** The packets called "lua-..." are for the dissectors in samples/lua/. */
+function luaScriptsFor(name) {
+  if (!name.startsWith("lua-")) return undefined;
+  return Object.fromEntries(
+    fs.readdirSync(LUA).map((file) => [
+      file,
+      fs.readFileSync(path.join(LUA, file), "utf8"),
+    ]),
+  );
+}
 
 // text2pcap stamps each packet with the current time, and names the output
 // after its input, so those lines differ on every run.
 const VOLATILE_JSON = /^frame\.(time|time_utc|time_epoch|offset_shift|time_delta|time_delta_displayed|time_relative|interface_id|interface_name|interface_description)(_tree)?(_raw)?$/;
 const VOLATILE_TEXT = /^\s+(Arrival Time|UTC Arrival Time|Epoch Arrival Time|Interface name|Interface description):.*\n/gm;
 
+// Errors in Lua name the script, and its folder isn't the same.
+const PLUGIN_FOLDER = /[^\s<]*\/\.local\/lib\/wireshark\/plugins\//g;
+
 function stable(value) {
+  if (typeof value === "string") return value.replace(PLUGIN_FOLDER, "");
   if (Array.isArray(value)) return value.map(stable);
   if (value === null || typeof value !== "object") return value;
   return Object.fromEntries(
     Object.entries(value)
       .filter(([key]) => !VOLATILE_JSON.test(key))
-      .map(([key, v]) => [key, stable(v)]),
+      .map(([key, v]) => [stable(key), stable(v)]),
   );
 }
+
+const stableText = (text) =>
+  text.replace(VOLATILE_TEXT, "").replace(PLUGIN_FOLDER, "");
 
 function normalize(json, text) {
   return {
     json: stable(json).map((frame) => frame._source.layers),
-    text: text.replace(VOLATILE_TEXT, ""),
+    text: stableText(text),
   };
 }
 
 // The first three commands are the ones the Go server in packet-visualizer-be
 // runs.
-function native(hexData) {
+function native(hexData, luaScripts = {}) {
   const words = hexData.split(/\s+/).filter(Boolean);
   let dump = "";
   for (let i = 0; i < words.length; i += 16) {
@@ -61,6 +81,11 @@ function native(hexData) {
       env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: dir },
     });
   fs.writeFileSync(path.join(dir, "in.txt"), dump);
+  const plugins = path.join(dir, ".local", "lib", "wireshark", "plugins");
+  fs.mkdirSync(plugins, { recursive: true });
+  for (const [name, script] of Object.entries(luaScripts)) {
+    fs.writeFileSync(path.join(plugins, name), script);
+  }
   run("text2pcap", ["-l", "1", "in.txt", "in.pcap"]);
   const json = run("tshark", ["-T", "json", "-V", "-x", "-r", "in.pcap"]);
   const text = run("tshark", ["-o", "tcp.check_checksum:TRUE", "-V", "-r", "in.pcap"]);
@@ -70,7 +95,7 @@ function native(hexData) {
   fs.rmSync(dir, { recursive: true });
   return {
     ...normalize(JSON.parse(json), text.toString()),
-    details: withoutHexdumps(details.toString().replace(VOLATILE_TEXT, "")),
+    details: withoutHexdumps(stableText(details.toString())),
   };
 }
 
@@ -108,9 +133,10 @@ function withoutHexdumps(text) {
 }
 
 /** A session's tree for the first frame, laid out like tshark -V. */
-async function sessionText(client, pcap) {
+async function sessionText(client, pcap, luaScripts) {
   const { session } = await client.openSession(pcap, {
     preferences: { "tcp.check_checksum": "TRUE" },
+    luaScripts,
   });
   const { tree } = await client.getFrame(session, 1);
   const lines = (nodes, indent) =>
@@ -118,7 +144,7 @@ async function sessionText(client, pcap) {
       `${indent}${label}\n`,
       ...lines(children, `${indent}    `),
     ]);
-  return lines(tree, "").join("").replace(VOLATILE_TEXT, "");
+  return stableText(lines(tree, "").join(""));
 }
 
 async function compare() {
@@ -129,6 +155,7 @@ async function compare() {
   let failures = 0;
 
   for (const [name, hex] of Object.entries(packets)) {
+    const luaScripts = luaScriptsFor(name);
     let problem;
     try {
       const { pcap } = await client.hexToPcap(hex);
@@ -137,16 +164,18 @@ async function compare() {
         output: ["json"],
         rawFields: true,
         resolveNames: true,
+        luaScripts,
       });
       const { text } = await client.analyze(pcap, {
         output: ["text"],
         preferences: { "tcp.check_checksum": "TRUE" },
         resolveNames: true,
+        luaScripts,
       });
       problem =
         firstDifference(expected[name], {
           ...normalize(json, text),
-          details: await sessionText(client, pcap),
+          details: await sessionText(client, pcap, luaScripts),
         });
     } catch (e) {
       problem = e.message;
@@ -168,7 +197,10 @@ async function compare() {
 
 if (process.argv.includes("--record")) {
   const recorded = Object.fromEntries(
-    Object.entries(packets).map(([name, hex]) => [name, native(hex)]),
+    Object.entries(packets).map(([name, hex]) => [
+      name,
+      native(hex, luaScriptsFor(name)),
+    ]),
   );
   fs.writeFileSync(EXPECTED, JSON.stringify(recorded, null, 1) + "\n");
   console.log(`recorded ${Object.keys(recorded).length} packets to ${EXPECTED}`);

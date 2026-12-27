@@ -34,7 +34,7 @@ export class TsharkSession {
     const output = "/data/out.pcap";
     const result = await this.opts.text2pcap.run(
       ["-l", String(linkType), dump, output],
-      { [dump]: new TextEncoder().encode(toHexdump(hex)) },
+      { files: { [dump]: new TextEncoder().encode(toHexdump(hex)) } },
     );
     assertSuccess("text2pcap", result);
     return result.module.FS.readFile(output);
@@ -56,11 +56,11 @@ export class TsharkSession {
   async run({
     args,
     files = {},
+    luaScripts,
   }: RunTsharkRequest["params"]): Promise<RunTsharkResult> {
     const { exitCode, stdout, stderr, module } = await this.opts.tshark.run(
       args,
-      files,
-      WORKING_DIRECTORY,
+      { files, luaScripts, workingDirectory: WORKING_DIRECTORY },
     );
     const created = module.FS.readdir(WORKING_DIRECTORY).filter(
       (name) => name !== "." && name !== ".." && !(name in files),
@@ -89,7 +89,10 @@ export class TsharkSession {
     for (const [name, value] of Object.entries(options.preferences ?? {})) {
       args.push("-o", `${name}:${value}`);
     }
-    const result = await this.opts.tshark.run(args, { [INPUT]: pcap });
+    const result = await this.opts.tshark.run(args, {
+      files: { [INPUT]: pcap },
+      luaScripts: options.luaScripts,
+    });
     assertSuccess("tshark", result);
     return result.stdout;
   }

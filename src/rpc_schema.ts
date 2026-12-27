@@ -36,6 +36,17 @@ export interface InitRequest {
   };
 }
 
+/**
+ * Dissectors and other scripts in Lua, by file name. They are loaded like the
+ * files in Wireshark's personal plugin folder: all `.lua` files, in the order
+ * of their names. One script can `require` another, and a folder with an
+ * `init.lua` counts as one script.
+ *
+ * A script can read and write the files of the program that loads it, but it
+ * has no access to the page, the network, or the user's files.
+ */
+export type LuaScripts = Record<string, string>;
+
 export interface HexToPcapRequest {
   id: number;
   method: "hexToPcap";
@@ -62,6 +73,7 @@ export interface AnalyzeRequest {
     /** Resolve names the way tshark does by default (MAC vendor prefixes).
      *  Off by default. */
     resolveNames?: boolean;
+    luaScripts?: LuaScripts;
   };
 }
 
@@ -72,6 +84,7 @@ export interface OpenSessionRequest {
     pcap: Uint8Array;
     /** Wireshark preferences, e.g. { "tcp.check_checksum": "TRUE" }. */
     preferences?: Record<string, string>;
+    luaScripts?: LuaScripts;
   };
 }
 
@@ -137,6 +150,7 @@ export interface RunTsharkRequest {
     args: string[];
     /** Put into the working directory, by file name. */
     files?: Record<string, Uint8Array>;
+    luaScripts?: LuaScripts;
   };
 }
 
@@ -185,6 +199,13 @@ export type SessionHandle = string;
 export interface OpenSessionResult {
   session: SessionHandle;
   frames: number;
+  /**
+   * What the Lua scripts printed until the capture was open, and why a script
+   * could not be loaded. One that fails doesn't stop the others. An error that
+   * a dissector has with a packet is in the `tree` of that packet instead, as
+   * "_ws.lua.error".
+   */
+  luaMessages: string[];
 }
 
 export interface ListFramesResult {

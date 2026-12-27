@@ -27,7 +27,6 @@ cmake -S "$SOURCE" -B "$BUILD" -G Ninja \
   -DENABLE_BROTLI=OFF \
   -DENABLE_GNUTLS=OFF \
   -DENABLE_KERBEROS=OFF \
-  -DENABLE_LUA=OFF \
   -DENABLE_PCAP=OFF \
   -DENABLE_PLUGINS=OFF
 cmake --build "$BUILD" --parallel "${JOBS:-$(nproc)}" --target tshark text2pcap copy_data_files

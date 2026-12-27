@@ -17,11 +17,14 @@ Our own:
   needed for downloaded RTP audio whose sample rate changes; such packets are
   left out
 - sharkd_session.c: handle a single request in a function of its own, which
-  JavaScript can call. Upstream reads requests from stdin in a loop, and that
-  would block the worker that has to send them
+  JavaScript can call, and return the response from it. Upstream reads requests
+  from stdin in a loop, and that would block the worker that has to send them.
+  It prints the responses, and a Lua script can print something in between
+- privileges.c: user 0 is no superuser here. Otherwise Wireshark wouldn't load
+  the Lua scripts of the user
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index aff609e..e52890a 100644
+index aff609e0..e52890a4 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -938,6 +938,11 @@ else() # ! MSVC
@@ -47,7 +50,7 @@ index aff609e..e52890a 100644
  	find_package(SpeexDSP REQUIRED)
  elseif(BUILD_wireshark OR BUILD_stratoshark)
 diff --git a/cmake/modules/UseLemon.cmake b/cmake/modules/UseLemon.cmake
-index 5467b6e..963605e 100644
+index 5467b6e4..963605e9 100644
 --- a/cmake/modules/UseLemon.cmake
 +++ b/cmake/modules/UseLemon.cmake
 @@ -17,7 +17,7 @@ if(LEMON_EXECUTABLE)
@@ -60,7 +63,7 @@ index 5467b6e..963605e 100644
  				${_in}
  			DEPENDS
 diff --git a/epan/asn1.c b/epan/asn1.c
-index 461dd3a..7b515c1 100644
+index 461dd3a2..7b515c17 100644
 --- a/epan/asn1.c
 +++ b/epan/asn1.c
 @@ -359,7 +359,11 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
@@ -76,7 +79,7 @@ index 461dd3a..7b515c1 100644
        }
  #ifndef _MSC_VER
 diff --git a/epan/dissectors/packet-snort.c b/epan/dissectors/packet-snort.c
-index 0c5a405..5920c05 100644
+index 0c5a4059..5920c057 100644
 --- a/epan/dissectors/packet-snort.c
 +++ b/epan/dissectors/packet-snort.c
 @@ -1336,6 +1336,12 @@ static void snort_start(void)
@@ -93,7 +96,7 @@ index 0c5a405..5920c05 100644
      ws_debug("Running %s with config file %s", pref_snort_binary_filename, pref_snort_config_filename);
      if (!g_spawn_async_with_pipes(NULL,          /* working_directory */
 diff --git a/epan/nghttp2_hd_huffman.h b/epan/nghttp2_hd_huffman.h
-index b76d5ff..94612d2 100644
+index b76d5ff2..94612d21 100644
 --- a/epan/nghttp2_hd_huffman.h
 +++ b/epan/nghttp2_hd_huffman.h
 @@ -9,6 +9,10 @@
@@ -108,7 +111,7 @@ index b76d5ff..94612d2 100644
   * @brief Flag bits OR-ed into a Huffman FSA state to signal decode events.
   */
 diff --git a/sharkd_session.c b/sharkd_session.c
-index 820dfe4..026d14f 100644
+index 820dfe4b..50afe4b2 100644
 --- a/sharkd_session.c
 +++ b/sharkd_session.c
 @@ -66,7 +66,9 @@
@@ -166,7 +169,7 @@ index 820dfe4..026d14f 100644
      g_hash_table_destroy(decoders_hash_);
  }
  
-@@ -6202,12 +6215,65 @@ sharkd_session_process(char *buf, const jsmntok_t *tokens, int count)
+@@ -6202,16 +6215,76 @@ sharkd_session_process(char *buf, const jsmntok_t *tokens, int count)
      }
  }
  
@@ -217,11 +220,14 @@ index 820dfe4..026d14f 100644
 +#include <emscripten.h>
 +
 +/* Called from JavaScript for each request, once main() has returned control
-+ * to it. The response goes to stdout. */
-+EMSCRIPTEN_KEEPALIVE void
++ * to it. The response is valid until the next request. It doesn't go to
++ * stdout, because a Lua script can print something there in the middle. */
++EMSCRIPTEN_KEEPALIVE const char *
 +sharkd_wasm_request(char *buf)
 +{
++    g_string_truncate(dumper.output_string, 0);
 +    sharkd_session_process_request(buf);
++    return dumper.output_string->str;
 +}
 +#endif
 +
@@ -234,7 +240,15 @@ index 820dfe4..026d14f 100644
  
      fprintf(stderr, "Hello in child.\n");
  
-@@ -6221,49 +6287,19 @@ sharkd_session_main(int mode_setting _U_)
++#ifdef __EMSCRIPTEN__
++    dumper.output_string = g_string_new(NULL);
++#else
+     dumper.output_file = stdout;
++#endif
+ 
+     /* XXX - This could be a wmem_map_new_autoreset(wmem_epan_scope(), wmem_file_scope(),...) */
+     filter_table = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, sharkd_session_filter_free);
+@@ -6221,49 +6294,19 @@ sharkd_session_main(int mode_setting _U_)
      uat_get_table_by_name("MaxMind Database Paths")->post_update_cb();
  #endif
  
@@ -292,7 +306,7 @@ index 820dfe4..026d14f 100644
      return 0;
  }
 diff --git a/wsutil/filesystem.c b/wsutil/filesystem.c
-index 83372bb..5f64728 100644
+index 83372bb1..5f647286 100644
 --- a/wsutil/filesystem.c
 +++ b/wsutil/filesystem.c
 @@ -1008,8 +1008,10 @@ get_current_working_dir(void)
@@ -309,7 +323,7 @@ index 83372bb..5f64728 100644
      char *data_dir_envar = g_strdup_printf("%s_DATA_DIR", app_env_var_prefix);
      char* app_lower = g_ascii_strdown(app_env_var_prefix, -1);
 diff --git a/wsutil/path_config.h.in b/wsutil/path_config.h.in
-index 83e164a..2569258 100644
+index 83e164ad..25692585 100644
 --- a/wsutil/path_config.h.in
 +++ b/wsutil/path_config.h.in
 @@ -1,11 +1,11 @@
@@ -330,3 +344,19 @@ index 83e164a..2569258 100644
 +#define STRATOSHARK_EXTCAP_DIR  "/stratoshark-extcap"
  
  #endif
+diff --git a/wsutil/privileges.c b/wsutil/privileges.c
+index 6ee0dfd5..9f6ae097 100644
+--- a/wsutil/privileges.c
++++ b/wsutil/privileges.c
+@@ -150,7 +150,10 @@ bool
+ started_with_special_privs(void)
+ {
+ 	ws_assert(init_process_policies_called);
+-#ifdef HAVE_ISSETUGID
++#ifdef __EMSCRIPTEN__
++	/* Every program has user ID 0 there, and no more rights than the page. */
++	return false;
++#elif defined(HAVE_ISSETUGID)
+ 	return issetugid();
+ #else
+ 	return (ruid != euid || rgid != egid || ruid == 0 || rgid == 0);

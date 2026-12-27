@@ -148,6 +148,35 @@ const { stdout, stderr, exitCode, files } = await client.runTshark(
 );
 ```
 
+### Dissectors in Lua
+
+`openSession`, `analyze` and `runTshark` take `luaScripts`, the text of each
+script by file name. Wireshark loads them like the files in its plugin folder:
+
+```ts
+const { session, luaMessages } = await client.openSession(pcapBytes, {
+  luaScripts: { "tank.lua": source },
+});
+const { stdout } = await client.runTshark(["-r", "a.pcap"], files, luaScripts);
+```
+
+`samples/lua/tank.lua` is an example. [Wireshark's
+documentation](https://www.wireshark.org/docs/wsdg_html_chunked/wsluarm.html)
+describes the functions.
+
+- `luaMessages` has what the scripts printed until the capture was open, and
+  why a script could not be loaded. One that fails doesn't stop the others.
+- If a dissector fails for a packet, the `tree` of that packet has a
+  "\_ws.lua.error" with the reason and the line of the script.
+- A script has no access to the page, the network or the files of the user. It
+  sees only the files in the memory of the program that loaded it, which are
+  the capture and the ones that you gave to `runTshark`.
+- A script with an endless loop blocks the worker. Only `worker.terminate()`
+  stops it, so offer that to your users, and start a new worker.
+
+The page decides which scripts run. Don't take them from a link or a capture
+without asking: a script can show anything it likes as the content of a packet.
+
 ### One-off runs
 
 ```ts

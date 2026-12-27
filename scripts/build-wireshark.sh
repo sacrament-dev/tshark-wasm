@@ -59,9 +59,12 @@ export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
 # STACK_SIZE is the 8 MB that Wireshark is tested with. It prints a warning on
 # every run if there is less, and Emscripten's default is 64 KB.
 # library_tzset.js makes tshark print a usable time zone name.
+# library_no_network.js takes the network away from Lua scripts.
 # embed-data.cmake adds the data files to tshark and sharkd.
-EXE_LINKER_FLAGS="-s STACK_SIZE=8388608 -s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=2147483648 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node --js-library $ROOT/scripts/emscripten/library_tzset.js"
+EXE_LINKER_FLAGS="-s STACK_SIZE=8388608 -s INITIAL_MEMORY=134217728 -s MAXIMUM_MEMORY=2147483648 -s ALLOW_MEMORY_GROWTH=1 -s ALLOW_TABLE_GROWTH=1 -s EMULATE_FUNCTION_POINTER_CASTS=1 -s MODULARIZE=1 -s EXPORT_NAME=createTshark -s EXPORTED_RUNTIME_METHODS=callMain,FS,ccall,cwrap -s INVOKE_RUN=0 -s EXIT_RUNTIME=0 -s ENVIRONMENT=web,worker,node --js-library $ROOT/scripts/emscripten/library_tzset.js --js-library $ROOT/scripts/emscripten/library_no_network.js"
 
+# FindLua.cmake doesn't find Emscripten's math library, and then says that there
+# is no Lua. LUA_MATH_LIBRARY names it.
 echo "==> configuring wireshark $WIRESHARK_VERSION for wasm32"
 emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \
   -DCMAKE_BUILD_TYPE=MinSizeRel \
@@ -97,7 +100,8 @@ emcmake cmake -S "$WIRESHARK_DIR" -B "$WIRESHARK_BUILD" -G Ninja \
   -DBUILD_dftest=OFF \
   -DBUILD_mmdbresolve=OFF \
   -DBUILD_fuzzshark=OFF \
-  -DENABLE_LUA=OFF \
+  -DENABLE_LUA=ON \
+  -DLUA_MATH_LIBRARY=m \
   -DENABLE_KERBEROS=OFF \
   -DENABLE_SMI=OFF \
   -DENABLE_GNUTLS=OFF \
