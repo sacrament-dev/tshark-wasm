@@ -19,15 +19,17 @@ export interface TsharkModule {
   callMain(args: string[]): number;
   ccall(
     name: string,
-    returnType: null,
+    returnType: "string",
     argTypes: readonly "string"[],
     args: readonly string[],
-  ): void;
+  ): string;
 }
 
 export interface TsharkFactoryOptions {
   print?: (line: string) => void;
   printErr?: (line: string) => void;
+  /** Returns the next byte, or null at the end. */
+  stdin?: () => number | null;
   locateFile?: (name: string, scriptDirectory: string) => string;
   /** Emscripten hook that replaces its own fetch + compile step. */
   instantiateWasm?: (

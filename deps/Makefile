@@ -7,7 +7,7 @@
 #   libffi, pcre2          -> glib
 #   libgpg-error           -> libgcrypt
 #   c-ares, nghttp2,
-#   libxml2                -> (independent)
+#   libxml2, lua           -> (independent)
 #
 # zlib is supplied by emscripten ports (-sUSE_ZLIB=1) at Wireshark link time.
 
@@ -43,8 +43,8 @@ HOSTCONF := \
 
 MAKEFLAGS += --no-print-directory
 
-.PHONY: all zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2 clean
-all: zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2
+.PHONY: all zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2 lua clean
+all: zlib libffi pcre2 cares libgpg-error libgcrypt glib nghttp2 libxml2 lua
 
 $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX):
 	mkdir -p $@
@@ -307,6 +307,36 @@ $(LIBXML2_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
 	  --without-modules --without-zlib --without-lzma --without-debug
 	emmake make -C $(LIBXML2_BUILD) -j$(JOBS)
 	emmake make -C $(LIBXML2_BUILD) install
+	touch $@
+
+# ---------------------------------------------------------------------------
+# Lua (for dissectors written in Lua)
+# ---------------------------------------------------------------------------
+LUA_TARBALL := lua-$(LUA_VERSION).tar.gz
+LUA_URL     := https://github.com/lua/lua/archive/refs/tags/v$(LUA_VERSION).tar.gz
+LUA_SRC     := $(DEPS_SRC)/lua-$(LUA_VERSION)
+LUA_BUILD   := $(DEPS_BUILD)/lua
+LUA_STAMP   := $(DEPS_BUILD)/.lua.stamp
+
+# Without a platform such as LUA_USE_LINUX, Lua has no io.popen and can't load
+# shared libraries. l_system makes os.execute fail too: under Node.js,
+# Emscripten's system() would run the command on the computer itself.
+LUA_CFLAGS := -O2 -D'l_system(cmd)=((cmd) == NULL ? 0 : -1)'
+
+lua: $(LUA_STAMP)
+
+$(LUA_STAMP): | $(DEPS_SRC) $(DEPS_BUILD) $(PREFIX)
+	@echo "==> lua $(LUA_VERSION)"
+	test -f $(DEPS_SRC)/$(LUA_TARBALL) || \
+	  curl -fsSL -o $(DEPS_SRC)/$(LUA_TARBALL) $(LUA_URL)
+	rm -rf $(LUA_SRC) $(LUA_BUILD)
+	tar -xzf $(DEPS_SRC)/$(LUA_TARBALL) -C $(DEPS_SRC)
+	mkdir -p $(LUA_BUILD) $(PREFIX)/include $(PREFIX)/lib
+	# These are not part of the library: the interpreter, and the tests.
+	rm $(LUA_SRC)/lua.c $(LUA_SRC)/ltests.c
+	cd $(LUA_BUILD) && emcc $(LUA_CFLAGS) -c $(LUA_SRC)/l*.c
+	emar rcs $(PREFIX)/lib/liblua.a $(LUA_BUILD)/*.o
+	cp $(addprefix $(LUA_SRC)/,lua.h luaconf.h lualib.h lauxlib.h) $(PREFIX)/include/
 	touch $@
 
 clean:

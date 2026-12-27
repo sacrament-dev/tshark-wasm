@@ -37,7 +37,7 @@ export class UnknownSessionError extends Error {}
 
 /** Holds the capture that is open, and the sharkd that has read it. */
 export class CaptureStore {
-  private sharkd?: { instance: Sharkd; preferences: string };
+  private sharkd?: { instance: Sharkd; setup: string; messages: string[] };
   private session?: SessionHandle;
   private toSummary = frameSummarizer([]);
   private opened = 0;
@@ -46,12 +46,18 @@ export class CaptureStore {
 
   async open(params: OpenSessionRequest["params"]): Promise<OpenSessionResult> {
     this.session = undefined;
-    const sharkd = await this.sharkdWith(params.preferences ?? {});
+    const { instance: sharkd, messages } = await this.sharkdWith(params);
     sharkd.load(params.pcap);
     const { frames, column_info } = sharkd.request<SharkdStatus>("status");
     this.toSummary = frameSummarizer(column_info);
     this.session = `capture-${++this.opened}`;
-    return { session: this.session, frames };
+    return {
+      session: this.session,
+      frames,
+      luaMessages: params.luaScripts
+        ? [...messages, ...sharkd.takeMessages()]
+        : [],
+    };
   }
 
   listFrames(params: ListFramesRequest["params"]): ListFramesResult {
@@ -127,16 +133,21 @@ export class CaptureStore {
     return this.sharkd.instance;
   }
 
-  /** Preferences stay set in sharkd, so other ones need a new instance. */
-  private async sharkdWith(
-    preferences: Record<string, string>,
-  ): Promise<Sharkd> {
-    const key = JSON.stringify(preferences);
-    if (this.sharkd?.preferences !== key) {
-      const instance = await Sharkd.start(this.program, preferences);
-      this.sharkd = { instance, preferences: key };
+  /** Preferences and scripts stay in sharkd, so other ones need a new one. */
+  private async sharkdWith({
+    preferences,
+    luaScripts,
+  }: Omit<OpenSessionRequest["params"], "pcap">) {
+    const setup = JSON.stringify([preferences, luaScripts]);
+    if (this.sharkd?.setup !== setup || this.sharkd.instance.hasStopped) {
+      const instance = await Sharkd.start(
+        this.program,
+        preferences,
+        luaScripts,
+      );
+      this.sharkd = { instance, setup, messages: instance.takeMessages() };
     }
-    return this.sharkd.instance;
+    return this.sharkd;
   }
 }
 

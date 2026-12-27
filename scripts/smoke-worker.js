@@ -4,6 +4,7 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { Worker } = require("node:worker_threads");
 
@@ -27,6 +28,16 @@ async function main() {
     console.error("[worker error]", err);
     process.exit(1);
   });
+
+  const packets = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "..", "samples", "packets.json"), "utf8"),
+  );
+  const samplePacket = async (name) =>
+    (await client.hexToPcap(packets[name])).pcap;
+  const tank = fs.readFileSync(
+    path.join(__dirname, "..", "samples", "lua", "tank.lua"),
+    "utf8",
+  );
 
   let failures = 0;
   const cases = [
@@ -172,11 +183,7 @@ async function main() {
         const { fields } = await client.completeField(dhcp.session, "dhcp.ty");
         assert.ok(fields.some(({ name }) => name === "dhcp.type"));
 
-        const packets = JSON.parse(
-          fs.readFileSync(path.join(__dirname, "..", "samples", "packets.json"), "utf8"),
-        );
-        const { pcap } = await client.hexToPcap(packets.http);
-        const http = await client.openSession(pcap);
+        const http = await client.openSession(await samplePacket("http"));
         const { streams } = await client.getFrame(http.session, 1);
         assert.deepEqual(streams.map(({ protocol }) => protocol), ["HTTP", "TCP"]);
         const { server, chunks } = await client.followStream(http.session, streams[1]);
@@ -206,6 +213,144 @@ async function main() {
         const { session, frames } = await client.openSession(written.files["first.pcap"]);
         assert.equal(frames, 1);
         await client.closeSession(session);
+      },
+    ],
+    [
+      "Lua: a dissector fills the packet list, the details and the filters",
+      async () => {
+        const { session, luaMessages } = await client.openSession(
+          await samplePacket("lua-alarm"),
+          { luaScripts: { "tank.lua": tank } },
+        );
+        assert.deepEqual(luaMessages, []);
+        const { frames, total } = await client.listFrames(session, {
+          displayFilter: "tank.temperature > 30 && tank.too_warm",
+        });
+        assert.equal(total, 1);
+        assert.equal(frames[0].protocol, "TANK");
+        assert.equal(frames[0].info, "Alarm from tank 7: 31.25 °C");
+        const { tree } = await client.getFrame(session, 1);
+        const layer = tree.find(({ name }) => name === "tank");
+        assert.deepEqual(layer.bytes, { source: 0, offset: 42, length: 13 });
+        const { fields } = await client.completeField(session, "tank.te");
+        assert.deepEqual(fields.map(({ name }) => name), ["tank.temperature"]);
+      },
+    ],
+    [
+      "Lua: the scripts are gone for the next capture without them",
+      async () => {
+        const pcap = await samplePacket("lua-alarm");
+        const { session } = await client.openSession(pcap);
+        const { tree } = await client.getFrame(session, 1);
+        assert.equal(tree.at(-1).name, "data");
+      },
+    ],
+    [
+      "Lua: tshark loads the scripts too, and shows what they print",
+      async () => {
+        const { stdout, files } = await client.runTshark(
+          ["-r", "a.pcap", "-T", "fields", "-e", "tank.name"],
+          { "a.pcap": await samplePacket("lua-reading") },
+          { "tank.lua": tank, "z.lua": 'print("hello")' },
+        );
+        assert.equal(stdout, "hello\nサンゴ水槽\n");
+        assert.deepEqual(files, {});
+      },
+    ],
+    [
+      "Lua: a script that fails is reported, and the others work",
+      async () => {
+        const { session, luaMessages } = await client.openSession(
+          await samplePacket("lua-alarm"),
+          {
+            luaScripts: {
+              "a-syntax.lua": "local = 1",
+              "b-runtime.lua": "print('before')\nerror('no luck')",
+              "tank.lua": tank,
+            },
+          },
+        );
+        const messages = luaMessages.join("\n");
+        assert.match(messages, /^\ta-syntax\.lua:1: <name> expected near '='/m);
+        assert.match(messages, /^before$/m);
+        assert.match(messages, /^b-runtime\.lua:2: no luck/m);
+        const { frames } = await client.listFrames(session);
+        assert.equal(frames[0].protocol, "TANK");
+      },
+    ],
+    [
+      "Lua: printing during a request leaves the response intact",
+      async () => {
+        const { session, luaMessages } = await client.openSession(
+          await samplePacket("lua-alarm"),
+          {
+            luaScripts: {
+              "loud.lua": `
+                local loud = Proto("loud", "Prints a lot")
+                function loud.dissector() print("packet"); io.write("{") end
+                register_postdissector(loud)`,
+            },
+          },
+        );
+        assert.equal(luaMessages[0], "packet");
+        assert.equal((await client.getFrame(session, 1)).index, 1);
+        assert.equal((await client.listFrames(session)).total, 1);
+      },
+    ],
+    [
+      "Lua: a script that ends Wireshark doesn't break the next capture",
+      async () => {
+        const pcap = await samplePacket("lua-alarm");
+        await assert.rejects(
+          client.openSession(pcap, {
+            luaScripts: { "exit.lua": "print('bye') os.exit(0)" },
+          }),
+          { code: -32000, message: /^Wireshark stopped[^]*bye/ },
+        );
+        const { session } = await client.openSession(pcap, {
+          luaScripts: {
+            "exit.lua": `
+              local exit = Proto("exit", "Ends when it sees packet 1 again")
+              function exit.dissector(_, pinfo)
+                if pinfo.visited then os.exit(0) end
+              end
+              register_postdissector(exit)`,
+          },
+        });
+        for (let i = 0; i < 2; i++) {
+          await assert.rejects(client.getFrame(session, 1), {
+            code: -32000,
+            message: /^Wireshark (has )?stopped/,
+          });
+        }
+        assert.equal((await client.openSession(pcap)).frames, 1);
+      },
+    ],
+    [
+      "Lua: no way out of the memory of the program",
+      async () => {
+        const secret = path.join(os.tmpdir(), `tshark-wasm-${process.pid}`);
+        fs.writeFileSync(secret, "secret");
+        try {
+          const { stdout, stderr } = await client.runTshark(["-v"], {}, {
+            "escape.lua": `
+              print("execute", os.execute(), os.execute("rm ${secret}"))
+              print("popen", pcall(io.popen, "cat ${secret}"))
+              print("loadlib", package.loadlib("libc.so.6", "system"))
+              print("open", io.open("${secret}"))
+              print("read", io.read())
+              print("browser", pcall(browser_open_url, "https://example.com"))`,
+          });
+          assert.match(stdout, /^execute\tfalse\tnil\t/m, stdout + stderr);
+          assert.match(stdout, /^popen\tfalse\t'popen' not supported/m);
+          assert.match(stdout, /^loadlib\tnil\t/m);
+          assert.match(stdout, /^open\tnil\t.*No such file/m);
+          assert.match(stdout, /^read\tnil$/m);
+          assert.match(stdout, /^browser\tfalse\t/m);
+          assert.equal(fs.readFileSync(secret, "utf8"), "secret");
+        } finally {
+          fs.rmSync(secret);
+        }
       },
     ],
     [

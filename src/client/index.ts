@@ -15,6 +15,7 @@ import type {
   InitResult,
   ListFramesRequest,
   ListFramesResult,
+  LuaScripts,
   OpenSessionRequest,
   OpenSessionResult,
   ReadObjectResult,
@@ -86,6 +87,7 @@ export interface Client {
   runTshark(
     args: string[],
     files?: RunTsharkRequest["params"]["files"],
+    luaScripts?: LuaScripts,
   ): Promise<RunTsharkResult>;
   terminate(): Promise<void>;
 }
@@ -164,8 +166,8 @@ export function createClient(port: MessagePortLike): Client {
       call<ReadObjectResult>("readObject", { session, object }),
     completeField: (session, prefix) =>
       call<CompleteFieldResult>("completeField", { session, prefix }),
-    runTshark: (args, files) =>
-      call<RunTsharkResult>("runTshark", { args, files }),
+    runTshark: (args, files, luaScripts) =>
+      call<RunTsharkResult>("runTshark", { args, files, luaScripts }),
     closeSession: (session) => call<void>("closeSession", { session }),
     terminate: async () => {
       detach();

@@ -9,6 +9,7 @@ format        = "simple"
 violations    = true
 exclude = [
   "vendor/**",
-  # Holds macros of Emscripten, which are not JavaScript.
+  # Hold macros of Emscripten, which are not JavaScript.
+  "scripts/emscripten/library_no_network.js",
   "scripts/emscripten/library_tzset.js",
 ]

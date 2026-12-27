@@ -1,3 +1,4 @@
+import type { LuaScripts } from "../rpc_schema";
 import type {
   TsharkFactory,
   TsharkFactoryOptions,
@@ -15,6 +16,16 @@ export interface RunResult {
   stderr: string;
   module: TsharkModule;
 }
+
+export interface RunOptions {
+  files?: Record<string, Uint8Array>;
+  luaScripts?: LuaScripts;
+  /** Where relative paths start. */
+  workingDirectory?: string;
+}
+
+/** Where Wireshark looks for the plugins of the user. */
+export const PLUGINS = "/home/web_user/.local/lib/wireshark/plugins";
 
 /**
  * One Emscripten-built command line program (tshark or text2pcap).
@@ -44,11 +55,16 @@ export class WasmProgram {
   }
 
   /** Create an instance that hasn't run yet. */
-  async instantiate(output: OutputHandlers): Promise<TsharkModule> {
+  async instantiate(
+    output: OutputHandlers,
+    luaScripts: LuaScripts = {},
+  ): Promise<TsharkModule> {
     const wasm = await this.load();
-    return new Promise<TsharkModule>((resolve, reject) => {
+    const module = await new Promise<TsharkModule>((resolve, reject) => {
       this.factory({
         ...output,
+        // A Lua script can ask for input, and nobody could type it.
+        stdin: () => null,
         instantiateWasm: (imports, onSuccess) => {
           WebAssembly.instantiate(wasm, imports).then(
             (instance) => onSuccess(instance, wasm),
@@ -58,31 +74,40 @@ export class WasmProgram {
         },
       }).then(resolve, reject);
     });
+    for (const [name, script] of Object.entries(luaScripts)) {
+      writeFile(module, `${PLUGINS}/${name}`, new TextEncoder().encode(script));
+    }
+    return module;
   }
 
-  /** Mount the given files into MEMFS and run the program with `args`.
-   *  Relative paths start at `workingDirectory`. */
+  /** Put the given files into MEMFS and run the program with `args`. */
   async run(
     args: readonly string[],
-    files: Record<string, Uint8Array> = {},
-    workingDirectory = "/",
+    { files = {}, luaScripts, workingDirectory = "/" }: RunOptions = {},
   ): Promise<RunResult> {
     const stdout: string[] = [];
     const stderr: string[] = [];
-    const module = await this.instantiate({
-      print: (line) => stdout.push(line, "\n"),
-      printErr: (line) => stderr.push(line, "\n"),
-    });
+    const module = await this.instantiate(
+      {
+        print: (line) => stdout.push(line, "\n"),
+        printErr: (line) => stderr.push(line, "\n"),
+      },
+      luaScripts,
+    );
 
     module.FS.mkdirTree(workingDirectory);
     module.FS.chdir(workingDirectory);
     for (const [path, bytes] of Object.entries(files)) {
-      const slash = path.lastIndexOf("/");
-      if (slash > 0) module.FS.mkdirTree(path.slice(0, slash));
-      module.FS.writeFile(path, bytes);
+      writeFile(module, path, bytes);
     }
 
     const exitCode = module.callMain([...args]);
     return { exitCode, stdout: stdout.join(""), stderr: stderr.join(""), module };
   }
+}
+
+function writeFile({ FS }: TsharkModule, path: string, data: Uint8Array): void {
+  const slash = path.lastIndexOf("/");
+  if (slash > 0) FS.mkdirTree(path.slice(0, slash));
+  FS.writeFile(path, data);
 }

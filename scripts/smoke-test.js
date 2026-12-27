@@ -2,6 +2,7 @@
 // Smoke tests covering M1 (tshark -v) and M2 (analyze a pcap via MEMFS).
 
 const fs = require("node:fs");
+const Module = require("node:module");
 const path = require("node:path");
 const { createRunner, analyze } = require("./analyze.js");
 
@@ -35,11 +36,54 @@ async function expectDhcpAnalysis() {
   return { frameCount: frames.length };
 }
 
+/** Emscripten makes its sockets with the package "ws" in Node.js. */
+function catchSockets() {
+  const urls = [];
+  const load = Module._load;
+  Module._load = (name, ...rest) =>
+    name === "ws"
+      ? function WebSocket(url) {
+          urls.push(url);
+          throw new Error("no sockets in this test");
+        }
+      : load(name, ...rest);
+  return urls;
+}
+
+async function expectNoNetwork() {
+  const urls = catchSockets();
+  const createTshark = require("../build/wireshark/run/tshark.js");
+  const lines = [];
+  const module = await createTshark({
+    print: (line) => lines.push(line),
+    printErr: (line) => lines.push(line),
+  });
+  module.FS.writeFile("/a.pcap", fs.readFileSync(SAMPLE_PCAP));
+  const plugins = "/home/web_user/.local/lib/wireshark/plugins";
+  module.FS.mkdirTree(plugins);
+  // Wireshark asks this server for the names of the addresses in the capture.
+  module.FS.writeFile(
+    `${plugins}/lookup.lua`,
+    `Dir.make("/etc")
+    local file = assert(io.open("/etc/resolv.conf", "w"))
+    file:write("nameserver 203.0.113.9\\n")
+    file:close()
+    set_preference("nameres.network_name", true)
+    print("lookups", get_preference("nameres.network_name"))`,
+  );
+  const exitCode = module.callMain(["-r", "/a.pcap", "-N", "nN"]);
+  if (exitCode !== 0 || !lines.includes("lookups\ttrue")) {
+    throw new Error(`the script did not work:\n${lines.join("\n")}`);
+  }
+  if (urls.length > 0) throw new Error(`opened ${urls.join()}`);
+}
+
 async function main() {
   let failures = 0;
   const cases = [
     ["M1: tshark -v emits version banner", expectVersionBanner],
     ["M2: analyze(dhcp.pcap) returns 4 DHCP frames", expectDhcpAnalysis],
+    ["Lua: a script can't turn on lookups over the network", expectNoNetwork],
   ];
 
   for (const [name, fn] of cases) {
