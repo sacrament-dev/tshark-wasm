@@ -1,5 +1,5 @@
 import type { LuaScripts } from "../rpc_schema";
-import type { WasmProgram } from "./program";
+import { PLUGINS, type WasmProgram } from "./program";
 import type { TsharkModule } from "./tshark-types";
 
 type SharkdResponse =
@@ -59,7 +59,10 @@ export class Sharkd {
 
   /** What Lua scripts printed, and Wireshark about them. Forgets it, too. */
   takeMessages(): string[] {
-    return this.messages.splice(0).filter((line) => !OWN_MESSAGE.test(line));
+    return this.messages
+      .splice(0)
+      .filter((line) => !OWN_MESSAGE.test(line))
+      .map((line) => line.replaceAll(`${PLUGINS}/`, ""));
   }
 
   /** Replaces the capture that was open before. */

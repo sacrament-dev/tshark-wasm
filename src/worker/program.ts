@@ -25,7 +25,7 @@ export interface RunOptions {
 }
 
 /** Where Wireshark looks for the plugins of the user. */
-const PLUGINS = "/home/web_user/.local/lib/wireshark/plugins";
+export const PLUGINS = "/home/web_user/.local/lib/wireshark/plugins";
 
 /**
  * One Emscripten-built command line program (tshark or text2pcap).

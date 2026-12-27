@@ -271,9 +271,9 @@ async function main() {
           },
         );
         const messages = luaMessages.join("\n");
-        assert.match(messages, /a-syntax\.lua:1: <name> expected near '='/);
+        assert.match(messages, /^\ta-syntax\.lua:1: <name> expected near '='/m);
         assert.match(messages, /^before$/m);
-        assert.match(messages, /b-runtime\.lua:2: no luck/);
+        assert.match(messages, /^b-runtime\.lua:2: no luck/m);
         const { frames } = await client.listFrames(session);
         assert.equal(frames[0].protocol, "TANK");
       },
